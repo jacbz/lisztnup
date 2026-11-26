@@ -13,9 +13,18 @@ Phase 1 (Concurrent I/O):
     caching, checks for banned artists, and immediately excludes tracks with API errors.
 Phase 2 (Scoring): 
     Calculates similarity scores for all successfully fetched tracks.
-Phase 3 (Interactive): 
-    Presents tracks scoring below SIMILARITY_THRESHOLD to the user sequentially, 
-    ensuring terminal output is clean and progress metrics are clear.
+Phase 3 (Review Queue):
+    Writes tracks scoring between AUTO_REJECT_THRESHOLD and SIMILARITY_THRESHOLD,
+    plus keyword-flagged tracks, to REVIEW_QUEUE.jsonl with full Deezer metadata
+    for bulk review (e.g. by agents). Decisions are applied with --apply.
+
+Usage
+-----
+    python process_deezer.py                  # process new IDs, write review queue
+    python process_deezer.py --rereview       # also re-score already accepted IDs
+    python process_deezer.py --no-previews    # cache JSON only, skip MP3 downloads
+    python process_deezer.py --apply FILE     # apply decisions (JSONL lines:
+                                              #   {"deezer_id": 1, "decision": "accept"|"reject"})
 
 Classical Title Matching
 ------------------------
@@ -25,8 +34,10 @@ Classical Title Matching
 4. Arrangement Penalty: Unrequested arrangements ("arr.") subtract 40 points.
 """
 
+import argparse
 import json
 import asyncio
+import zlib
 import re
 import unicodedata
 from dataclasses import dataclass
@@ -52,7 +63,19 @@ API_THROTTLE_SECONDS = 1  # Sleep after each Deezer API call
 
 # Optional: download Deezer JSON + preview MP3 to a flat folder
 DOWNLOAD_TRACKS = True
+DOWNLOAD_PREVIEWS = True  # --no-previews caches JSON only
 DOWNLOAD_LOCATION = Path("downloads")
+
+# Bulk review
+REVIEW_QUEUE_FILE = Path("REVIEW_QUEUE.jsonl")
+REREVIEW_SAMPLE_MODULO = 50  # --rereview: also queue ~2% of auto-accepted tracks as a spot check
+# Words in Deezer title/album/artist that hint at covers, arrangements or mood compilations
+SUSPICIOUS_KEYWORDS = re.compile(
+    r"relax|sleep|lullaby|baby|bab(y|ies)|study|meditat|\bspa\b|yoga|tribute|karaoke|cover|remix|"
+    r"lo-?fi|medley|ringtone|8-?bit|music box|chill|ambient|\brock\b|metal|\bjazz\b|swing|"
+    r"piano version|guitar version|orchestral version|arr\.|arranged|transcri",
+    re.IGNORECASE,
+)
 
 # Manually ban certain artists that play arrangements
 BANNED_ARTISTS = [
@@ -266,7 +289,7 @@ async def fetch_and_prepare_track(
     deezer_title = res.get("title", "")
 
     # 5. Download MP3
-    if DOWNLOAD_TRACKS:
+    if DOWNLOAD_TRACKS and DOWNLOAD_PREVIEWS:
         mp3_path = DOWNLOAD_LOCATION / f"{deezer_id}.mp3"
         if not (mp3_path.exists() and mp3_path.stat().st_size > 0):
             async with semaphore:
@@ -327,25 +350,108 @@ async def run_fetch_phase(
 
 # --- Main Orchestrator ---
 
-def build_expected_titles(data: dict) -> dict[int, str]:
-    """Parses lisztnup.json to map every Deezer ID to its expected comparison title."""
-    composer_last_names = {
-        c["gid"]: c["name"].split(",")[0].strip() 
-        for c in data.get("composers", [])
+def build_expected_tracks(data: dict) -> dict[int, dict]:
+    """Parses lisztnup.json to map every Deezer ID to its composer/work/part context."""
+    composer_names = {c["gid"]: c["name"] for c in data.get("composers", [])}
+
+    expected = {}
+    for work in data.get("works", []):
+        composer_name = composer_names.get(work.get("composer_gid"), "Unknown")
+        for part in work.get("parts", []):
+            for deezer_id in part.get("deezer", []):
+                expected[deezer_id] = {
+                    "title": f"{composer_name.split(',')[0].strip()} {part.get('name', '')}",
+                    "composer": composer_name,
+                    "work_gid": work.get("gid"),
+                    "work": work.get("name"),
+                    "work_type": work.get("type"),
+                    "part_gid": part.get("gid"),
+                    "part": part.get("name"),
+                }
+
+    return expected
+
+
+def load_cached_track(deezer_id: int) -> dict:
+    json_path = DOWNLOAD_LOCATION / f"{deezer_id}.json"
+    try:
+        return json.loads(json_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def review_entry(eval_data: TrackEvaluation, context: dict, prior: str, reason: str) -> dict:
+    """Builds one REVIEW_QUEUE.jsonl line with everything a reviewer needs."""
+    track = load_cached_track(eval_data.deezer_id)
+    return {
+        "deezer_id": eval_data.deezer_id,
+        "reason": reason,
+        "prior_status": prior,
+        "score": round(eval_data.final_score, 1),
+        "expected": {k: v for k, v in context.items() if k != "title"},
+        "deezer": {
+            "title": track.get("title"),
+            "title_version": track.get("title_version"),
+            "artist": (track.get("artist") or {}).get("name"),
+            "contributors": [c.get("name") for c in track.get("contributors", [])],
+            "album": (track.get("album") or {}).get("title"),
+            "duration": track.get("duration"),
+            "isrc": track.get("isrc"),
+            "release_date": track.get("release_date"),
+        },
     }
 
-    expected_titles = {}
-    for work in data.get("works", []):
-        composer_name = composer_last_names.get(work.get("composer_gid"), "Unknown")
-        for part in work.get("parts", []):
-            target_title = f"{composer_name} {part.get('name', '')}"
-            for deezer_id in part.get("deezer", []):
-                expected_titles[deezer_id] = target_title
 
-    return expected_titles
+def is_suspicious(deezer_id: int) -> bool:
+    track = load_cached_track(deezer_id)
+    text = " ".join(filter(None, [
+        track.get("title"), track.get("title_version"),
+        (track.get("album") or {}).get("title"),
+        *[c.get("name") for c in track.get("contributors", [])],
+    ]))
+    return bool(SUSPICIOUS_KEYWORDS.search(text))
+
+
+def apply_decisions(path: str) -> None:
+    """Applies bulk review decisions to DEEZER_PROCESSED_IDS / DEEZER_BANNED_IDS."""
+    processed = load_id_set("DEEZER_PROCESSED_IDS")
+    banned = load_id_set("DEEZER_BANNED_IDS")
+    accepted = rejected = 0
+    for line in Path(path).read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        d = json.loads(line)
+        did = int(d["deezer_id"])
+        if d["decision"] == "accept":
+            processed.add(did)
+            banned.discard(did)
+            accepted += 1
+        elif d["decision"] == "reject":
+            banned.add(did)
+            processed.discard(did)
+            rejected += 1
+        else:
+            raise ValueError(f"Unknown decision {d['decision']!r} for {did}")
+    save_id_set("DEEZER_PROCESSED_IDS", processed)
+    save_id_set("DEEZER_BANNED_IDS", banned)
+    print(f"Applied {accepted} accepts and {rejected} rejects from {path}.")
 
 
 def main():
+    global DOWNLOAD_PREVIEWS
+    parser = argparse.ArgumentParser(description="Validate Deezer IDs in lisztnup.json.")
+    parser.add_argument("--rereview", action="store_true",
+                        help="Re-score already accepted IDs and queue low scores, keyword hits and a sample.")
+    parser.add_argument("--no-previews", action="store_true", help="Cache JSON only, skip MP3 downloads.")
+    parser.add_argument("--apply", metavar="FILE", help="Apply review decisions from a JSONL file and exit.")
+    args = parser.parse_args()
+
+    if args.apply:
+        apply_decisions(args.apply)
+        return
+    if args.no_previews:
+        DOWNLOAD_PREVIEWS = False
+
     print("--- Setting Up ---")
     _ensure_download_location()
     
@@ -380,11 +486,15 @@ def main():
     with Path("../../static/lisztnup.json").open("r", encoding="utf-8") as f:
         data = json.load(f)
 
-    expected_titles = build_expected_titles(data)
+    expected_tracks = build_expected_tracks(data)
+    expected_titles = {did: ctx["title"] for did, ctx in expected_tracks.items()}
     
     if RECHECK_EXCLUDED:
         ids_to_check = list(excluded)
         print(f"Recheck mode: verifying {len(ids_to_check)} previously excluded IDs.")
+    elif args.rereview:
+        ids_to_check = list(set(expected_titles.keys()) - excluded - banned)
+        print(f"Re-review mode: {len(ids_to_check)} IDs to (re-)score.")
     else:
         ids_to_check = list(set(expected_titles.keys()) - excluded - processed - banned)
         print(f"Normal mode: {len(ids_to_check)} IDs left to process.")
@@ -417,21 +527,28 @@ def main():
         if is_banned:
             print(f" [BANNED-ARTIST] Auto-Rejecting '{dez_title}' (ID: {did})")
             banned.add(did)
+            processed.discard(did)
             continue
 
         exp_title = expected_titles.get(did, "")
         eval_data = evaluate_track(did, exp_title, dez_title)
+        prior = "accepted" if did in processed else "new"
         
         if eval_data.final_score >= SIMILARITY_THRESHOLD:
-            auto_accepted.append(did)
-        elif eval_data.final_score < AUTO_REJECT_THRESHOLD:
+            if is_suspicious(did):
+                needs_review.append((eval_data, prior, "keyword"))
+            elif prior == "accepted" and zlib.crc32(str(did).encode()) % REREVIEW_SAMPLE_MODULO == 0:
+                needs_review.append((eval_data, prior, "sample"))
+            else:
+                auto_accepted.append(did)
+        elif eval_data.final_score < AUTO_REJECT_THRESHOLD and prior == "new":
             print(f" [AUTO-REJECT] '{dez_title}' (ID: {did}) | Score: {eval_data.final_score:.1f} | Expected: '{exp_title}'")
             banned.add(did)
         else:
-            needs_review.append(eval_data)
+            needs_review.append((eval_data, prior, "low_score"))
             
     # Sort reviews by the expected original title for deterministic review order
-    needs_review.sort(key=lambda e: e.expected_original.lower())
+    needs_review.sort(key=lambda r: r[0].expected_original.lower())
 
     print(f"\nPhase 2 Complete:")
     print(f"  Auto-accepted : {len(auto_accepted)} tracks.")
@@ -442,43 +559,14 @@ def main():
     save_id_set("DEEZER_PROCESSED_IDS", processed)
     save_id_set("DEEZER_BANNED_IDS", banned)
 
-    # Phase 3: Interactive Review (Sequential)
+    # Phase 3: Review Queue (bulk, non-interactive)
+    # Queued tracks keep their current status until decisions are applied with --apply.
+    with REVIEW_QUEUE_FILE.open("w", encoding="utf-8") as f:
+        for eval_data, prior, reason in needs_review:
+            entry = review_entry(eval_data, expected_tracks.get(eval_data.deezer_id, {}), prior, reason)
+            f.write(json.dumps(entry, ensure_ascii=False) + "\n")
     if needs_review:
-        print("\n--- Phase 3: Manual Review ---")
-        
-        for idx, eval_data in enumerate(needs_review, 1):
-            print(f"\n=======================================================")
-            print(f" [Reviewing {idx} of {len(needs_review)}] - Deezer ID: https://www.deezer.com/track/{eval_data.deezer_id}")
-            print(f"=======================================================")
-            print(f" Expected : {eval_data.expected_original}")
-            print(f" Deezer   : {eval_data.deezer_original}")
-            print(f" ---")
-            print(f" Expected (Clean) : {eval_data.expected_clean}")
-            print(f" Deezer   (Clean) : {eval_data.deezer_clean}")
-            print(f" ---")
-            print(f" Base Score : {eval_data.base_score:.1f}")
-            if eval_data.bonus > 0:
-                print(f" Catalog +  : +{eval_data.bonus:.1f}")
-            if eval_data.penalty > 0:
-                print(f" Arr. Penal : -{eval_data.penalty:.1f}")
-            print(f" Final      : {eval_data.final_score:.1f} (Threshold: {SIMILARITY_THRESHOLD})")
-            
-            while True:
-                ans = input("\n Accept this track? [y/n]: ").strip().lower()
-                if ans in ['y', 'yes', '']:
-                    print(f" [MANUAL-ACCEPT] Logged (ID: {eval_data.deezer_id})")
-                    processed.add(eval_data.deezer_id)
-                    break
-                elif ans in ['n', 'no']:
-                    print(f" [MANUAL-REJECT] Logged (ID: {eval_data.deezer_id})")
-                    banned.add(eval_data.deezer_id)
-                    break
-                else:
-                    print(" Please answer 'y' or 'n'.")
-                    
-            # Save incrementally in case user exits early
-            save_id_set("DEEZER_PROCESSED_IDS", processed)
-            save_id_set("DEEZER_BANNED_IDS", banned)
+        print(f"\nWrote {len(needs_review)} tracks to '{REVIEW_QUEUE_FILE}' for review.")
 
     print("\n--- Summary ---")
     print(f"Total Processed: {len(processed)}")
