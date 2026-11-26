@@ -828,7 +828,7 @@ b6f113dd-8d93-3994-93d6-0f428addbfb1: 1773
 80370b1d-ffa0-43e4-8863-2dec1ba021cf: 1766
 9069f0d7-0e53-4d49-9097-6569400461fd: [1765, 1769]
 616b17e9-e201-38ff-a991-a75704a978dc: 1789
-d7e2a9f1-3be1-323d-b45a-81ffcc0b4494: 1773
+d7e2a9f1-3be1-323d-b45a-81ffcc0b4494: 1782  # Mozart - Konzertrondo K. 382 (audit 2026-11; 1773 is K. 175)
 85f9963d-ebbf-30fb-96be-b333e361c76f: 1766
 fc20ddcd-5aad-336f-8cb9-e94c5317510a: 1791
 f8f833ee-c4c6-4d55-87b8-4ee2413c7c40: 1768
@@ -837,7 +837,7 @@ bd400e45-cde3-44e0-9199-69f50f42937e: 1791
 a3b06c19-b431-3efb-a989-649af194d28f: 1776
 de055604-ffca-4044-830e-7aa607c218f9: [1775, 1776]
 0d581369-22f3-4409-9fcd-915e94a6e10a: 1775
-df83df21-7469-47c9-a4b4-ca527a51a24f: 1772
+df83df21-7469-47c9-a4b4-ca527a51a24f: 1777  # Mozart - Missa brevis K. 275 (audit 2026-11; was 1772)
 d9144258-e03c-41b4-8302-1ca4e25b543c: 1769
 f6200d96-c587-445b-805f-084633ee2743: 1768
 69db59d7-c529-4745-9e91-8de403adc362: 1774
@@ -1114,7 +1114,7 @@ c55d3bbd-b18f-3409-9096-d4e904337b07: [1827, 1828]
 4e794b7c-9b95-4f69-af2c-5a66c3b27bcd: 1823
 42b71c7d-1ab5-387c-b03a-91d45a91b45c: 1825
 cecca425-f51b-3802-887b-97c89aa7534d: 1821
-a70813a8-c1de-4c69-847e-e45ba6300309: 1815
+a70813a8-c1de-4c69-847e-e45ba6300309: 1819  # Schubert - Der Schmetterling D. 633 (audit 2026-11; was 1815)
 2bc95e0f-3e2c-441a-ab01-72a6fe6991b6: 1812
 fc982715-2fa4-4efc-bad5-6d9c31590135: 1822
 f054a6e9-39df-49ff-8d89-53311e8f03ba: 1823
@@ -1649,7 +1649,7 @@ a54daf19-6ccd-45ac-b6f1-220cf801694e: 1726
 e71c8920-7010-4de0-8a8f-cbf3df369cde: 1732
 2b9a8ace-6ee9-48aa-91eb-0000fab214ab: 1717
 c1558a5a-9c90-4bc6-8208-d777654cda75: [1810, 1811]
-7ac5b63b-b50f-3e95-95a8-d07ab701877e: 1480
+7ac5b63b-b50f-3e95-95a8-d07ab701877e: null  # Josquin - Mille regretz (audit 2026-11; 1480 implausible)
 dbdd22c7-4e35-43e2-a2e6-860018e22c2c: [1922, 1923]
 a461a832-f123-4f24-a32a-cf945064d845: 1737
 31af9089-510c-4a68-807a-d54ad8468df9: 1775
@@ -1778,3 +1778,16 @@ f01ea5aa-56b7-4988-90c1-72572361a5d2: 1835
 f2da695e-b9f7-4191-a832-03d9bc8592ed: 1844
 f9a4931e-8023-48f9-9497-2a53ab629238: 1887
 ff74f9c1-f096-4869-aa30-5c047b770267: 1839
+e1fb1b06-b0ce-4ae2-b5f0-4e1a8e83a6b0: 1957  # Bowen - Toccata op. 155 (audit 2026-11)
+c20db8c0-f24a-420f-b778-b58e455c3e3a: 1863  # Bruckner - Study Symphony WAB 99 (audit 2026-11)
+99abedc4-c812-42f3-a985-a8d82dc1cce1: [1832, 1833]  # Chopin - Mazurkas op. 17 (audit 2026-11)
+2c464fb6-9398-4480-a894-c1650639eaea: 1883  # Fauré - Madrigal op. 35 (audit 2026-11)
+9e131dd9-b1d8-3f9a-890b-8f39ca8c6939: [1888, 1889]  # Mascagni - Cavalleria rusticana (audit 2026-11)
+9727df3c-053b-42f0-a2a6-204c290dd88c: 1899  # Merikanto - 3 Songs op. 36 (audit 2026-11)
+86ca3139-f324-4863-b50a-1b9047e0771d: [1814, 1815]  # Paganini - Violin Concerto no. 6 MS 75 (audit 2026-11)
+472b47c9-bb15-4383-af0d-1e61e519c47f: 1934  # Prokofiev - Overture on Hebrew Themes op. 34b (audit 2026-11)
+aac1b98c-b4bb-4105-b6d8-abc8e18fd925: 1857  # Reubke - Sonata on the 94th Psalm (audit 2026-11)
+5e461a54-7d5b-473a-ba1e-ce652252b2da: [1857, 1868]  # Rossini - Péchés de vieillesse (audit 2026-11)
+279613e8-cb1f-4556-8a96-2c69f8b854b4: [1877, 1878]  # Tchaikovsky - Eugene Onegin (audit 2026-11)
+e49652ab-542c-4bcd-90ea-4fa190b39463: [1914, 1916]  # Busoni - Arlecchino (audit 2026-11)
+825a31e3-d5db-4dc8-bb88-c4057ac44e1c: 1911  # Sibelius - Rakastava op. 14, string version (audit 2026-11)
