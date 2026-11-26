@@ -516,6 +516,7 @@ excluded_works:
   'c073d808-a6be-4b6b-be15-cfe7ca943ea0': 'The Exchange'  # Nyman, Michael
   '8d1b1b66-2c64-3111-933e-b358570abfaa': 'The Morrow'  # Nyman, Michael
   '4afcf58f-3907-4b09-a77d-ef53bf9a5022': 'Time Lapse'  # Nyman, Michael - film cue (A Zed & Two Noughts)
+  '4549bef1-de98-46ee-b5cb-86e3a2fbbd9e': 'Don Carlos'  # Verdi - French original; the Italian Don Carlo (d83f0a23) is the standard entry
   '6e55f3ae-db68-49ee-9457-184fa0c4f1d7': 'Valzer (Parlami di me)'  # Rota, Nino - La dolce vita film cue (MB: part of medley 'La Dolce Vita Suite')
   # --- audit 2026-11: popular song (Neapolitan canzoni / Schlager rule) ---
   '300dc2e7-fd2c-48c5-bbdc-29553afa56da': 'La paloma'  # Iradier, Sebastián
@@ -660,6 +661,16 @@ title_overrides:
   '49adc2c3-68c6-30ee-933c-8c45778e38c7': 'Éljen a Magyar, op. 332'  # Strauss II - en alias "Long live the Magyar!"
   '2eb55386-e1b9-37d0-97fc-769b50fd2066': 'Rosen aus dem Süden, op. 388'  # Strauss II - en alias "Roses from the South"
   'd2fbf91c-f3a6-4667-a892-56d615f56e23': 'Jeu de cartes'  # Stravinsky - en alias "A Card Game"
+  '3c1c4aa0-6b31-4331-ae3e-d44e2242aaef': '3 Lieder, op. 29'  # Strauss, Richard - generic MB title, opus only in the comment
+  '5fddd394-1ff2-45d5-8d03-4584eac67913': '4 Lieder, op. 36'  # Strauss, Richard - generic MB title, opus only in the comment
+  '566d3434-8321-42ad-beaf-5f4966a326b5': '6 Lieder, op. 37'  # Strauss, Richard - generic MB title, opus only in the comment
+  '2758210c-dcec-442e-8291-09bc9e2f532f': '5 Lieder, op. 15'  # Strauss, Richard - generic MB title, opus only in the comment
+  '77ccb657-6650-4f83-b143-682dfb1b181f': '5 Lieder, op. 48'  # Strauss, Richard - generic MB title, opus only in the comment
+  'c7a84d65-d28b-467d-a85b-7da766e7857a': '8 Lieder, op. 49'  # Strauss, Richard - generic MB title, opus only in the comment
+  'b886a99a-76c1-4240-a7ea-c049e1e22953': '6 Lieder, op. 67'  # Strauss, Richard - generic MB title, opus only in the comment
+  '422fce97-46b3-4222-a239-da71fdd09f9c': '5 kleine Lieder, op. 69'  # Strauss, Richard - generic MB title, opus only in the comment
+  '4eb6a19d-ee65-4353-b639-4956ebd9e213': '6 Brentano-Lieder, op. 68'  # Strauss, Richard - generic MB title, opus only in the comment
+  '3dea2d86-3a26-4d45-a6ed-fd7c728e9172': 'Rondo in F, K. 494'  # Mozart - MB title "Rondo no. 2"
 
 # --- Orphan Merge Exceptions ---
 # Top-level works named "<another work>: ..." are merged into that work as a

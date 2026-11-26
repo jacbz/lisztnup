@@ -224,6 +224,12 @@ FORBIDDEN_ARTIST_COMMENT_RE = re.compile(
 )
 
 # --- SQL Queries ---
+# Works kept by stage 3 although MusicBrainz marks them as a translation, orchestration or catch-all
+# of another work in the output (the other entry goes to excluded_works in processing instead)
+DUPLICATE_EXCEPTIONS = {
+    12634144: "Verdi - Don Carlo (the Italian version is the one mostly performed and recorded)",
+}
+
 GET_TOP_LEVEL_WORKS_SQL = r"""
 WITH
 -- Composers that bypass the comment filter and the genre veto (MusicBrainz artist GIDs)
@@ -1304,6 +1310,9 @@ def main(composer_gids=None, output_filename="musicbrainz.json"):
         kept_works = []
         for entry in sorted(accepted_works, key=lambda e: e["row"]["work_id"]):
             row, own_ids = entry["row"], entry["tree_ids"]
+            if row["work_id"] in DUPLICATE_EXCEPTIONS:
+                kept_works.append(entry)
+                continue
             reasons = []
             # Translated version of a work (or part of a work) by the same composer that is in the output
             hits = reached_elsewhere(row["translation_of"], composer_trees_with_id[row["composer_id"]], own_ids)
