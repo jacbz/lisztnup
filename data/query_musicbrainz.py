@@ -252,7 +252,8 @@ WITH
 -- Composers that bypass the comment filter and the genre veto (MusicBrainz artist GIDs)
 composer_exceptions AS (
     SELECT * FROM (VALUES
-        ('dae79976-8ee3-494b-b233-d22fd14d6f2d'::uuid, 'Robert Stolz (Viennese operetta; comment says "songwriter")')
+        ('dae79976-8ee3-494b-b233-d22fd14d6f2d'::uuid, 'Robert Stolz (Viennese operetta; comment says "songwriter")'),
+        ('d6f85c05-93a6-4c1a-bcd9-84d712bf0cff'::uuid, 'Remo Giazotto (Adagio in G minor, formerly attributed to Albinoni)')
     ) AS t(gid, comment)
 ),
 -- 1. Get candidates via TAGS
@@ -272,6 +273,8 @@ candidates AS (
     SELECT id FROM tagged_candidates
     UNION
     SELECT id FROM comment_candidates
+    UNION
+    SELECT a.id FROM musicbrainz.artist a JOIN composer_exceptions ce ON ce.gid = a.gid -- untagged allow-listed composers
 ),
 -- Genre balance from positively voted artist tags:
 -- nc = votes on non-classical genre tags, cl = votes on classical-family tags
@@ -385,6 +388,8 @@ work_exceptions AS (
         (12611605, 'Glinka - The Lark'),
         (9268731, 'V Williams - The Lark Ascending'),
         (6370216, 'V. Williams - Fantasia on Greensleeves'),
+        (687026, 'Mozart - 12 Variations on "Ah, vous dirai-je, Maman", K. 265 (arrangement link from the traditional tune)'),
+        (14024731, 'Gounod - Marche funèbre d''une marionnette (own orchestration; the piano original has too few recordings)'),
 
         -- These are erroneously classified as arrangements and may be removed with the next MusicBrainz update
         (12426464, 'Mozart - Don Giovanni'),
@@ -504,6 +509,7 @@ eligible_works AS (
         -- Exceptions for errors in the MusicBrainz database (can be removed with next dump update)
         AND lww.entity0 != 13641795 -- "Fantasia"
         AND lww.entity0 != 13046429 -- "An American in Paris" (2015 musical)
+        AND lww.entity0 != 13067200 -- "Crazy for You" (1992 musical) lists the Piano Concerto in F as a part
         AND lww.entity0 != 13892679 -- "Beethoven Op. 131"
         AND w.id NOT IN (SELECT id FROM work_exceptions)
         -- Arrangement links from a "catch-all for arrangements" work point the wrong way: the real work is entity1
@@ -580,6 +586,7 @@ allowed_tags AS (
   SELECT id FROM musicbrainz.tag
   WHERE name IN (
     'ballet', 'baroque', 'baroque era', 'bbc proms', 'cantata', 'catalog:primary', 
+    'contemporary classical', 'minimalism', 'minimalist',
     'chamber music', 'choir', 'choral', 'choral music', 'choral partitia', 
     'choral symphony', 'choralbearbeitung', 'chorale partita', 'chorale prelude', 
     'chorale variations', 'church cantata', 'classical', 'classical music', 
