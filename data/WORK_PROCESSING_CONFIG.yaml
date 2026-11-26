@@ -807,6 +807,8 @@ pss_overrides:
 # --- Title Overrides ---
 # Display title by work GID, for bad or less standard MusicBrainz aliases.
 title_overrides:
+  'cef36796-d330-4726-b731-ff54bb1e0e28': 'Élégie, op. 24 (cello and orchestra)'  # Fauré - own orchestration, recorded separately
+  '3ea7989b-888a-4d6b-8732-024a2563b131': 'Élégie, op. 24 (cello and piano)'  # Fauré - original version
   '6ecae07f-3788-4f6f-b619-015bf6ebf53e': 'Romancer, op. 15'  # Grieg - bad MB alias "Romances, op. 18"
   'b4bab564-b0d3-4095-8367-6ba29d3708bb': 'Cypresses, B. 152'  # Dvořák - en alias "Echo of Songs, B.152"
   '64bf568b-822f-3683-9bc2-3b66fc9f98a6': 'Leichtes Blut Galop, op. 319'  # Strauss II - en alias "Light of Heart"
@@ -938,6 +940,7 @@ deezer_overrides:
 # --- Manual Classification Overrides ---
 # Manually force a work into a specific type category.
 manual_classification_overrides:
+  'cef36796-d330-4726-b731-ff54bb1e0e28': concerto  # Fauré - Élégie op. 24, his own version for cello and orchestra
   'b31a4dfe-23ed-408e-8c4a-a6785ce01876': orchestral  # Gounod - Marche funèbre d'une marionnette (his orchestration)
   'ca6d73c6-c59e-4903-a44c-208b451418a3': chamber  # Reich - Music for 18 Musicians (ensemble)
   # --- two pianos / piano four hands are chamber (maintainer decision 2026-11) ---

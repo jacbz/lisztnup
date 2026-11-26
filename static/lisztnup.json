@@ -3625,7 +3625,7 @@
       "death_year": 1783,
       "gender": "male",
       "country": "DE",
-      "score": 31.16
+      "score": 18.43
     },
     {
       "gid": "c2c73418-f40b-445d-bb8a-c53f34b0d98c",
@@ -114096,9 +114096,26 @@
       ]
     },
     {
+      "gid": "cef36796",
+      "composer_gid": "fa19a8b6-e7f4-40d4-af15-7a7c41ac7d8f",
+      "name": "Élégie, op. 24 (cello and orchestra)",
+      "type": "concerto",
+      "begin_year": 1883,
+      "end_year": 1883,
+      "score": 3.58,
+      "parts": [
+        {
+          "gid": "cef36796",
+          "name": "Élégie, op. 24 (cello and orchestra)",
+          "deezer": [6943941, 6952778, 13529908, 2800086252],
+          "score": 100.0
+        }
+      ]
+    },
+    {
       "gid": "3ea7989b",
       "composer_gid": "fa19a8b6-e7f4-40d4-af15-7a7c41ac7d8f",
-      "name": "Élégie pour violoncelle et piano, op. 24",
+      "name": "Élégie, op. 24 (cello and piano)",
       "type": "chamber",
       "begin_year": 1883,
       "end_year": 1883,
@@ -114106,25 +114123,8 @@
       "parts": [
         {
           "gid": "3ea7989b",
-          "name": "Élégie pour violoncelle et piano, op. 24",
+          "name": "Élégie, op. 24 (cello and piano)",
           "deezer": [13568319, 1400069542, 18230584, 3346431011],
-          "score": 100.0
-        }
-      ]
-    },
-    {
-      "gid": "cef36796",
-      "composer_gid": "fa19a8b6-e7f4-40d4-af15-7a7c41ac7d8f",
-      "name": "Élégie, op. 24",
-      "type": "orchestral",
-      "begin_year": 1883,
-      "end_year": 1883,
-      "score": 3.58,
-      "parts": [
-        {
-          "gid": "cef36796",
-          "name": "Élégie, op. 24",
-          "deezer": [6943941, 6952778, 13529908, 2800086252],
           "score": 100.0
         }
       ]
@@ -134394,23 +134394,6 @@
           "gid": "5ee146d4",
           "name": "Polonaise, BWV Anh. 130",
           "deezer": [3223398631, 1760394897],
-          "score": 100.0
-        }
-      ]
-    },
-    {
-      "gid": "0992a0a5",
-      "composer_gid": "ee697e05-ffdb-4f94-a280-5b0887287342",
-      "name": "Siroe, Re di Persia",
-      "type": "opera",
-      "begin_year": null,
-      "end_year": null,
-      "score": 3.89,
-      "parts": [
-        {
-          "gid": "0992a0a5",
-          "name": "Siroe, Re di Persia",
-          "deezer": [88376373],
           "score": 100.0
         }
       ]
@@ -305321,7 +305304,7 @@
         {
           "gid": "50690221",
           "name": "Catone in Utica",
-          "deezer": [436614322, 436614342, 100069352, 100069360, 100069292],
+          "deezer": [436614322, 436614342, 100069340, 100069342, 100069322],
           "score": 100.0
         }
       ]
