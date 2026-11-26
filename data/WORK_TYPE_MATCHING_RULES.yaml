@@ -451,6 +451,7 @@ composer_specific_rules:
       - Classic Rags
   'Bonis, Mel':
     piano:
+      - '\bop\.\s?(9|27|107|111|23/1)\b'  # round-2 other-type audit: 5361a21f, bcc5f3c6, 190026e4, 236f9d6f, e28cbb06
       - Ophélie|Phoebé|Salomé|Scherzo Final|Soir, matin|Agitato|Berceuse triste|Cloches lointaines|Gai printemps|Il pleut|Miocheries|Pièce|Romance sans paroles|Une flûte soupire|Églogue
       - Barcarolle
   'Bonporti, Francesco Antonio':
@@ -1068,6 +1069,7 @@ composer_specific_rules:
     orchestral:
       - An American in Paris|Catfish Row|Girl Crazy|orch\.|Prelude no\. 2
     piano:
+      - '^(?:Merry Andrew|Sleepless Night, for solo piano \(Prelude No\. 8 in A flat major\)|Three\-Quarter Blues|Two Waltzes in C)$'  # round-2 other-type audit: e956506f, b6923dbc, 2a00c9b5, a9a3b65e
       - Three Preludes|Rialto Ripples|Impromptu in Two Keys|George Gershwin’s Songbook|Tip-Toes
     chamber:
       - Short Story
@@ -1151,6 +1153,7 @@ composer_specific_rules:
       - Lerchenmusik
   'Gottschalk, Louis Moreau':
     piano:
+      - '\bop\.\s?(2|3|5|22|45|48|53|110)\b|^Tournament galop$'  # round-2 other-type audit: 7fa3276b, 1756eb59, 944e4d88, 4b2c45da, fd768357, 923234f6, 7222f9fe, 1714973e, 2373939b
       - Pasquinade|Souvenir de Porto Rico|The Banjo|The Last Hope
   'Gould, Morton':
     orchestral:
@@ -1273,6 +1276,7 @@ composer_specific_rules:
     piano:
       - Hob\.\sXVI\b|Hob\.\sXVII\b|Zwölf Deutsche Tänze
     chamber:
+      - '\bHob\.\s?(II:41|II:6|XIV:1|XV:31)\b'  # round-2 other-type audit: 4ec79751, 8f9b5345, 792af394, 8116eda2
       - Hob\.\sIV\b
       - Divertimento.*Hob\.\s?IV:?10\b|Divertimento.*Hob\.\s?IV:?8\b|Hob\.\s?IV:?10\b|Hob\.\s?IV:?8\b|Divertimento in D major|Hob\.\s?IV:?9\b|Hob\.\s?II:27|Notturno
     orchestral:
@@ -1315,6 +1319,7 @@ composer_specific_rules:
       - My Heavy Sprite
   'Holst, Gustav':
     orchestral:
+      - '\bH\.\s?(126|192)\b|^A Somerset Rhapsody, op\. 21 no\. 2$'  # round-2 other-type audit: 27084474, 1bb88e50, 255f0929
       - Egdon Heath|Moorside|Brook Green|The Planets|Songs Without Words|Beni Mora
     vocal:
       - I Vow to Thee, My Country|Two Psalms|Two Eastern Pictures
@@ -1620,6 +1625,7 @@ composer_specific_rules:
     concerto:
       - Totentanz|Malédiction|orch\.
     piano:
+      - '\bS\.\s?(158|169|202|392|532|571)$'  # round-2 other-type audit: c718384d, 32e7c9d7, b4694304, 6a3c80d2, babafe21, 74b70bf0
       - Années de pèlerinage|Harmonies poétiques et religieuses|Hungarian Rhapsodies|Transcendental Études|Mephisto Waltz|Liebesträume
       - Feierlicher Marsch|Feierlicher Marsch zum heiligen Gral|S\.\s?450
       - 'Réminiscences de|Paraphrase de concert sur|Stücke aus Tannhäuser|Ballade aus Der fliegende|Danza sacra.*Aida|Miserere du Trovatore|Pilgerchor'
@@ -1628,6 +1634,7 @@ composer_specific_rules:
       - \bToccata\b|Ab irato|S\.\s?143|S\.\s?195|S\.\s?426|S\.\s?697|S\.\s?249|Dem Andenken Petöfis|Drei Märsche|Fantasie über Themen|Glanes de Woronince
       - Die Glocken von Rom|S\.\s?244 no\. 10|S\.\s?180|Motiv von Bach
     organ:
+      - '\bS\.\s?(267|658|659|670|672a|674|677)\b'  # round-2 other-type audit: 20d0186f, 330f02c9, 3b477386, 1a793da9, f0e8255b, eb3333b5, d98a0e90
       - Prelude and Fugue on .* BACH|Fantasia and Fugue on .* Ad nos|Resignazione|Ora pro nobis|Tu es Petrus|S\.\s?262|S\.\s?664
     vocal:
       - Via Crucis|In festo transfigurationis|Die Fischerstochter|Die Zelle in Nonnenwerth|O du mein holder Abendstern
@@ -1897,6 +1904,7 @@ composer_specific_rules:
     concerto:
       - Andante in C major for Flute and Orchestra|Rondo in E-flat
     piano:
+      - '^(?:16 Minuets, K\. 176|2 Fugues, K\. 154a, Anh\. A 61/62|6 German Dances, K\. 509)$'  # round-2 other-type audit: 5756939b, 32837c11, 69b1acdd
       - Piano Sonata .* K\.\s?\d+|Fantasia .* K\.\s?\d+|Adagio.*K\.\s(617a|356)|Präludium.*K\.|Piano piece|for Keyboard|Rondo no\.?\s?2
       - The London Sketchbook|(Allegro|Andante|Menuett|Minuet) in . major|Romanze in A-flat major|Rondo D-Dur, KV 485|Allegro in B-flat major
       - Unser dummer Pöbel meint
@@ -2013,6 +2021,7 @@ composer_specific_rules:
       - Chaconne|Christe, der du bist|Fantasia|Komm, Gott Schöpfer|Vom Himmel hoch|Was Gott tut
       - \bToccata\b
     organ:
+      - "^(?:Musicalische Sterbens\\-Gedancken|Nun lob, mein Seel', den Herren, P\\. 47, T\\. 4|Werde munter, mein Gemüte, P\\. 498)$"  # round-2 other-type audit: b6c3f1af, 9e228aae, f76d58e2
       - Ach Gott|Christ unser|Durch Adams|Ein feste Burg|Es spricht|Es woll uns|Gott Vater|Herr Gott|O Lamm|Ricercare|Warum betrübst|Was mein Gott|Wenn wir|Wie schön|Wir glauben|Fugue in
       - Christ lag in Todesbanden
   'Paderewski, Ignacy Jan':
@@ -2080,6 +2089,7 @@ composer_specific_rules:
       - 12 Caprices
   'Piazzolla, Astor':
     chamber:
+      - '^(?:Adiós Nonino|Bandó|Contrabajeando|Milonga loca)$'  # round-2 other-type audit: 532643e5, 39d3252c, 528eb07a, 7acc6f65
       - Cinco piezas|Four for Tango|Fracanapa|La muerte del ángel|Le Grand Tango|Milonga del ángel|Oblivion|Regreso al amor|The Four Seasons of Buenos Aires
       - Histoire du tango|Suite Troileana|Tangata|Tango Suite
       - Libertango|Chin Chin|Introducción al ángel
@@ -2120,6 +2130,7 @@ composer_specific_rules:
     ballet:
       - Animaux modèles
     piano:
+      - '\bFP\s?(40|48|68|73)\b|^Valse des Musiques de soie$'  # round-2 other-type audit: 9b8a9258, 988a826e, edd7d33a, 407c6b21, 5aabb4e5
       - Les Soirées de Nazelles|Trois mouvements perpétuels|3 Intermezzi|3 Novelettes|Mélancolie|Promenades|Nocturnes|Capriccio.*Bal masqué|Pièce brève|Sarabande
     vocal:
       - Gloria|Stabat Mater|Litanies à la Vierge noire|Ave verum corpus|Laudes de Saint Antoine|Quatre petites prières|Quatre poèmes
@@ -2403,11 +2414,13 @@ composer_specific_rules:
     orchestral:
       - orch\.|La Belle Excentrique|Cinq Grimaces
     piano:
+      - '^(?:Allegro|Caresse|Fugue\-valse|Je te veux)$'  # round-2 other-type audit: 1904f8b0, 4dead613, 57ddc0f8, 1fe5f1b0
       - Gymnopédie|Gnossienne|Sarabande|Pièces froide|Sports et divertissement|Avant-dernières pensées|Chapitres tournés|Croquis et agaceries|Danses gothiques|Descriptions automatiques|Embryons desséchés|Enfantillages pittoresques|Heures séculaires|Menus Propos|Musiques Intimes|Pages mystiques|Passacaille|Peccadilles importunes|Poudre d'or|Sonatine bureaucratique|Trois sonneries|Vieux Sequins
       - chorals|préludes flasques|Carnet d'esquisses|Nocturnes|Danse de travers|Fantaisie‐valse|Le Piccadilly|Leit-motiv|Valses distinguées|Les pantins dansent|Menuet|pensée Rose\+Croix|Prière|Prélude.*(porte héroïque|tapisserie)|Rêverie de L'enfance|Tendrement|The Dreamy Fish|nouvelles enfantines|Verset laïque|Ogives|Quatre préludes
       - Cinéma|Jack-in-the-Box|6ème nocturne|L'Enfance de Ko-quo|Modéré
       - période 1906–1913
     chamber:
+      - "^(?:Aperçus désagréables|Musique d'ameublement|Sites auriculaires pour 2 pianos|Sonnerie pour réveiller le bon gros roi des singes)$"  # round-2 other-type audit: 2fbe2303, 40665c24, 5bb2016e, 0ef95b3b
       - Choses vues à droite et à gauche|En habit de cheval|morceaux en forme de poire|Relâche
     vocal:
       - Messe des pauvres
@@ -2482,6 +2495,7 @@ composer_specific_rules:
       - Ecossaises, D\. 781|Ländler, D\. 366|Komische Ländler|D\. 29|Cotillon|Grazer Galopp|Minuet.*D\. 334|D 277a|Waltz.*D\. 978|D\. 979|Wiener Damen-Ländler|Lob der Tränen
       - Grazer Walzer|Anselm Hüttenbrenner
     chamber:
+      - '\bD\.\s?(9|48|617|618|824|859|885|908|928|952)\b'  # round-2 other-type audit: bc48853a, c74b62a1, 11440ec9, 231d0817, 3c9e85fc, 3be75cba, 364327c9, 75ef53f7, 601e21e3, 234ba405
       - Fantasia in F minor, .* D\. 940|Marches militaires|Arpeggione Sonata|Trout Quintet|Death and the Maiden|Allegro.*Lebensstürme|Divertissement.*D\. 8|Grand Rondeau|Sonatine, D\. 968
     vocal:
       - Winterreise|Die schöne Müllerin|Erlönig|La pastorella al prato|Offertorium|Der Vollmond strahlt|Der Wanderer|Die Einsiedelei|Liebe, op\. 17|Totus in corde langueo
@@ -2524,9 +2538,11 @@ composer_specific_rules:
       - Bringt her dem Herren|Eile mich, Gott|Erbarm dich mein|Historia der Auferstehung|O süßer, o freundlicher|Weihnachts-Historie|Symphoniae sacrae|Ihr Heiligen|Wohl dem
   'Scott, Cyril':
     piano:
+      - '^(?:2 Pierrot Pieces, op\. 35|Danse nègre, op\. 58, no\. 5|Poems|Water\-Wagtail, op\. 71 no\. 3)$'  # round-2 other-type audit: b5870b17, 4cca604c, 1832642b, 7c15e5dd
       - Lotus Land
   'Scriabin, Alexander':
     piano:
+      - '^(?:Allegro appassionato, op\. 4|Sonata\-Fantaisie in G\-sharp minor|Variations on a theme by Mlle Egorova)$'  # round-2 other-type audit: d108efbe, ffaa21b4, d6bc13e7
       - Poème (satanique|tragique)|Vers la flamme|Fantasy in B minor|Feuillet d'album|Rêverie|Scherzo|Pieces|Poèmes|Preludes|morceaux|danses|Mazurkas|études|Impromptus|Nocturnes|Valse|Waltz|Polonaise|Quasi valse
       - Mazurka.*WoO\s?15|WoO\s?15|Mazurka.*WoO\s?16|WoO\s?16
       - Poème,?\s?op\.\s?41|Poème-nocturne,?\s?op\.\s?61|Prelude and Nocturne for the Left Hand,?\s?op\.\s?9
@@ -2617,6 +2633,7 @@ composer_specific_rules:
       - Gulistān|Fantasie Espagnole|Le Jardin Parfumé|Opus Clavicembalisticum|St\. Bertrand de Comminges
   'Sousa, John Philip':
     orchestral:
+      - '^(?:Nobles of the Mystic Shrine|Sabre and Spurs|Solid Men to the Front|The Washington Post|U\.S\. Field Artillery)$'  # round-2 other-type audit: 735d5c29, 73f64718, 9724cdf1, 6ead70a7, 570dabff
       - orch\.
       - El Capitán|Hands Across the Sea|The Thunderer
   'Spiegel, Laurie':
@@ -2651,9 +2668,11 @@ composer_specific_rules:
       - Walzer|Polka|Freiheits-Marsch
   'Strauss, Johann, II':
     orchestral:
+      - '\bop\.\s?(413|428|466)$'  # round-2 other-type audit: 46a77717, 0abadd7c, 780ffd4e
       - \b(Waltz|Walzer|Polka|Galopp|Marsch|Quadrille)\b|Accelerationen|Morgenblätter|Rosen aus dem Süden|Tales From the Vienna Woods|Vienna Blood|Vienna Bonbons|Voices of Spring|Im Krapfenwaldl|Where the Citrons Bloom|Seid umschlungen, Millionen|Elektrophor|Schnellpolka|op\.\s?297|Leichtes Blut|op\.\s?319|Leichtes Blut Galop|Light of Heart|Roses from the South|[ÉE]ljen a Magyar|Long live the Magyar|Love Songs|Wine, Woman and Song|Demolirer|Erinnerung an Covent-Garden|Postillon d'amour
   'Strauss, Josef':
     orchestral:
+      - '\bop\.\s?(39|121|133|269|281)$'  # round-2 other-type audit: 46cc3ab6, 58fbda42, a398d436, 93faedff, aa1f8f98
       - Aquarellen|Jokey-Polka|Marien-Klänge|Music of the Spheres|Ohne Sorgen|Plappermäulchen|The Dragonfly|Transaktionen|Die Schwätzerin|Künstler-Gruß
   'Strauss, Richard':
     orchestral:
@@ -2705,6 +2724,7 @@ composer_specific_rules:
       - Swedish Folk-Melodies|I Fjol gjætt'e Gjeitinn|Norwegian Rhapsody no\. 2
   'Sweelinck, Jan Pieterszoon':
     piano:
+      - '\bSwWV\s?(313|314)\b|^More palatino$'  # round-2 other-type audit: 9011bb3e, 70319e0c, ce96d366
       - Allein Gott|Ballo del granduca|Engelsche fortuyn|Est-ce Mars|Malle Sijmen|Mein junges Leben|Onder een linde groen|Pavana|Puer nobis nascitur|Fantasia in G minor|Ick voer al over Rhijn
   'Sylvestrov, Valentyn':
     piano:

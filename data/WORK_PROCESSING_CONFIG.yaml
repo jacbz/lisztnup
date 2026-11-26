@@ -321,6 +321,12 @@ excluded_composers:
   - {gid: '61ed6967-9693-40cf-8199-f70cea0203f3', name: 'Teike, Carl'}  # military marches only (Alte Kameraden); IMSLP page bypasses the query filter
   - {gid: 'a0e4ea8c-8e99-4bde-9078-7e26d8b24719', name: 'Joyce, Archibald'}  # English light music; IMSLP page bypasses the query filter
   - {gid: '1ae51eb3-4c6a-4e47-8193-7228884aeffc', name: 'Phoenix, Nick'}  # trailer music (Two Steps From Hell); tags tie the genre veto
+  - {gid: '79680330-f206-4237-97e7-603fd7fd0f2d', name: 'Hopkins, John Henry, Jr.'}  # carol/hymn writer (We Three Kings); like Lowell Mason [round 2]
+  - {gid: '8bf19a45-3a28-411d-b2c8-c4e0b535b68d', name: 'Larionov, Ivan'}  # popular folk-style song Kalinka only [round 2]
+  - {gid: '98acc52f-6764-4f9b-9815-b749779dfd03', name: 'Nicolas, Dominik'}  # co-founder of Indochine (pop/rock) [round 2]
+  - {gid: 'c5c9acb8-eaf2-41b9-b55c-5a6249dfa95e', name: 'Philippe, Pierre'}  # Les Frères Jacques pianist; chanson/cabaret [round 2]
+  - {gid: '2081bab8-f9f7-47f7-8f7a-71937e59d69b', name: 'Runyan, William M.'}  # gospel hymn-tune writer (Great Is Thy Faithfulness) [round 2]
+  - {gid: '338f9d5d-9327-4f01-bb99-0cdf22c48565', name: 'Young, Victor'}  # Hollywood film/song composer (Blue Star TV theme) [round 2]
 
 # --- Excluded Works ---
 # Individual work GIDs that should be excluded (e.g., non-classical, duplicates).
@@ -525,6 +531,68 @@ excluded_works:
   'dccbdd22-36a1-4716-8f99-952dc23a7f11': 'Gymnopédies : II. Lent et triste (orch. Roland-Manuel)'  # Satie, Erik
   'a4344ca4-ce94-4ad4-aaab-cd6f72fef089': 'St. John Passion, BWV 245: Es ist vollbracht! (orch. Stokowski)'  # Bach, Johann Sebastian
   'becafc11-27df-4a4f-892d-8066ddc23a4f': 'Violin Partita no. 1 in B minor, BWV 1002: V. Sarabande (orch. Stokowski)'  # Bach, Johann Sebastian
+  # --- audit 2026-11 round 2: version duplicates the version_merge stage cannot reach (D3) ---
+  # Partner is a promoted subwork or a part, so it has no version_family of its own
+  '0d1724dc-c610-46cb-b480-8fe8dbfc7bb3': 'Sinfonia in F major, BWV 1046a'  # Bach - early version of Brandenburg 1 (ac2f470a)
+  'caf15212-30da-4a49-b9ea-8900811fd6c9': 'Concerto D-Dur, BWV 1050a'  # Bach - early version of Brandenburg 5 (dbb7157a)
+  'f36f22ec-bca9-46ba-86c7-1dca27aec32f': 'Hungarian Rhapsody no. 10 in E major, S. 244 no. 10 bis'  # Liszt - alternative version of no. 10, in 19 Hungarian Rhapsodies (8c90ffa1)
+  '5ef65753-2695-30a5-8483-daeb19e614b9': 'Romanze: Der Vollmond strahlt, D. 797 Nr. 3b'  # Schubert - number of Rosamunde D. 797 (9ab9a509)
+  # Same family, but the titles fail the identity test
+  '52b421b1-2f11-49a8-bd26-c1028c9cef7f': 'Symphony no. 37 in G major, K. 444/425a'  # Haydn, Michael - same symphony as MH 334 (f0f1363b) with Mozart's introduction
+  '3a799426-c802-3b4c-b349-92f7e9a70e2a': 'Sonata for Violin and Continuo in G minor, B g5'  # Tartini - Devil's Trill, other version of 430c7c84
+  '5916126d-3cae-4801-8711-474df7b1f137': 'Le Willis'  # Puccini - first version of Le Villi (fbf18b70)
+  'a8a8d4dc-e22f-4134-9fea-138ad21a18e8': 'Piano Tutorial in Ten Books'  # Busoni - other edition of the Piano Tutorial in Five Parts (b75422f7)
+  'd3e44afe-0e72-46a0-b28b-ac03a441fde6': 'Études en forme de variations'  # Schumann - 1852 revision of the Symphonic Etudes op. 13 (5dfe1c03)
+  'b7a71b0f-11d9-4692-b0e6-89c651dd94de': 'Romeo and Juliet'  # Tchaikovsky - 1869 first version of the Fantasy Overture (d33ffabe)
+  # --- audit 2026-11 round 2: catch-alls and excerpts listed next to their work (D2, D4, D5 leftovers) ---
+  '008e3090-09e4-452a-b225-95fe732177a1': 'Concerto for Horn no. 1 in D major, K. 386b / 412 / KV 514'  # Mozart - catch-all; the concerto is f4d0f8eb
+  '057c5623-e8c4-496e-80e0-031a7d1e264d': 'Toccata in C major'  # Pachelbel - MB catch-all for unknown versions; numbered C major toccatas present
+  'bf4ba2cd-f566-4bf2-a6d5-3501e08df6d0': 'Fugue in C major'  # Pachelbel - MB catch-all for unknown versions; numbered C major fugues present
+  'ac8dd395-5339-32a7-a595-2fc29f5a365e': 'Lachrimae Pavan'  # Dowland - catch-all for unspecified version; the pavan is P. 15 (580dfd6c)
+  '18b1f701-6366-4325-ab05-b2d5cafa1828': 'Suite E-Dur, BWV 1006a: VI. Bourrée'  # Bach - movement of the lute version of Violin Partita 3 (4000d05c)
+  '9acb1959-ae97-4feb-8c30-832a8aab42e4': 'Lohengrin: Vorspiel'  # Wagner - already a part of Lohengrin (1d774427)
+  'ebb0d7c9-70ce-3bd7-8bfa-0eb0bbe4964a': 'Sørgemarsj over Rikard Nordraak, EG 107 (orch. Halvorsen)'  # Grieg - third-party orchestration; original is 92166391
+  '129cad0b-032f-44a2-9aa6-ec19992e3813': 'The Gondoliers, Act II: Here Is a Case Unprecedented'  # Sullivan - number of The Gondoliers (05136f57)
+  '82fbe510-addb-49a8-9f46-7fad2812b2c5': 'Nais: Orchestral Suite'  # Rameau - dances from Naïs (b5c8e05b), not a suite by Rameau
+  '9ed77e08-9ef3-4529-b507-9e27680d7ddb': "Orfeo ed Euridice: Atto III. Recitativo 'Orfeo, che fai?'"  # Gluck - number of Orfeo ed Euridice (89d3eaa1)
+  'c95d67f9-2ed2-470f-8078-0f28b970b3d7': 'Études, Book II: No. 14a. Coloana fara sfârşit'  # Ligeti - étude of the Études (b3581201)
+  'ea6b6417-bce4-3e87-a909-be75ec3c821a': 'Die Kunst der Fuge, BWV 1080: Contrapunctus 13 A 3'  # Bach - already a part of The Art of Fugue (e562bb8c)
+  # --- audit 2026-11 round 2: unaudited works and "other"-type review ---
+  'c65cd235-0b15-3583-ae0c-a7bc99616089': 'Ding Dong! Merrily on High (arr. Wood)'  # Arbeau - Ding Dong! Merrily on High: Woodward/Wood carol on Arbeau's branle; post-mortem lyricist (CURATION 3)
+  'fa7ad12a-7896-4d82-8d31-815287c47011': '6 Preludes and Fugues, K. 404a (arr. Mozart)'  # Bach - Mozart string-trio arrangement K. 404a (third-party arrangement)
+  '297e191c-5eff-41e8-8188-d39696218109': 'Kantate, BWV 18 "Gleichwie der Regen und Schnee vom Himmel fällt": Appendix, I. Sinfonia'  # Bach - lone movement of version BWV 18.x; umbrella BWV 18 is a stage-3 query regression (see apply.md)
+  '899317e8-6e4f-4e28-b664-65119f733f6e': 'Det kimer nu til julefest'  # Balle - Danish Christmas hymn (hymn-tune writer)
+  'deb27b88-cf41-4f7c-b3aa-bc3268bc3c02': 'Joyful Joyful, We Adore Thee'  # Beethoven - hymn adaptation of the Sym. 9 finale (lyricist van Dyke)
+  '5a7f9af7-d4d7-3f7d-99e1-08fbd724186c': 'The Old Refrain (arr. Kreisler)'  # Brandl - Kreisler arrangement of a Viennese popular song
+  '0ebe18b0-6652-4f9b-a3a0-cf992b2324f1': 'Deux danses, L. 103'  # Debussy - composer's 2-piano version of Danses (727783b1), not known separately
+  '7382bc42-98ee-4cc4-868d-b4674620d7cd': 'Jeux, L. 126'  # Debussy - composer's piano reduction of Jeux (2fa50190)
+  '77bb353f-9eac-44f9-be42-3d613d41925b': 'La Mer'  # Debussy - composer's piano 4-hands version of La Mer (6b73c1be)
+  '9bfb646e-9369-3ce3-bb7d-ae49604458bd': 'La plus que lente, L. 121'  # Debussy - composer's orchestration of La plus que lente (0f39c280), same title in game
+  'fd7a97f8-abd2-4c70-ae82-c14c96e15b76': 'Deutsche Nationalhymne'  # Haydn - Deutschlandlied anthem; melody already present as op. 76/3 II (a723b328)
+  'b9976fb8-5c92-4c3a-94eb-f8a0fdaafd16': 'Die Trauergondel (La lugubre gondola), S. 134b'  # Liszt - violin variant of S. 134; cello version 4b156481 is the entry
+  'ee2b44c5-ba74-4435-ab94-b82c9da84054': 'Mass in C minor, K. 427 (Levin completion)'  # Mozart - Levin completion of the C minor Mass K. 427 (712210fe)
+  'b6fbe9a4-ced4-4c80-b743-ad3c49a78525': 'Missa in C'  # Mozart - Kemme edition of the C minor Mass K. 427 (712210fe)
+  '78380f7d-4401-4686-83b9-c1bd930e1310': 'Chasing Sheep Is Best Left to Shepherds'  # Nyman - Draughtsman's Contract film cue
+  '36691d71-c336-4bd8-8fba-bdb524097723': 'Die Geschichte von Babar dem kleinen Elefanten, FP 129 (orch. Françaix)'  # Poulenc - German translation of Babar (orch. Francaix); English 31380d07 is the entry
+  '963a688c-bdda-333d-98be-65d602c38190': 'Marcha real'  # Perez Casas - Spanish national anthem
+  '574caaf5-e19e-49a6-842f-38040358b53e': 'Frère Jacques'  # Rameau - Frere Jacques nursery song, doubtful attribution
+  'c2d9f1b3-018d-4a20-8bfb-3c2a6c84132f': 'Warner Bros. Fanfare'  # Rozsa - Warner Bros. studio fanfare (single cue)
+  'fc5d9372-40ae-41cf-aa0e-ce61d03a74c2': 'La Belle Excentrique, fantaisie sérieuse pour piano à quatre mains'  # Satie - composer's 4-hands reduction of La Belle Excentrique (4138c361)
+  'd8438880-353c-42bb-8eb4-bdab5153a6fa': 'Hij komt, hij komt, die lieve goede Sint'  # Schumann - Dutch Sinterklaas children song, not by Schumann
+  'e75d6bee-98af-41a2-851c-fcaaa9c0cda1': 'Zehn Lieder von Robert und Clara Schumann, S. 569 (arr. Liszt)'  # Schumann - Liszt transcriptions S. 569 (third-party arrangement)
+  '8fd2461e-5cc7-364b-a643-7cdb1ac1a590': 'La Brabançonne'  # Van Campenhout - Belgian national anthem
+  'b45c9d29-b31c-430f-942a-de490900a162': 'Le Barbier de Séville'  # Verdi - misattributed French version of Rossini's Il barbiere (adeb0cf7); steals the Sinfonia part
+  'c8f9b1cb-94ac-40bd-9a54-8a049d98406a': 'The Four Seasons Recomposed (arr. Richter)'  # Vivaldi - Max Richter recomposition (third-party)
+  'fcd15fe9-1877-4861-b15f-fdfd10706d87': 'Henry V: A Shakespeare Scenario (arr. Palmer)'  # Walton - Palmer arrangement of Henry V (third-party)
+  'a105d1c9-f765-48a9-9373-564a3f1f005f': 'Promenade symphonique dans un paysage musical'  # Ferrari - musique concrete tape piece, no performers and no type
+  '4bbdad02-af39-4bda-a1d2-70604eca64a2': 'Saliceburry Cocktail'  # Ferrari - electroacoustic tape piece, no performers and no type
+  '998ea997-b047-4b41-8f75-7ea5cfb87d14': 'Mortuos plango, vivos voco'  # Harvey - tape piece, no performers and no type
+  '890e74d0-cba5-451d-8d14-d50267b98ce0': 'Klangfiguren II'  # Koenig - electronic studio piece, no performers and no type
+  '3fc70a36-75ad-47a7-902e-64c95a5f3248': 'Glissandi'  # Ligeti - electronic tape piece Glissandi, no performers and no type
+  '25923952-f4f5-4447-87cb-b6a1a2f1165d': 'Music on a Long Thin Wire'  # Lucier - sound installation, no performers and no type
+  'f4cf8e97-6aad-49dd-9553-5fdf08b469ce': 'Visage'  # Berio - tape piece Visage, no live performers and no type
+  '5f786bb4-163a-4997-8d86-c17e4d26ed5c': 'Canzoni per sonare'  # Frescobaldi - 1608 multi-composer anthology; all parts are G. Gabrieli canzonas
+  '94058917-3b85-4bc0-b4a9-c97daeaeec0e': 'Three Moments from Treemonisha (A Concert Paraphrase)'  # Adler - only track is Joplin's own A Real Slow Drag (Dowling), not Adler's paraphrase
 
 # --- Work Hierarchy Overrides ---
 # Promote true standalone works out of MusicBrainz container parents.
@@ -620,6 +688,20 @@ wss_overrides:
   '11f48c5e-5ee9-4646-9826-fb7c2fccce7f': 5.4 # Swan Lake
   'bcc558d9-b9d5-39cd-b599-df5a988b9eee': 2.5 # Memories of the Alhambra
   '15649d4e-2dd2-4211-84bc-f5d2d316203a': 4.0 # Messe solennelle en la majeur, op. 12
+  # --- round 2: committed works lost only at the 1.39 WSS floor (3 recordings after R6); kept at MINIMUM_WSS ---
+  '3fb51cb5-5d36-4ef2-a957-21b041bdac56': 1.4 # Alwyn - The Magic Island
+  '71b1ad6d-6e0f-4d4b-aeec-54ec7a7dce4c': 1.4 # Atterberg - Symphony no. 3
+  '7c88c921-32ac-4342-a37e-61a4b748c8de': 1.4 # Bax - The Happy Forest
+  '7528f5af-ec7d-4c13-a441-02dff788c471': 1.4 # Thalberg - Fantasia on La Donna del Lago, op. 40
+  'd17435a7-7db3-4f43-b2fd-63f22336cdd9': 1.4 # Thalberg - Grand Caprice on La Sonnambula
+  'a8cc64fe-261d-4c1d-a240-71af8f408f5b': 1.4 # Thalberg - Grande Fantaisie on Beatrice di Tenda
+  '85e5983e-34a9-49bc-8450-e4c55c020eb6': 1.4 # Thalberg - Piano Concerto, op. 5
+  'c199ecec-7918-475a-9a8c-545324832226': 1.4 # Villa-Lobos - Symphony no. 10
+  '46196fff-67f7-4a5d-a0cd-2163859a39c5': 1.4 # Vivaldi - Cantata RV 654
+  'ad2bb044-a1a1-4713-87a5-31aad32b6a8e': 1.4 # Siegfried Wagner - Bruder Lustig
+  '26490798-ee06-4fa8-a8e5-ea50e1355c66': 1.4 # Weiner - Hungarian Folk Dances, op. 18
+  'cf04e515-bbd9-39d7-884d-04c6817544e2': 1.4 # Widmann - Musikalischer Tugendspiegel 15
+  'bc5fd14e-49f3-37be-9c8a-258829b5dfc0': 1.4 # Widmann - Musikalischer Tugendspiegel 6
 
 # --- Part Significance Score (PSS) Overrides ---
 # These parts will be upgraded to be the most significant part for their work.
@@ -678,6 +760,27 @@ title_overrides:
 # part (process_musicbrainz.py, stage 1.5). These stay standalone.
 orphan_merge_exceptions:
   - 'c9790161-7aaf-4ddb-9c78-caf216666617' # Albéniz - Asturias (Leyenda): standalone guitar piece, work_exceptions in the query
+
+# --- Version Merge ---
+# Works of one composer in the same MusicBrainz version family (query: version_family) that
+# share a base catalogue number or a similar title are one entry (process_musicbrainz.py, stage 3.2).
+# winners: the entry to keep whatever the recordings say.
+# kept_apart: groups of family members that are distinct pieces; never merged with each other.
+version_merge:
+  winners:
+    - 'bf7e3ad3-4d47-3425-aa5f-8cc8c91d53ed' # Gershwin - Rhapsody in Blue (orch. Grofé): the standard concert version, work_exceptions in the query
+    - 'f60fc4e3-1099-4993-8f28-915b67eae30b' # Górecki - Harpsichord Concerto op. 40: the original; the piano version 72aaa793 has more recordings
+    - 'bb17c9dc-62c3-4748-b8a9-8bf3040a420d' # Bach - Cantata BWV 69a (1723) over the 1748 reworking BWV 69 (686b633b)
+    - 'e0de3884-67b0-4393-976a-d3f320cc1637' # Bach - Suite BWV 818a, the fuller version (BWV 818 f3c8b189)
+    - '4d5f8c7b-ac32-438f-9860-86195169df5c' # Handel - Rinaldo HWV 7a (1717 revision): 394 recordings, the arias; the 1711 entry HWV 7 (b57e6315) has 8
+  kept_apart:
+    - ['5364d796-ca6e-4b24-b605-f802d905583a', 'b71b611d-bd0a-443d-a48c-0b30c875b3fc'] # Beethoven - Violin Concerto op. 61 / its piano version op. 61a
+    - ['f9dc3b83-e6db-4a95-af66-a43b66d6fa16', '761944ce-af2e-46c8-9623-e894e9f27522'] # Bach - BWV 30.1 and 30.2 are different cantatas
+    - ['e4594957-2477-407c-a35f-adbbdcd48cd5', '615ae7e7-9ba4-4227-a673-2a631471542b'] # Liszt - La lugubre gondola I and II, S. 200/1 and /2
+    - ['b800dd41-6e68-40af-9fe4-6f0e36d9dd93', '248ebb3a-d700-4b24-ac4e-ac14be01d0ff'] # Haydn - Seven Last Words, orchestral and string quartet
+    - ['77bccb37-ea7a-4535-ae31-3ba650b2c172', 'a8e4b15d-f051-4cfa-a8e5-2929bd877ac8'] # Dvořák - Slavonic Dances op. 46, piano duet and orchestra
+    - ['fe45e206-57f3-343f-a28c-53ab7b30c6e4', '14b1ddad-4559-4c31-9da6-36f42effd601'] # Mozart - Flute Concerto 2 and Oboe Concerto K. 314, both standard repertoire
+    - ['f82a5e63-0b6c-433d-8c55-ce990582cfe9', '0a13584c-c3ac-4620-9303-7d45c963fb1d'] # Bach - Magnificat BWV 243 and the E-flat Christmas version BWV 243a, recorded separately
 
 # --- Deezer ID Overrides ---
 # Manually set the Deezer IDs for specific works/parts, e.g. to feature a specific segment
@@ -934,6 +1037,7 @@ manual_classification_overrides:
   # Haydn, Joseph
   '947c58d4-8311-47ce-a59a-f4ef781bb5c6': vocal  # The Seven Last Words of Our Savior on the Cross, Hob XX:2 (was orchestral)
   '248ebb3a-d700-4b24-ac4e-ac14be01d0ff': chamber  # The Seven Last Words of Our Saviour on the Cross, Hob. XX:1B, op. 51 (was orchestral)
+  'd770b1d6-4ef4-4f20-a19e-b6eb141ef4c9': piano  # Septem Verba Christi in Cruce, Hob. XX:1C: MB 'for piano' (was orchestral)
   # Hindemith, Paul
   '1e31d333-2345-4faf-9c19-1839bf247dc3': chamber  # Sonata for Bass Tuba and Piano (was vocal)
   '9a0b85c3-89fa-491a-9960-07ff3adbf38b': chamber  # Sonata for Bassoon and Piano (was vocal)
@@ -1246,3 +1350,526 @@ manual_classification_overrides:
   # d’India, Sigismondo
   'ab987d72-2592-3a53-b982-f3e9311e9d96': vocal  # Da l'onde del mio pianto (was other)
   'ed4dde93-ce57-448a-9bdb-91008ead997c': vocal  # Torna il sereno zefiro (was other)
+  # --- audit 2026-11 round 2: "other" types and verified retypes ---
+  # Achron, Joseph
+  '529f0ea5-630d-39e5-a007-5abe8b54d9e4': chamber  # Hebrew Melody (was other)
+  # Adams, John
+  '6ab33246-7134-438f-81f7-44af44c8e21b': concerto  # Absolute Jest (was other)
+  # Aguado, Dionisio
+  'a0dc450a-1b78-4fbf-8238-aabd142e9787': solo  # Fandango variado, op. 16 (was other)
+  # Aho, Kalevi
+  '094a4aa2-1575-46bd-9c76-a10378600a4c': concerto  # Sieidi (was other)
+  # Alfvén, Hugo
+  'aafd8604-5ca3-43a3-b7ef-4773c3e2bd50': ballet  # The Prodigal Son (was other)
+  # Alkan, Charles‐Valentin
+  '12bc7cc4-a685-4e78-8b46-03155a5172d5': piano  # 2 Petites pièces, op. 60 (was other)
+  # Alwyn, William
+  '82e993f4-d3d1-40b6-a8e8-ba61ef826982': orchestral  # Elizabethan Dances (was other)
+  # Amirov, Fikret
+  '4b0a9fca-0c93-4ed4-a0f6-16e160bb84ba': orchestral  # Azerbaijan Capriccio (was other)
+  # Amner, John
+  'b5195fec-0c38-42ba-a51f-79473f1fb0e0': vocal  # Come, let's rejoice (was other)
+  # Arban, Jean-Baptiste
+  '8080db6b-2440-4c8e-bce6-1b551b64bf91': chamber  # Fantasie Brilliante (was other)
+  '920cb7c3-39b3-457b-922e-4323a453c2a5': chamber  # Le Carnaval de Venise (was other)
+  # Arensky, Anton
+  '1b710639-0748-48de-b1b8-6c3b1a42693d': orchestral  # Egyptian Nights Suite, op. 50a (was other)
+  # Arnold, Malcolm
+  'c63ad256-312b-4a18-9896-aabddf25af84': orchestral  # English Dances, Set 2, op. 33 (was other)
+  'a9addf8c-34df-43e1-9a73-bec0f08088ae': orchestral  # Four Scottish Dances, op. 59 (was other)
+  '57cda247-0fa7-3df0-bc48-f0d50bc998bf': concerto  # Serenade for Guitar and Strings, op. 50 (was other)
+  # Assad, Sérgio
+  '9f9851df-c93e-4c99-9e74-e60ee4f30502': solo  # Aquarelle (was other)
+  # Auerbach, Lera
+  'b7d3d2fa-a6a2-42d4-b028-0fca7448bd49': vocal  # 72 Angels “In splendore lucis” (was other)
+  # Babaiee, Pedram
+  'ffed480a-1f7b-4ef3-a971-80e4bb6adb61': piano  # Suite for solo Piano: no.1 in C# minor (was other)
+  # Bach, Carl Philipp Emanuel
+  '090ef217-d79d-43d3-a17d-ba7a7f7f0a40': piano  # Fantasia in D major, Wq 117 no. 14, H 160 (was other)
+  '01248af2-8e0c-4978-a061-2e93013ac5fb': piano  # Fantasia in E-flat major, Wq. deest., H 348 (was other)
+  'a343fa24-bb91-4ca0-8991-8b29cf1c5147': chamber  # Sonata in E major, H. 506, Wq. 84 (was other)
+  # Bach, Johann Sebastian
+  '81b70037-1670-4f2f-b8cc-2d68f7994358': piano  # Allemande in G minor, BWV 836 (was other)
+  '1e760ef5-b5f7-3b9e-b702-a4bdd1a57eb0': vocal  # Komm, Jesu, komm, BWV 229 (was organ)
+  '247832c0-5cbe-3446-9bbd-d104e5c1e096': vocal  # Now Thank We All Our God (was other)
+  '8a961c22-2c35-4007-879e-d2e5adf9a6e7': vocal  # Sei Lob und Ehr, BWV Anh. 62a (was other)
+  '59d5880c-c450-4c39-bfbd-5a770f8a24b2': piano  # Suite in g-Moll, BWV 822 (was other)
+  # Bach, Wilhelm Friedemann
+  '1edbbfac-9167-4642-af07-cdf3d51e1870': piano  # 12 Polonaises, F. 12 (was other)
+  '19929b51-1bf6-4826-9e34-95f010352788': chamber  # 6 Sonatas for 2 Flutes, F. 54-59 (was other)
+  '5ef3ff2c-0712-4ea5-a081-cd27183df483': piano  # Sonate in G-Dur, F. 7 (was other)
+  # Balbastre, Claude
+  '30f4e806-e297-4638-944f-73dde1a9be53': organ  # Première Suitte de Noëls (was other)
+  # Ballard, Robert
+  '1f58a238-2f04-30f2-b85b-aa58f1b64e90': solo  # Branles de village (was other)
+  # Banchieri, Adriano
+  'f90f6a37-6d76-32ad-bf3c-ace642ecf3e2': vocal  # Contrappunto bestiale alla mente (was other)
+  # Barber, Samuel
+  '63c674fe-0204-4f3f-b197-a949ffc60190': vocal  # Agnus Dei (was other)
+  # Basford, Daniel
+  '6b340a02-a5ca-4e14-abbe-db46b03dbe48': orchestral  # The Siege of Kenilworth (was other)
+  # Beethoven, Ludwig van
+  '092061c5-c602-35d6-8e38-6b089c06643f': organ  # Grenadier March for Mechanical Clock in F major, Hess 107 (was other)
+  '15c62b7b-c682-4f7e-8299-0edd31d23e7f': chamber  # Prelude and Fugue for 2 Violins and Cello in E minor, Hess 29 (was other)
+  '82032af0-250a-4a99-95ea-e798c762aee0': chamber  # Six Ländler for 2 Violins and Bass, WoO 15 (was other)
+  # Benjamin, Arthur
+  '67096d24-5c3c-4d22-8186-568a5848f5d3': orchestral  # Two Jamaican Pieces (was other)
+  # Biber, Heinrich Ignaz Franz von
+  'b8dd6083-41b8-45c7-8093-9315eab349df': chamber  # Fidicinium sacro-profanum (was other)
+  'cf85b8d9-499b-44a7-bdb5-ded53633a835': chamber  # Sonata for violin & continuo No. 84 in E major, C. 108 (was other)
+  # Blamont, François Colin de
+  '02c00355-be2d-4f4a-ba68-ecac3b6bd5f5': opera  # Les Fêtes grecques et romaines (was other)
+  # Boismortier, Joseph Bodin de
+  '50c667b8-87c4-4cca-95c4-928ecb1b3dad': chamber  # 2 Divertissemens de campagne, op. 49 (was other)
+  # Boulanger, Lili
+  'f016b436-d7f3-4730-a868-66bc6b13a783': orchestral  # D’un soir triste (was other)
+  # Boulez, Pierre
+  '4683146b-2a9f-408d-be04-c2809bfbad13': solo  # Dialogue de l’ombre double (was other)
+  # Brahms, Johannes
+  'ca2d13aa-82c0-4d69-8dfe-433c5fe09b5e': chamber  # F-A-E Sonata (was other)
+  '9a0304eb-1bd3-4bdd-9fa9-150511699a82': piano  # Hungarian Dances for Solo Piano, WoO 1 (was other)
+  'b1971665-59e4-4fe2-a9f6-b8d807ac2e0b': chamber  # Liebeslieder Waltzes, op. 52a (was vocal)
+  '82355e50-73d4-4ecf-bd72-67ba7265bc67': chamber  # Neue Liebeslieder, op. 65a (was vocal)
+  # Bridge, Frank
+  '61d07cac-e8d0-44af-9e4c-da215efa1d75': orchestral  # Lament (was other)
+  # Britten, Benjamin
+  'f3a08ec7-df3d-40d8-b571-426eb2a6eddf': opera  # Gloriana (was orchestral)
+  # Cage, John
+  '08b0a750-9900-46c5-b979-87c98ea8f763': piano  # ASLSP (was other)
+  'd423a9d8-a9b5-427b-823e-3dc46259b099': vocal  # Four² (was other)
+  # Chopin, Frédéric
+  'a7edf93f-0b82-35c1-bc27-f9c2efc29923': chamber  # Introduction and Polonaise brillante for cello & piano in C major, op. (was piano)
+  # Choveaux, Nicholas
+  '9aa4cb0d-53c5-4313-a9d8-d19738ce9a18': organ  # Three Pieces (was other)
+  # Clarke, Rebecca
+  '26977aaa-1921-4579-a6b6-ad2661bd5772': chamber  # Epilogue (was other)
+  # Copland, Aaron
+  '7fe21d18-c8b0-49f0-99d2-461ef751a9a5': orchestral  # Emblems (was other)
+  'a99f1a46-4969-4dd6-9710-bf40ad77d9b2': piano  # Piano Fantasy (was other)
+  '5941ff4e-7ec5-474f-ad14-5612110813f3': orchestral  # Preamble (for a Solemn Occasion) (was other)
+  # Corelli, Arcangelo
+  '2711c966-78ef-406d-9405-56a38e597ca5': chamber  # Sonata a Quattro, WoO 4 (was other)
+  # Corigliano, John
+  'efad75fc-93b2-40ab-a37c-3fd6f66e5432': chamber  # Soliloquy (was other)
+  # Corrette, Michel
+  'd377713b-b706-4634-b159-f71ec881f174': piano  # La victoire d'un combat naval (was other)
+  # Czerny, Carl
+  '6e61ed1e-ef65-3fa7-ae7b-fd134576a71a': piano  # Variationen über den beliebten Wiener Trauer-Walzer von Franz Schubert (was other)
+  # Dean, Brett
+  '276f8a54-5ed6-4db6-970f-80f09b762f51': orchestral  # 3 Memorials (was other)
+  # Debussy, Claude
+  '17320acd-cd07-426b-a726-92762e71453a': chamber  # Le Triomphe de Bacchus, L. 38, CD 33a (was other)
+  # Delius, Frederick
+  'b7efae03-730d-495f-bdba-edaf4d6d82f4': orchestral  # Appalachia, RT ii/2 (was other)
+  '28ca82a3-40b3-41c9-8ce0-7b21b80bfd8a': vocal  # Sea Drift, RT ii/3 (was other)
+  # des Prez, Josquin
+  'f817c250-24d7-4348-9b01-61597e2821f1': vocal  # Ut Phoebi radiis (was other)
+  # Dohnányi, Ernő
+  '48183d32-c7ff-4c4e-84a5-c2895afd4ef2': piano  # Pastorale "Hungarian Christmas Song" (was other)
+  # Dufourt, Hugues
+  '52ae1370-2cdf-481b-ad11-4ca2d5abe10f': chamber  # Burning Bright (was other)
+  # Duruflé, Maurice
+  '694beb6c-3100-41fe-9ccc-4ef0c147490f': orchestral  # Trois danses, op. 6 (was other)
+  # Dusík, Jan Ladislav
+  'a78afc4b-4b04-3ac9-aba5-217fcd6b5498': piano  # Tableau "Marie Antoinette" / "The Sufferings of the Queen of France" i (was other)
+  # Dutilleux, Henri
+  '28b5b43d-cb9e-486f-bd03-68671521d281': piano  # Le Loup (was other)
+  # Dvořák, Antonín
+  '57438e6b-29fc-4105-8e33-43551754b4e8': vocal  # Moravian Duets, B. 107 (was other)
+  # Dyer, Susan H.
+  '8468a472-92ec-4ab5-bcf9-93ffceaa1bda': chamber  # An Outlandish Suite: No. 2. Florida Night Song (was other)
+  # Eastman, Julius
+  '50c0f575-fa2c-471b-9c2c-e8b63efeac46': chamber  # Femenine (was other)
+  # Eespere, René
+  'bb72830f-cfc0-4471-875f-283dd1a26de3': chamber  # Trivium (was other)
+  # Elgar, Edward
+  'f51c2e53-c744-46bd-805c-e18316880077': solo  # Études caractéristiques, op. 24 (was chamber)
+  # Englund, Einar
+  'd69ff8c9-1222-45dd-a14a-a293aec3a1c9': orchestral  # Sarja musiikista elokuvaan Valkoinen peura (was other)
+  # Eyck, Jacob van
+  '65c914da-981e-455c-99a1-a5b41f639e9f': solo  # Fantasia & Echo, NVE 16, M/T 15 (was other)
+  # Fauré, Gabriel
+  '59554d90-8b5a-4bc8-b7a3-aa91d03c2798': chamber  # Souvenirs de Bayreuth (was other)
+  # Feldman, Morton
+  '377da472-d8b3-42c4-9f56-cb47d2c86455': vocal  # Christian Wolff in Cambridge (was other)
+  'ea863a46-f443-4bc2-965b-975bd3eb9bf4': piano  # For Bunita Marcus (was other)
+  '60e1e2f2-c202-44c0-a25d-180ccbcf80ec': chamber  # For Philip Guston (was other)
+  # Finger, Gottfried
+  'ffdb7f01-72d4-4da9-a66c-3ebac4fdf958': chamber  # Sonata no. 2 in D major (was other)
+  # Fortner, Wolfgang
+  '3f6a5528-af4f-4aea-a242-76cd7522e3cc': vocal  # The Creation (was other)
+  # Frescobaldi, Girolamo
+  'c7fdec72-2166-434f-849f-ca81d1c3af60': chamber  # Canzon 29 a 8, F 8.54 (was other)
+  # Ginastera, Alberto
+  '062abafb-7a27-4bcf-8425-130ef12e3625': piano  # 3 piezas, op. 6 (was other)
+  '44b17881-72aa-4a10-89d9-ff222dcbde89': solo  # Guitar Sonata, op. 47 (was other)
+  '3c326cfa-1b69-47ae-9263-e7942e6171fb': piano  # Milonga (was other)
+  # Giuliani, Mauro
+  'b548a924-fd4e-3b59-8b67-7c5cdfca3297': solo  # Rossiniana no. 1, op. 119 (was other)
+  # Glass, Philip
+  'd9df1f39-da5d-4cbb-997e-bc42f494f284': chamber  # Music in Fifths (was other)
+  '67cc1afd-6cbb-41f6-b70d-f6df8f94311b': chamber  # Passages (was other)
+  # Glazunov, Alexander
+  '08e2897e-4ec2-49d0-bd8b-c1eee723b9d6': piano  # Idylle, op. 103 (was other)
+  '805e8ef2-3afc-45b4-b542-cc1aafdca43e': orchestral  # Poème lyrique, op. 12 (was other)
+  # Glière, Reinhold
+  '7d7a46dc-3c86-47e1-91a3-a14df40bfaeb': chamber  # 2 pièces pour contrebasse et piano, op. 32 (was other)
+  '64214e8a-dba2-42c9-96bf-3587f472f1d3': chamber  # Duos pour violon et violoncelle, op. 39 (was other)
+  # Gould, Morton
+  'd3a98c98-e73a-4974-95fe-9139ab2874ce': orchestral  # Spirituals in Five Movements for String Choir and Orchestra (was other)
+  # Grainger, Percy
+  'b8f19080-3ff4-4fec-be9d-3e8de5461731': piano  # Handel in the Strand (was other)
+  '2f855fcc-1dad-4fc8-b32b-516261aa7c6d': piano  # Paraphrase on Tchaikovsky's Flower Waltz (was other)
+  # Granados, Enrique
+  '7199f82d-51a5-4edd-9c15-b5f501262f59': piano  # Libro de horas (was other)
+  # Grandjany, Marcel
+  'dfe73df6-a58e-4b0f-bb56-b8e5ed51dec1': solo  # Rhapsodie, op. 10 (was other)
+  # Gregson, Edward
+  '2a229cc8-845e-4d48-a829-6e633deb7b62': orchestral  # Music of the Angels (was other)
+  # Grieg, Edvard
+  'e7b747ee-5761-4930-b4b3-fe94084b1eed': vocal  # Ave, maris stella, EG 150 (was other)
+  # Grofé, Ferde
+  '77e1eaaa-f43b-41e3-9388-49671b368304': orchestral  # Mississippi Suite (A Tone Journey) (was other)
+  # Guarnieri, M. Camargo
+  'e8651e9c-8441-444a-a3ba-0da5f5b5a7f7': piano  # Brazilian Dance (was other)
+  'efe602a6-ad07-4102-883e-c6cc1ea7e6f7': piano  # Dança negra (was other)
+  # Guastavino, Carlos
+  'e6a7de8e-0ac5-4646-aa0a-33eddfca7c94': piano  # Bailecito (was other)
+  # Gubaidulina, Sofia
+  '69a89fe9-cf9c-4b3a-b02f-5fe52b181c40': orchestral  # The Light of the End (was other)
+  'a2ecdbce-df4f-41d8-8e74-846bf53c044a': orchestral  # The Wrath of God (was other)
+  '80ae7ac2-5f15-4100-9178-a3ca24e00d14': piano  # Toccata-Troncata (was other)
+  # Guy, Barry
+  '77a53077-3a03-4948-b479-641473d635dd': chamber  # Celebration (was other)
+  # Halvorsen, Johan
+  '9b4f2f7b-3d31-40f4-b360-cb98e8765849': concerto  # Danse norvégienne No. 2 (was other)
+  # Handel, George Frideric
+  'a080fef7-f9e1-4438-8338-1fb3df5d700a': orchestral  # Almira Suite (was other)
+  '1e7ca6f2-344d-407f-979d-a84922b4d05f': orchestral  # Suite From the Operas Florindo and Daphne (was other)
+  'ea8241cb-a126-456e-93c0-9874f88f4b3d': piano  # Suite in G minor, HWV 453 (was other)
+  # Hanson, Howard
+  'c286fb42-1634-4762-9160-6ccbc682ea13': orchestral  # Suite from Merry Mount (was other)
+  # Haydn, Michael
+  'e8a02c6e-c340-35c5-b15f-194003b43180': vocal  # Canon in 4 parts "Glück fehl' dir vor allem", WoO 171 (was other)
+  # Henselt, Adolf von
+  '7f389130-26a6-42c5-98a6-5e13d5a586bc': piano  # Douze Études de salon, op. 5 (was other)
+  # Henze, Hans Werner
+  'ffde0b28-0bb7-4e48-8f25-45159e52d70a': chamber  # Carillon, Récitatif, Masque (was other)
+  # Higdon, Jennifer
+  'c240e4fd-8c02-4371-9c23-5fbfda129985': orchestral  # blue cathedral (was other)
+  # Hillborg, Anders
+  '5af33a27-1920-4c8d-8cf0-03b48a7918ec': concerto  # Bach Materia (was other)
+  # Holmès, Augusta
+  'a276b89d-682e-4ce7-ba69-375647970988': orchestral  # Ludus pro patria (was other)
+  '35ede20b-b15b-465f-aea6-f19d80bf2bba': orchestral  # Roland Furieux (was other)
+  # Holt, ten, Simeon
+  '584793f0-d0d0-401a-a62d-bb8b35e15148': piano  # Solo Devil's Dance II (was other)
+  '551ff4fd-524d-497e-8a97-77716715e317': piano  # Solo Devil's Dance III (was other)
+  # Honegger, Arthur
+  '72e2883a-6c06-4494-81ed-2c476b3fc0de': piano  # Sept pièces brèves, H. 25 (was other)
+  '59bee22f-8da2-413f-bf5f-851fbad50221': chamber  # Sonatine for Violin and Cello in E minor (was other)
+  # Houghton, Phillip
+  '102e7318-975e-441c-aaa4-64c90922bf34': solo  # Stélé (was other)
+  # Huet, Gregorio
+  'ba56d8bc-a6ad-30bf-a7fa-678cd2f8a60b': solo  # Fantasia (was other)
+  # Hummel, Johann Nepomuk
+  '3b5430dc-72ac-404c-b8b6-ce1f655046d3': piano  # Rondo, op. 11 "Rondo favori" (was other)
+  # Humperdinck, Engelbert
+  '3bbdac86-931c-457e-8882-176bedd26ebe': opera  # Das Mirakel, EHWV 151 (was other)
+  # Härma, Miina
+  '68354fef-13c8-411a-ba21-86b717151170': vocal  # Tuljak (was other)
+  # Ibert, Jacques
+  '7b351d44-4eb8-413c-b643-c26ff5f8bdab': chamber  # Jeux (was other)
+  '16e71da5-93f3-4b25-9245-22dd4082ffd4': piano  # Six Pièces (was other)
+  # Indy, Vincent d’
+  '70ea9734-bca0-4c2f-b706-6ee18092271b': piano  # Poème des Montagnes, op. 15 (was other)
+  '565a1548-4be5-4e0c-86b3-e9a2104cccd1': piano  # Tableaux de voyage, op. 33 (was other)
+  # Jarzębski, Adam
+  'bf89f0de-e7db-4f11-a276-c5eb783e7600': chamber  # Tamburetta (was other)
+  # Johnson, Dennis
+  '69a9105d-69be-4ffd-b168-c2700a278eac': piano  # November (was other)
+  # Joplin, Scott
+  '2ce8cd50-c896-4dcc-9d8d-d8534426ac5b': piano  # The Easy Winners (was vocal)
+  # Kilar, Wojciech
+  'b2cbef2b-0a1e-49d1-b441-0a611b5635b5': orchestral  # Orawa (was other)
+  # Knaifel, Alexander
+  'e39344f2-0e9e-464d-b55e-37984c16f346': vocal  # Chapter Eight - Canticum Canticorum (was other)
+  # Kraus, Joseph Martin
+  '3bf62212-2728-481a-ae9a-266b35d22165': orchestral  # Funeral music for Gustav III, VB 42 (was other)
+  '17882fca-5633-4ecb-8fa6-acb67237a199': orchestral  # Zum Geburstage des Königs, VB 41 (was other)
+  # Kuhnau, Johann
+  '9b52b77b-d83f-4cb6-b693-8965d51378dc': piano  # Sonata Quarta "Hiskia agonizzante e risanato": Il lamento di Hiskia pe (was other)
+  # Lassus, Orlande de
+  'e170e031-3c10-4d4c-8a7d-7b15377feee3': vocal  # Psalmi Davidis pœnitentiales (was other)
+  # Lawes, William
+  '49b4362c-442e-4b1d-b8bc-ac0ba97ad8a0': vocal  # The Triumph of Peace (was other)
+  # Lefébure‐Wély, Louis James Alfred
+  '877f4f20-0fd3-4203-8ff3-2ef14ae924b1': organ  # Meditaciones religiosas, op. 122 (was other)
+  # Liszt, Franz
+  '912c0f78-0868-4c4a-ad54-2cceb8af98db': chamber  # Die Zelle in Nonnenwerth, S. 382 (was vocal)
+  '2437905f-00ae-4409-b6df-a181a99ba0a4': chamber  # Die drei Zigeuner, S. 383 (was other)
+  'f200ea79-b1e6-43f1-811c-dfd87665a220': organ  # Einleitung, Fuge und Magnificat, S. 672b (was vocal)
+  '546cb508-1ab0-42c9-8f28-ca7b233bdddf': chamber  # Romance oubliée, S. 132c (was other)
+  '1d49be0d-af48-4dc6-94c3-256fda342d7a': orchestral  # Rákóczy March, S. 117 (was other)
+  # Lully, Jean‐Baptiste
+  '3597c712-2083-4d17-980d-d386f7c7b61c': opera  # Psyché, LWV 45 (was other)
+  # Lutosławski, Witold
+  '40e7d25a-0804-49dc-8766-d208e40bc63a': vocal  # Lacrimosa (was other)
+  # MacDowell, Edward
+  '3ce48a11-e4a1-4e15-84cf-3cee883fd3e8': chamber  # Romanze, op. 35 (was other)
+  'ca3a0046-b240-4b3c-ad09-6ea39b76acad': piano  # Two Fantasy Pieces, op. 17 (was other)
+  # Maderna, Bruno
+  'bbc5971d-9047-4ef9-9cfe-93cf29a60e50': chamber  # Musica su due dimensioni (was other)
+  # Malipiero, Gian Francesco
+  '17a9e848-2844-4547-a2db-c58c3976451e': orchestral  # Preludi autunnali (was other)
+  # Marais, Marin
+  '07f4150a-2a13-4710-a763-14a3a17bf8f5': chamber  # La Gamme en forme de petit Opera (was opera)
+  # Martucci, Giuseppe
+  'f42195bb-3b56-422e-9a94-d6c09fac12fc': piano  # 2 notturni, op. 70 (was other)
+  'abc4af36-6b87-443b-b3d5-fc4ff551e553': piano  # 6 Pezzi, op. 44 (was other)
+  # Martynov, Vladimir
+  'f95176c4-1e8e-4d2c-8ce2-4cb749e4512c': vocal  # Iliad (was other)
+  # Massenet, Jules
+  '3009eb75-c8ec-4e1d-9441-29e1cd2401e9': piano  # Rêverie du pauvre (was other)
+  'b472b512-5d01-423c-965e-a32a48f2a795': orchestral  # Scènes pittoresques (was other)
+  # Mattheson, Johann
+  '3bfad5e2-e3e9-4886-8a30-f8fc1207ab39': piano  # Les doits parlans (was other)
+  # McAmis, Hugh
+  '2d9021ec-27ad-43c1-9248-79f2545e384c': organ  # Dreams (was other)
+  # McGlynn, Michael
+  '2b35cfce-080c-4f0e-8c3e-d693da1123ac': vocal  # Hinbarra (was other)
+  # Medtner, Nikolai
+  '61217b6d-7174-4b36-aea4-ca706a33da49': piano  # Two Pieces, op. 58 (was other)
+  # Mendelssohn, Fanny
+  'e16ebca6-d2b8-4125-a76e-c38cdcf31abf': piano  # Allegro molto in C minor, H-U 413 (was other)
+  'db924bd9-35c4-496a-9e02-754b7f55e099': piano  # Introduction and Capriccio in B minor (was other)
+  # Mondonville, Jean‐Joseph de
+  '52596c9d-0540-417a-8714-6b192e8d6a6f': opera  # Le Carnaval du Parnasse (was other)
+  # Moniuszko, Stanisław
+  '9c7e89e5-37ef-4545-b818-6e49a3ed97ed': opera  # Halka (was other)
+  # Montero, Gabriela
+  'd40e346f-e62f-4fcd-9f76-3e7fd5329e71': piano  # Rachtime (was other)
+  # Moreno Torroba, Federico
+  'da9fbf93-4be0-4fd8-ac44-8febf0f9041d': solo  # Aires de la Mancha (was other)
+  # Moszkowski, Moritz
+  '04eb8d77-1d74-48e1-8045-589c70119115': piano  # 6 Piano Pieces, op. 15 (was other)
+  # Mozart, Franz Xaver Wolfgang
+  '146be4df-727f-4cbf-b76d-fea0691b92d5': piano  # Fünf Variationen über die Romanze aus der Oper Joseph von Méhul, op. 2 (was other)
+  # Mozart, Leopold
+  '047ed150-6bdf-437b-9bbb-accecf584d8c': orchestral  # Die musikalische Schlittenfahrt (was other)
+  # Mozart, Wolfgang Amadeus
+  '1a8d5de7-b8ad-353f-b025-7c0bfb1b3b2a': vocal  # Canon in 3 Parts in C minor, K. 382a/229: "Sie ist dahin" (was other)
+  '47b8ef78-6ba3-3a1f-a852-4062741bada4': vocal  # Canon in 4 Parts in G major, K. 509a/232: "Lieber Freistädtler, lieber (was other)
+  # Mudarra, Alonso
+  '7804c0f2-e6d5-41a8-8cd0-cf192f1bfdfb': solo  # Pavan and galliard d'Alexandra (was other)
+  # Muffat, Georg
+  'a80013dd-fd7e-42a8-96f6-fb2e1085f5c7': chamber  # Sonata in D Major (was other)
+  # Murcia, Santiago de
+  '23261895-7812-431a-85e1-c2e076da86b7': solo  # Canarios (was other)
+  # Mägi, Ester
+  '1d7ae1df-6a7f-456d-ae9e-f982f7a3c7eb': chamber  # Cantus (was other)
+  # Nebra, José de
+  'b94d1ad6-7c32-4249-ad94-0dbbc375ecaa': opera  # Para obsequio a la deydad, nunca es culto la crueldad, y Iphigenia en  (was orchestral)
+  # Nielsen, Carl
+  '8edaecb2-d671-4354-84d6-68802efd7442': piano  # Tema med variationer, FS 81, op. 40 (was other)
+  # Noordt, Anthoni van
+  '0463f00f-35b8-42ac-a8e6-1c93791432d2': organ  # Psalm XXIV (was vocal)
+  # Okoye, Nkeiru
+  '8fd00cd3-9ae3-427c-9606-825401e22af9': piano  # African Sketches (was other)
+  # Olsson, Otto
+  '436273f7-0a7a-4b72-962d-a95daf660d26': vocal  # Advent (was other)
+  # Ornstein, Leo
+  '2db71e14-55f8-34d7-b4a4-01a98098c62a': piano  # Suicide in an Airplane, S006 (was other)
+  # Ortiz, Diego
+  'e0778de4-61ae-47a8-94fa-b206179397a7': chamber  # Recercada IV (was other)
+  # Pachelbel, Johann
+  '65233d51-48a0-4e6b-aa30-c40c2df5d05b': piano  # Hexachordum Apollinis (was other)
+  # Pacius, Fredrik
+  '2732f346-d227-38a3-a07b-f5411faedff9': vocal  # Maamme (was other)
+  # Paganini, Niccolò
+  'd7985404-1fab-47de-9cfe-425edb4684f7': solo  # 5 Sonatinas, MS 85 (was other)
+  '35ae0d92-da96-4b99-b730-59e98bdc1b6b': chamber  # God Save the King per violino solo, op. 9, MS 56 (was other)
+  'a400c08a-cd9c-4274-96d9-77b9be23b367': concerto  # Sonata Varsavia, MS 57 (was other)
+  # Parry, Hubert
+  '06b8e794-66fb-40b0-85d1-468a14a82b61': orchestral  # Lady Radnor's Suite (was other)
+  # Partch, Harry
+  '1718de5a-5f8c-46eb-bb75-5fa69491af94': vocal  # U.S. Highball (A Musical Account of Slim’s Transcontinental Hobo Trip) (was other)
+  # Pejačević, Dora
+  '43c03034-9671-457b-8296-9863d72f117e': piano  # Zwei Nocturnes, op. 50 (was other)
+  # Piccinini, Alessandro
+  '5eff4b23-1b58-4c7d-9889-ac58ae653bc1': solo  # Corrente IX (was other)
+  'f7959145-0341-4346-ac84-3399f3b674f4': solo  # Corrente X (was other)
+  # Pierné, Gabriel
+  'f0881599-5932-4811-8988-cc50ebd5889c': chamber  # Canzonetta, op. 19 (was other)
+  '3df28b8b-3239-4b17-8d00-d5c6de308fa2': chamber  # Solo de concert, op. 35 (was other)
+  # Pisendel, Johan Georg
+  '41174515-9c4e-4e9b-b17d-27c3e145fb66': solo  # Sonata a violino solo senza basso (was other)
+  # Piston, Walter
+  '3ea50d7e-f361-4c9c-a237-7902ad48f7a2': ballet  # The Incredible Flutist (was other)
+  # Popper, David
+  'c827a6a0-6a7a-4283-9909-95988ce32dcc': chamber  # Spanish Dances, op. 54 (was other)
+  # Porpora, Nicola Antonio
+  'fba30ef7-8a42-40a1-b179-ccd78a3bed9a': opera  # L’Angelica (was other)
+  # Poulenc, Francis
+  '31380d07-fe65-4915-9f41-6e4a127b9d9e': orchestral  # The Story of Babar, the Little Elephant, FP 129 (orch. Françaix) (was other)
+  # Preston, Simon
+  'ed84f333-6073-3ff9-87e2-5056802d5bce': organ  # Alleluyas (was other)
+  # Price, Florence
+  '50335784-1a9f-4592-a7c0-6d1daaaf1f3f': orchestral  # The Mississippi River (was other)
+  # Purcell, Henry
+  '0f07e744-d38f-4913-91a1-ca1bffef94ee': vocal  # Music for the Funeral of Queen Mary, Z. 860 (was other)
+  # Pärt, Arvo
+  'c78c5b91-dc38-46f7-83c8-e6afe173ae8d': chamber  # Fratres (was other)
+  '93be0d86-d253-4c23-8813-878287289fcf': chamber  # Passacaglia (was other)
+  # Qarayev, Qara
+  '00484a61-a6c3-4c96-98c8-d200a70825a7': ballet  # The Seven Beauties (was other)
+  # Rachmaninoff, Sergei
+  '3a1b310b-e114-4389-9e4e-9477c672aac6': piano  # Song Without Words in D minor, TN ii/11: Lento (was vocal)
+  # Rameau, Jean‐Philippe
+  '372b2fe6-4fc9-32e8-a38d-ecf5deff6c57': piano  # Gavotte & Variations (was other)
+  # Rangström, Ture
+  'd093bd5d-7306-3e62-8cbe-18a1f11def28': vocal  # Melodi (was other)
+  # Ravel, Maurice
+  '50e609b6-f13c-49ba-8437-1d0f9367f70e': chamber  # Frontispice, pour deux pianos, cinq mains (was other)
+  'e2bdea3b-9d95-46f7-9607-08852bb836e5': orchestral  # Ma mère l’Oye (was other)
+  # Reger, Max
+  '80316b39-c907-4a28-b272-7ffea7f57c43': orchestral  # Suite im alten Stil, op. 93 (was other)
+  'aa656348-23d8-4510-a230-988d55dbeb66': piano  # Träume am Kamin, op. 143 (was other)
+  # Reinecke, Carl
+  '7622301a-2e6d-4f22-9e73-6c6ab2604d2a': concerto  # Ballade, op. 288 (was other)
+  # Richter, Max
+  '82b6ca5c-380f-457a-b902-f573547aaac9': piano  # H in New England (was other)
+  '397ea59d-3d9e-49b9-b0a5-262cb7092a5d': orchestral  # Memoryhouse (was other)
+  # Rutter, John
+  '252d8e6c-8acd-484e-ad21-1c026a3c90cd': orchestral  # Suite (was other)
+  # Rzewski, Frederic
+  '1a4e43f4-1862-40aa-a7d7-78dcf8a6245a': piano  # Mayn Yingele (was other)
+  # Saint-Saëns, Camille
+  '8ba67ff8-9002-4b92-8497-5c6ef7c3251b': vocal  # Ave Maria, op. 145 (was other)
+  'be4d57fa-0712-4e7e-9fe7-e2481568ed6b': chamber  # Scherzo, op. 87 (was other)
+  'e8613638-f121-4ea3-b7e0-8f6b0a69ea02': chamber  # Variations on a Theme of Beethoven, op. 35 (was other)
+  # Satie, Erik
+  'f09c8ed0-244c-4c25-82c8-3b6dee145cdd': vocal  # At the Doctor's (was other)
+  # Scheidemann, Heinrich
+  '1a550b9d-1197-459d-bee7-24be65a6a5e8': organ  # Pavana Lachrimae, WV 106 (was other)
+  # Schubert, François
+  'a724e8d4-22eb-4991-a59f-c210efbb8138': chamber  # Bagatelles, op. 13 (was other)
+  # Schumann, Robert
+  'f28c047f-c0be-43b6-b1bf-4ca19c033487': piano  # Humoreske, op. 20 (was other)
+  # Schütz, Heinrich
+  'd62a90c7-8022-4099-bbcd-8dc9b02f7557': vocal  # Da pacem, Domine, SWV 465 (was other)
+  '475b7bad-98e2-4781-8b5a-a5b6bdd2f64b': vocal  # Herr, unser Herrscher, SWV 449 (was other)
+  # Sculthorpe, Peter
+  '9cdda261-26ce-48e0-b4c8-d8aabe63346c': piano  # Port Arthur: In memoriam (was other)
+  # Shaw, Caroline
+  'a3a8a666-75f9-4f55-b8d5-88fc079936cd': chamber  # Blueprint (was other)
+  # Sheppard, John
+  '1c62da30-3ba9-4c5b-9b7c-1802d1dac95c': vocal  # Beata nobis gaudia (was other)
+  '4b6d2c9d-55a1-4821-b9ad-c07e28313cd7': vocal  # Jesu salvator saeculi, redemptis (was other)
+  # Sibelius, Jean
+  'dffdb1db-ae8d-4097-aee3-e9e7afe8a640': piano  # Trånaden, JS 203 (was other)
+  # Skoryk, Myroslav
+  '4cd5eb7a-d62d-45d8-a2e4-6f58b08fceb3': orchestral  # Melody (was other)
+  # Sousa, John Philip
+  '7eb3a9d5-5046-3921-902b-f9046e4ac31b': orchestral  # The Stars and Stripes Forever (was vocal)
+  # Sowerby, Leo
+  '4212f2c3-347a-4d49-8703-173fa4962194': organ  # Pageant (was other)
+  # Stockhausen, Karlheinz
+  'bd5c3c66-8209-482b-8fa6-e30f2f35a94d': vocal  # Stimmung, Nr. 24 (was other)
+  # Strauss, Eduard
+  'd53946ef-0797-442b-9465-564a3d35693a': orchestral  # Bahn frei!, op. 45 (was other)
+  '80cabdc5-c31e-43b6-a098-c524b0b6539d': orchestral  # Mit Dampf, op. 70 (was other)
+  # Strauss, Johann, I
+  'b657653f-dd87-40b2-9634-ab234ab85f95': orchestral  # Der Carneval in Paris, op. 100 (was other)
+  '06c4e8b1-81df-4f74-93f8-6af50a150362': orchestral  # Furioso-Galopp, op. 114 (was other)
+  # Strauss, Richard
+  'ccd2cbeb-1489-404c-9911-e62099602ecc': orchestral  # Divertimento, op. 86 (was other)
+  'daf3dfaa-bbea-43c6-b1c5-04424b5a2e22': vocal  # Enoch Arden (was other)
+  '619db98a-403b-4a29-83f6-015b55addfc6': orchestral  # Festmusik für die Stadt Wien, TrV 286, AV 133 (was other)
+  # Stravinsky, Igor
+  'b085f348-e282-4541-a203-ce83cc2a3ec8': chamber  # Pastorale (was other)
+  # Strozzi, Barbara
+  '9a7d9ce9-08ab-4165-b389-3f56c2bc7d5f': vocal  # Cantate e ariette, op. 3 (was other)
+  # Suk, Josef
+  '5074f0d8-1568-4723-840c-6ce350145a36': piano  # Jaro, op. 22a (was other)
+  # Sumera, Lepo
+  'b6927577-eb28-45e7-bd95-cfe85b47a07c': chamber  # Boris Björn Baggerile ja tema sõbrale (was other)
+  '031bfa5b-08bc-4b31-ae8b-d6eb2f227455': piano  # Two Pieces from the Year 1981 (was other)
+  # Szymanowska, Maria Agata
+  'a71d58c6-d8a5-4405-b851-04a5ffbce2e5': piano  # Fantaisie pour le pianoforte (was other)
+  # Süda, Peeter
+  'd8d02455-8863-44cb-ab49-db5ea7d6aa67': organ  # Ave Maria (was other)
+  # Takemitsu, Tōru
+  '96385271-9360-498c-94e9-71b87e6e4b65': vocal  # My Way of Life (was other)
+  # Tavener, John
+  '55fb07ee-5018-4752-93e8-3af14bf6adda': vocal  # God Is With Us (was other)
+  # Telemann, Georg Philipp
+  'cfd1817b-4fe5-4444-8c67-7bd5291315f0': chamber  # Sonata for trumpet, 2 violins, viola & continuo in D major "Sonate spi (was other)
+  '7526b3db-b5e9-4e63-8c6f-15679c2177f7': chamber  # Sonata à flauto traverso, viola da gamba e cembalo in G minor, TWV 42: (was other)
+  '31a3dbff-45ad-4b97-a14e-e779c9f39d05': orchestral  # Suite für Streicher und Basso Continuo in Es-Dur, TWV 55:Es3 "La lyra" (was other)
+  # Tippett, Michael
+  'ffe52953-7145-4b45-b90e-c8d0d4374ddd': vocal  # Dance, Clarion Air (was other)
+  # Tomasi, Henri
+  'd9201800-5db1-4a0f-a447-2fd5bdbd1f74': concerto  # Ballade (was other)
+  # Torke, Michael
+  '33a245f3-6351-4e2f-95cf-68aeb66633b9': orchestral  # Being (was other)
+  # Tormis, Veljo
+  'd7219adc-d8ce-4fa9-bd63-578dc38e9efa': vocal  # Double Dedication (Diptych) (was other)
+  # Tournier, Marcel
+  'dfc312f1-3791-4349-a6b0-71236392c512': solo  # L'Éternel rêveur (was other)
+  # Tower, Joan
+  'ab222046-ae2e-405d-bf00-ad193ed88468': chamber  # Snow Dreams (was other)
+  # Tsao, Ming
+  '11dbcf39-297c-485d-aec7-72f727c60235': opera  # Mirandas Atemwende – Calibans Wundantwort (was other)
+  # Tubin, Eduard
+  '9e354a87-a579-4824-9ec4-0d8a1b0c6562': ballet  # Süit balletist „Kratt”, ETW 111A (was other)
+  # Turina, Joaquín
+  'ff49c308-45b9-42a6-b07b-f34a2fab7eca': chamber  # La oración del torero, op. 34 (was other)
+  # Tárrega, Francisco
+  '5fd9403a-6dff-4359-8056-045857168eaf': solo  # Gran jota (was other)
+  # Tüür, Erkki-Sven
+  '32117329-2f70-4a9c-9c28-520f3897ea4d': chamber  # Drama (was other)
+  # Vasks, Pēteris
+  '2f954a39-1aea-42f1-8887-ee53aaec886c': piano  # Music for a Summer Evening (was other)
+  '6bc6709a-e8e5-4686-98fa-3b6aa6d5b3e9': vocal  # Plainscapes (was other)
+  # Victoria, Tomás Luis de
+  '879e780c-1503-35eb-a568-491f85069218': vocal  # Ave Maris stella (was other)
+  '154e7e2c-3515-37aa-984a-07740f647cbc': vocal  # Laudate Dominum (was other)
+  # Vierne, Louis
+  '0fc1b4cf-b1a3-4a3e-8dc8-a758032a2d09': piano  # 12 Préludes, op. 36 (was other)
+  'ba8a9276-dd2d-408a-bb37-fc67a348d6b8': piano  # Solitude, op. 44 (was other)
+  # Vieuxtemps, Henri
+  '9243fde6-d824-3a4f-a0a2-6f6322446dcd': concerto  # Souvenir d’Amérique, op. 17 "Yankee Doodle" (was other)
+  # Villa‐Lobos, Heitor
+  '6e00461c-3b29-40c4-b26b-a82760945b67': orchestral  # Bachianas Brasileiras nº 2, W247 (was chamber) - per-gid like 0a746adc; the Bachianas->chamber rule is binding, maintainer to confirm
+  '151f329a-b3d9-4a37-a864-ae2be70dff4c': concerto  # Bachianas Brasileiras nº 3, W388 (was chamber) - per-gid like 0a746adc; the Bachianas->chamber rule is binding, maintainer to confirm
+  'ef542363-ed5c-4179-ade0-a14b0d8587bc': orchestral  # Bachianas Brasileiras nº 7, W432 (was chamber) - per-gid like 0a746adc; the Bachianas->chamber rule is binding, maintainer to confirm
+  'ce2bc419-b4ed-4071-844d-0ca7697cf26a': orchestral  # Bachianas Brasileiras nº 8, W444 (was chamber) - per-gid like 0a746adc; the Bachianas->chamber rule is binding, maintainer to confirm
+  '214619de-3c35-4d4a-84a5-188fd5067e80': orchestral  # Bachianas Brasileiras nº 9, W449 (was chamber) - per-gid like 0a746adc; the Bachianas->chamber rule is binding, maintainer to confirm
+  '5eba6394-64d8-4587-8a88-5a353f84d3f9': piano  # Choros nº 2, W198: MB 'for piano' (was chamber); keeps its piano track out of the flute/clarinet W197 entry on version merge [round-2 review]
+  'c4adaf81-e2b4-40f3-8e35-d27e93cc09ed': chamber  # Distribuição de flores, W381 (was other)
+  # Vinci, Leonardo
+  '50690221-a5e3-418a-b08c-79239e665285': opera  # Catone in Utica (was other)
+  # Vinders, Jheronimus
+  '78d4ffeb-1fc6-48ca-a0f5-09d013782657': vocal  # O mors inevitabilis (was other)
+  # von Herzogenberg, Heinrich
+  '9fc86cf6-5ca8-4333-8743-2b408c1d657e': chamber  # Variations on a Theme of Brahms, op. 23 (was other)
+  # Wallen, Errollyn
+  'a504812f-d701-43bf-b306-5269ade00aae': orchestral  # Mighty River (was other)
+  # Walton, William
+  '092d2fc0-79c2-435c-9591-231cc3d658b4': orchestral  # Improvisations on an Impromptu of Benjamin Britten (was other)
+  'cf9e1b06-249d-402c-9071-e3270c191d36': orchestral  # The Wise Virgins Suite (was other)
+  # Weber, Carl Maria von
+  '56865723-c5f4-409b-814c-8b542049b106': concerto  # Andante e rondo ongarese, op. 35 (was orchestral)
+  # Weckmann, Matthias
+  '15977034-ec35-4b38-83e2-c88ec7ca566e': organ  # Ach wir armen Sünder (was other)
+  # Weiner, Leó
+  '81631eaf-f549-4329-aab6-6239db1c07f9': orchestral  # Serenade in f-Moll, op. 3 (was other)
+  # Welters, Suzanne
+  '302dc868-0f97-4ba6-8b20-34913bae39cc': orchestral  # Cell Phone Suite (was other)
+  # White, Robert
+  'e0f55ba1-8cc4-4664-83a5-05a01f724600': vocal  # Exaudiat te Dominus (was other)
+  # Willaert, Adrian
+  'b080853f-f947-4c19-82c2-97e8fb14efe6': vocal  # Sempre mi ride ’sta (was other)
+  # Ysaÿe, Eugène
+  '179eb493-4167-42dc-9b0f-0d607823b297': chamber  # Rêve d'enfant, op. 14 (was other)
