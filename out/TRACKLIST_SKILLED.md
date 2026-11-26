@@ -20,18 +20,18 @@
 | `4f7a63a9` | Bach – Cello Suite No. 5 in C minor, BWV 1011 | * I. Prélude | 1717‑1723 |
 | `d2bf3bb3` | Bach – Cello Suite No. 6 in D major, BWV 1012 | * I. Prélude | 1717‑1723 |
 | `937fff7e` | Bach – Chorale Prelude for organ in G minor, BWV 659 “Nun komm’ der Heiden Heiland” | * Chorale Prelude for organ in G minor, BWV 659 “Nun komm’ der Heiden Heiland” | 1748 |
-| `8508f407` | Bach – Choralvorspiel, BWV 605 "Der Tag, der ist so freudenreich" | * Choralvorspiel, BWV 605 "Der Tag, der ist so freudenreich" | 1713 |
 | `dcf4aa55` | Bach – Choralvorspiel, BWV 622 "O Mensch bewein dein Sünde groß" | * Choralvorspiel, BWV 622 "O Mensch bewein dein Sünde groß" | ? |
-| `70d87e82` | Bach – Choralvorspiele für Orgel in a-Moll, BWV 625 "Christ lag in Todesbanden" | * Choralvorspiele für Orgel in a-Moll, BWV 625 "Christ lag in Todesbanden" | ? |
 | `2fc5f337` | Bach – Christmas Oratorio, BWV 248 | * Weihnachts-Oratorium, BWV 248: Teil II, X. Sinfonia | 1734 |
 | `7031bd90` | Bach – Chromatische Fantasie und Fuge d-Moll, BWV 903 | * I. Fantasie | 1717‑1723 |
 | `fe8612d1` | Bach – Concerto for 2 Violins in D minor, BWV 1043 | * II. Largo ma non tanto | 1730‑1731 |
-| `413309bc` | Bach – Concerto for 4 Harpsichords and Orchestra in A minor, BWV 1065 | * I. [Allegro] | 1730 |
 | `e10360f3` | Bach – Concerto for Flute, Violin, Harpsichord, Strings and Continuo in A minor, BWV 1044 "Triple Concerto" | * I. Allegro | 1738‑1740 |
 | `25821d13` | Bach – Concerto for Keyboard and Orchestra no. 3 in D major, BWV 1054 | * I. Allegro | 1739 |
 | `7f5f3f86` | Bach – Concerto no. 5 for Keyboard and Orchestra in F minor, BWV 1056 | * II. Largo | 1738 |
 | `d42ad3cc` | Bach – Duetto Nr. 1 e-Moll, BWV 802 | * Duetto Nr. 1 e-Moll, BWV 802 | 1739 |
+| `08d8a451` | Bach – Duetto Nr. 2 F-Dur, BWV 803 | * Duetto Nr. 2 F-Dur, BWV 803 | 1739 |
 | `b7026c7f` | Bach – Duetto Nr. 3 G-dur, BWV 804 | * Duetto Nr. 3 G-dur, BWV 804 | 1739 |
+| `7e3d3738` | Bach – Duetto Nr. 4 a-Moll, BWV 805 | * Duetto Nr. 4 a-Moll, BWV 805 | 1739 |
+| `afd1a98a` | Bach – English Suite No. 3 in G minor, BWV 808 | * Englische Suite Nr. 3 g-Moll, BWV 808: V. Gavotte I | 1715‑1720 |
 | `9dc29ea6` | Bach – Fantasia and Fugue in G minor, BWV 542 | * Fantasie (Praeludium) und Fuge g-Moll, BWV 542: I. Fantasie | 1720‑1725 |
 | `3ac58155` | Bach – Flute Sonata in E-flat major, BWV 1031 | * II. Siciliano | 1730‑1734 |
 | `01d06139` | Bach – French Suite No. 5 in G major, BWV 816 | * Französische Suite Nr. 5 G-dur, BWV 816: IV. Gavotte | 1722‑1725 |
@@ -45,7 +45,6 @@
 | `e3d95013` | Bach – Inventio Nr. 4 d-Moll, BWV 775 | * Inventio Nr. 4 d-Moll, BWV 775 | ? |
 | `edcd30e1` | Bach – Inventio Nr. 8 F-Dur, BWV 779 | * Inventio Nr. 8 F-Dur, BWV 779 | ? |
 | `97a2c256` | Bach – Italian Concerto in F major, BWV 971 | * I. [Allegro] | 1735 |
-| `3010fa08` | Bach – Jesu, Joy of Man’s Desiring (orch. Stokowski) | * Jesu, Joy of Man’s Desiring (orch. Stokowski) | ? |
 | `e74a3a95` | Bach – Keyboard Concerto in D minor, BWV 1052 | * I. Allegro | 1738 |
 | `8faf9f08` | Bach – Keyboard Concerto no. 4 in A major, BWV 1055 | * I. Allegro | 1738 |
 | `ef5ff09e` | Bach – Mass in B minor, BWV 232 | * IIa. Gloria: Chorus "Gloria in excelsis Deo" | 1748‑1749 |
@@ -63,9 +62,11 @@
 | `75d73f1d` | Bach – Prelude and Fugue in E-flat major, BWV 552 | * Präludium und Fuge Es-Dur, BWV 552: I. Präludium | 1739 |
 | `4161a5d1` | Bach – Sechs Choräle von verschiedener Art | * Sechs Choräle von Verschiedener Art (Schübler-Choräle): Wachet auf, ruft uns die Stimme, BWV 645 | 1748‑1749 |
 | `ea2d3aa8` | Bach – Sinfonia Nr. 11 g-Moll, BWV 797 | * Sinfonia Nr. 11 g-Moll, BWV 797 | ? |
-| `6bdb38e2` | Bach – Sonata for Flute & Keyboard in B minor, BWV 1030 | * I. Andante | 1736‑1737 |
-| `17ef195d` | Bach – Sonata for Violin and Harpsichord in G major, BWV 1019.1 | * IV. Adagio | ? |
+| `11f2fc15` | Bach – Sinfonia Nr. 13 a-Moll, BWV 799 | * Sinfonia Nr. 13 a-Moll, BWV 799 | ? |
+| `b0315f29` | Bach – Sinfonia Nr. 15 h-Moll, BWV 801 | * Sinfonia Nr. 15 h-Moll, BWV 801 | ? |
+| `e639b3db` | Bach – Sonata for Flute and Continuo in E minor, BWV 1034 | * III. Andante | 1724 |
 | `5009eb7c` | Bach – Sonata for Violin and Harpsichord in G major, BWV 1019.3 | * I. Allegro | 1717‑1723 |
+| `03770728` | Bach – Sonata in G minor, H. 542.5 | * I. Allegro | 1735 |
 | `1697a1ed` | Bach – Sonata no. 1 in G minor for Violin Solo, BWV 1001 | * I. Adagio | 1720 |
 | `a1e32893` | Bach – Sonate für Viola da Gamba und Cembalo D-Dur, BWV 1028 | * II. Allegro | 1730‑1740 |
 | `e91e83f2` | Bach – Sonate für Viola da Gamba und Cembalo g-Moll, BWV 1029 | * I. Vivace | 1730‑1740 |
@@ -76,21 +77,21 @@
 | `e3d84d65` | Bach – Sonate für Violine und Klavier h-Moll, BWV 1014 | * II. Allegro | 1717‑1723 |
 | `45afb3b2` | Bach – St Matthew Passion, BWV 244 | * Matthäus-Passion, BWV 244: Teil II, XXXIX. Aria (Alto) "Erbarme dich, mein Gott" | 1727 |
 | `e562bb8c` | Bach – The Art of Fugue, BWV 1080 | * Die Kunst der Fuge, BWV 1080: I. Contrapunctus 1 | 1742‑1750 |
-| `5ce9a117` | Bach – The Musical Offering, BWV 1079 | * Musikalisches Opfer, BWV 1079: V. Ricercare a 6 | 1747 |
 | `bd511c33` | Bach – The Well-Tempered Clavier, BWV 846–893 | * The Well-Tempered Clavier, Book I: Prelude and Fugue no. 1 in C major, BWV 846: Prelude | 1722 |
-| `c4f0bd0a` | Bach – Toccata und Fuge d-Moll, BWV 565 | * I. Toccata | 1703‑1707 |
+| `809dbdcd` | Bach – Toccata and Fugue in D minor "Dorian", BWV 538 | * I. Toccata | 1712‑1717 |
+| `c4f0bd0a` | Bach – Toccata and Fugue in D minor, BWV 565 | * Toccata und Fuge d-Moll, BWV 565: I. Toccata | 1703‑1707 |
 | `f8d2e6ed` | Bach – Toccata, Adagio, and Fugue in C major, BWV 564 | * II. Adagio | 1712 |
 | `5543ddeb` | Bach – Violin Concerto in A minor, BWV 1041 | * I. Allegro | 1717‑1723 |
 | `7e466a70` | Bach – Violin Concerto in E major, BWV 1042 | * I. Allegro | 1717‑1723 |
 | `206b0877` | Bach – Violin Partita no. 1 in B minor, BWV 1002 | * I. Allemanda | 1720 |
 | `20a652f5` | Bach – Violin Partita no. 2 in D minor, BWV 1004 | * V. Chaconne | 1720 |
-| `4000d05c` | Bach – Violin Partita no. 3 in E major, BWV 1006.1 | * I. Preludio | 1720 |
+| `4000d05c` | Bach – Violin Partita No. 3 in E major, BWV 1006 | * I. Preludio | 1720 |
 | `1e4f0a83` | Bach – Violin Sonata no. 2 in A minor, BWV 1003 | * I. Grave | 1720 |
 | `0600e4eb` | Bach – Violin Sonata no. 3 in C major, BWV 1005 | * I. Adagio | 1720 |
 | `1ebe1abf` | Barber – Adagio for Strings | * Adagio for Strings | 1936 |
+| `63c674fe` | Barber – Agnus Dei | * Agnus Dei | 1936 |
 | `663f0bd9` | Barrios Mangoré – La catedral | * III. Allegro solemne | 1921 |
 | `2720522c` | Bartók – Concerto for Orchestra, Sz. 116, BB 123 | * IV. Intermezzo interrotto. Allegretto | 1943 |
-| `99e85b2e` | Bartók – Divertimento for String Orchestra, Sz. 113, BB 118 | * I. Allegro non troppo | 1939 |
 | `0c680f6b` | Bartók – Music for Strings, Percussion and Celesta, Sz. 106, BB 114 | * III. Adagio | 1936 |
 | `8096a4aa` | Bartók – Piano Concerto no. 3 in E major, Sz. 119, BB 127 | * I. Allegretto | 1945 |
 | `971885c0` | Bartók – Sonata for Solo Violin, Sz.117, BB 124 | * II. Fuga: Risoluto, non troppo vivo | 1944 |
@@ -108,12 +109,12 @@
 | `5364d796` | Beethoven – Concerto for Violin and Orchestra in D major, op. 61 | * III. Rondo. Allegro | 1806 |
 | `82c92c7d` | Beethoven – Coriolan Overture, Op. 62 | * Coriolan Overture, Op. 62 | 1807 |
 | `d42bc69b` | Beethoven – Egmont, op. 84 | * Ouvertüre. Sostenuto, ma non troppo – Allegro | 1809‑1810 |
-| `cc6eba78` | Beethoven – Große Fuge for String Quartet in B-flat major, op. 133 | * Große Fuge for String Quartet in B-flat major, op. 133 | 1825 |
+| `cc6eba78` | Beethoven – Große Fuge for String Quartet in B‐flat major, op. 133 | * Große Fuge for String Quartet in B‐flat major, op. 133 | 1825 |
 | `591fcf82` | Beethoven – Overture “Leonore” no. 3 in C major, op. 72b | * Overture “Leonore” no. 3 in C major, op. 72b | 1805‑1806 |
 | `3758f33c` | Beethoven – Quartet for 2 Violins, Viola, Cello no. 4 in C minor, op. 18 no. 4 | * I. Allegro ma non tanto | 1799‑1800 |
 | `76de79fa` | Beethoven – Quartet for 2 Violins, Viola, Cello no. 6 in B-flat major, op. 18 no. 6 | * III. Scherzo. Allegro | 1798‑1800 |
 | `2eddf53e` | Beethoven – Romance for Violin and Orchestra no. 1 in G major, op. 40 | * Romance for Violin and Orchestra no. 1 in G major, op. 40 | 1800‑1802 |
-| `dd525f1d` | Beethoven – Romance for Violin and Orchestra No. 2 in F major, Op. 50: Adagio cantabile | * Romance for Violin and Orchestra No. 2 in F major, Op. 50: Adagio cantabile | 1798 |
+| `dd525f1d` | Beethoven – Romance for Violin and Orchestra no. 2 in F major, op. 50: Adagio cantabile | * Romance for Violin and Orchestra no. 2 in F major, op. 50: Adagio cantabile | 1798 |
 | `b29f014e` | Beethoven – Sonata for Cello and Piano no. 1 in F major, op. 5 no. 1 | * III. Rondo. Allegro vivace | 1796 |
 | `b73e0d0e` | Beethoven – Sonata for Cello and Piano no. 2 in G minor, op. 5 no. 2 | * II. Rondo. Allegro | 1796 |
 | `015dadf8` | Beethoven – Sonata for Cello and Piano no. 3 in A major, op. 69 | * I. Allegro ma non tanto | 1808 |
@@ -121,8 +122,8 @@
 | `d99b54dc` | Beethoven – Sonata for Piano no. 1 in F minor, op. 2 no. 1 | * I. Allegro | 1793‑1795 |
 | `bab36973` | Beethoven – Sonata for Piano no. 10 in G major, op. 14 no. 2 | * I. Allegro | 1798‑1799 |
 | `94bc3c50` | Beethoven – Sonata for Piano no. 11 in B-flat major, op. 22 | * I. Allegro con brio | 1799‑1800 |
-| `98f63744` | Beethoven – Sonata for Piano no. 13 in E-flat major, op. 27 no. 1 | * II. Allegro molto e vivace | 1800‑1801 |
-| `d754d820` | Beethoven – Sonata for Piano no. 14 in C-sharp minor, op. 27 no. 2 “Moonlight” | * I. Adagio sostenuto | 1801 |
+| `98f63744` | Beethoven – Sonata for Piano no. 13 in E-flat major, op. 27 no. 1 | * I. Andante | 1800‑1801 |
+| `d754d820` | Beethoven – Sonata for Piano no. 14 in C‐sharp minor, op. 27 no. 2 “Moonlight” | * I. Adagio sostenuto | 1801 |
 | `85b66ee4` | Beethoven – Sonata for Piano no. 15 in D major, op. 28 "Pastorale" | * I. Allegro | 1801 |
 | `4e9f3cae` | Beethoven – Sonata for Piano no. 16 in G major, op. 31 no. 1 | * I. Allegro vivace | 1801‑1802 |
 | `3edecd40` | Beethoven – Sonata for Piano no. 17 in D minor, op. 31 no. 2 "Tempest" | * III. Allegretto | 1801‑1802 |
@@ -135,14 +136,14 @@
 | `88a8eaa9` | Beethoven – Sonata for Piano no. 23 in F minor, op. 57 “Appassionata” | * I. Allegro assai | 1804‑1806 |
 | `47207de2` | Beethoven – Sonata for Piano no. 24 in F-sharp major, op. 78 "A Thérèse" | * I. Adagio cantabile - Allegro ma non troppo | 1809 |
 | `318b575a` | Beethoven – Sonata for Piano no. 25 in G major, op. 79 "Cuckoo" | * I. Presto alla tedesca | 1809 |
-| `9406d239` | Beethoven – Sonata for Piano no. 26 in E-flat major, op. 81a “Les Adieux” | * I. Das Lebewohl. Adagio - Allegro “Les Adieux” | 1809‑1810 |
+| `9406d239` | Beethoven – Sonata for Piano no. 26 in E‐flat major, op. 81a “Les Adieux” | * I. Das Lebewohl. Adagio – Allegro “Les Adieux” | 1809‑1810 |
 | `fabb904b` | Beethoven – Sonata for Piano no. 27 in E minor, op. 90 | * I. Mit Lebhaftigkeit und durchaus mit Empfindung und Ausdruck | 1814 |
 | `494b657c` | Beethoven – Sonata for Piano no. 28 in A major, op. 101 | * I. Etwas lebhaft und mit der innigsten Empfindung. Allegretto ma non troppo | 1816 |
 | `4a622b0d` | Beethoven – Sonata for Piano no. 29 in B-flat major, op. 106 "Hammerklavier" | * I. Allegro | 1817‑1818 |
 | `e4ad988b` | Beethoven – Sonata for Piano no. 3 in C major, op. 2 no. 3 | * I. Allegro con brio | 1794‑1795 |
 | `1c310018` | Beethoven – Sonata for Piano no. 31 in A-flat major, op. 110 | * I. Moderato cantabile molto espressivo | 1821 |
 | `1767f1b8` | Beethoven – Sonata for Piano no. 32 in C minor, op. 111 | * I. Maestoso – Allegro con brio ed appassionato | 1821‑1822 |
-| `f99c736a` | Beethoven – Sonata for Piano no. 4 in E-flat major, op. 7 | * I. Allegro molto e con brio | 1796‑1797 |
+| `f99c736a` | Beethoven – Sonata for Piano no. 4 in E‐flat major, op. 7 | * I. Allegro molto e con brio | 1796‑1797 |
 | `0aeaff78` | Beethoven – Sonata for Piano no. 5 in C minor, op. 10 no. 1 | * I. Allegro molto e con brio | 1795‑1797 |
 | `5f914810` | Beethoven – Sonata for Piano no. 6 in F major, op. 10 no. 2 | * I. Allegro | 1796‑1798 |
 | `8e093609` | Beethoven – Sonata for Piano no. 7 in D major, op. 10 no. 3 | * I. Presto | 1798 |
@@ -150,7 +151,6 @@
 | `ee8cc1d1` | Beethoven – Sonata for Piano no. 9 in E major, op. 14 no. 1 | * I. Allegro | 1798 |
 | `f6ff2181` | Beethoven – Sonata for Violin and Piano no. 1 in D major, op. 12 no. 1 | * I. Allegro con brio | 1798 |
 | `70c541fc` | Beethoven – Sonata for Violin and Piano no. 10 in G major, op. 96 | * I. Allegro moderato | 1812 |
-| `ed41d818` | Beethoven – Sonata for Violin and Piano no. 2 in A major, op. 12 no. 2 | * I. Allegro vivace | 1797‑1798 |
 | `8fca336a` | Beethoven – Sonata for Violin and Piano no. 3 in E-flat major, op. 12 no. 3 | * I. Allegro con spirito | 1798 |
 | `9e15a97c` | Beethoven – Sonata for Violin and Piano no. 4 in A minor, op. 23 | * I. Presto | 1801 |
 | `26c8afae` | Beethoven – Sonata for Violin and Piano no. 5 in F major, op. 24 “Spring” | * I. Allegro | 1800‑1801 |
@@ -159,11 +159,12 @@
 | `34970703` | Beethoven – Sonata for Violin and Piano no. 8 in G major, op. 30 no. 3 | * I. Allegro assai | 1801‑1802 |
 | `87281f3c` | Beethoven – Sonata for Violin and Piano no. 9 in A major, op. 47 “Kreutzer” | * I. Adagio sostenuto - Presto | 1802‑1803 |
 | `d1f556cb` | Beethoven – String Quartet no. 1 in F major, op. 18 no. 1 | * I. Allegro con brio | 1798‑1800 |
+| `fdb3af54` | Beethoven – String Quartet no. 10 in E-flat major, op. 74 "Harp" | * I. Poco adagio - Allegro | 1809 |
 | `8883f4bf` | Beethoven – String Quartet no. 11 in F minor, op. 95 | * I. Allegro con brio | 1810‑1811 |
-| `6472a326` | Beethoven – String Quartet no. 12 in E-flat major, op. 127 | * I. Maestoso - Allegro | 1823‑1824 |
-| `56fc7235` | Beethoven – String Quartet no. 13 in B-flat major, op. 130 | * V. Cavatina. Adagio molto espressivo | 1825‑1826 |
-| `7ce0f214` | Beethoven – String Quartet no. 14 in C-sharp minor, op. 131 | * VI. Adagio quasi un poco andante | 1825‑1826 |
-| `2638304f` | Beethoven – String Quartet no. 15 in A minor, op. 132 | * III. A Convalescent's Holy Song of Thanksgiving to the Deity, in the Lydian Mode. Molto adagio - Andante - Molto adagio - Andante - Molto adagio. Mit innigster Empfindung | 1824‑1826 |
+| `6472a326` | Beethoven – String Quartet no. 12 in E‐flat major, op. 127 | * I. Maestoso – Allegro | 1823‑1824 |
+| `56fc7235` | Beethoven – String Quartet no. 13 in B‐flat major, op. 130 | * V. Cavatina. Adagio molto espressivo | 1825‑1826 |
+| `7ce0f214` | Beethoven – String Quartet no. 14 in C‐sharp minor, op. 131 | * VI. Adagio quasi un poco andante | 1825‑1826 |
+| `2638304f` | Beethoven – String Quartet no. 15 in A minor, op. 132 | * III. A Convalescent’s Holy Song of Thanksgiving to the Deity, in the Lydian Mode. Molto adagio – Andante – Molto adagio – Andante – Molto adagio. Mit innigster Empfindung | 1824‑1826 |
 | `4d973e8d` | Beethoven – String Quartet no. 16 in F major, op. 135 | * I. Allegretto | 1826 |
 | `9833ed4b` | Beethoven – String Quartet no. 7 in F major, op. 59 no. 1 | * I. Allegro | 1806 |
 | `297b54c8` | Beethoven – String Quartet no. 9 in C major, op. 59 no. 3 | * IV. Allegro molto | 1806 |
@@ -175,62 +176,55 @@
 | `60e1dcf6` | Beethoven – Symphony no. 6 in F major, op. 68 “Pastorale” | * I. Allegro ma non troppo "Awakening of cheerful feelings upon arrival in the country" | 1808 |
 | `c7caedf2` | Beethoven – Symphony no. 7 in A major, op. 92 | * II. Allegretto | 1811‑1812 |
 | `256f32ec` | Beethoven – Symphony no. 8 in F major, op. 93 | * I. Allegro vivace e con brio | 1812 |
-| `c35b4956` | Beethoven – Symphony no. 9 in D minor, op. 125 “Choral” | * IV. Finale. Presto – Allegro assai | 1823‑1824 |
+| `c35b4956` | Beethoven – Symphony no. 9 in D minor, op. 125 “Choral” | * IV. Finale. Presto – Allegro assai | 1822‑1824 |
 | `35ede325` | Beethoven – Trio for Piano, Violin, and Cello no. 5 in D major, op. 70 no. 1 “Ghost” | * I. Allegro vivace e con brio | 1808 |
 | `53ac5ed4` | Beethoven – Trio for Piano, Violin, and Cello no. 7 in B-flat major, op. 97 “Archduke” | * I. Allegro moderato | 1810‑1811 |
+| `a00cbb7a` | Bellini – Adelson e Salvini | * Adelson e Salvini | ? |
 | `3ee98c65` | Bellini – Norma | * Atto I, scena 1. Scena e cavatina “Casta diva, che inargenti” (Norma, coro) | 1831 |
 | `cae18526` | Berg – Piano Sonata, op. 1 | * Piano Sonata, op. 1 | 1910 |
-| `baca1b94` | Berg – Violin Concerto "To the memory of an angel" | * Violinkonzert „Dem Andenken eines Engels“: I. Andante – Allegretto | 1935 |
-| `88f4758e` | Berlioz – Benvenuto Cellini, op. 23 | * Overture | 1836 |
 | `2d616703` | Berlioz – Le Corsaire op. 21: Ouverture, H 101 | * Le Corsaire op. 21: Ouverture, H 101 | 1844 |
 | `2c56f266` | Berlioz – Les Nuits d’été, H. 81, op. 7 | * Nº 2. Le Spectre de la rose | 1841 |
 | `312510a8` | Berlioz – Symphonie fantastique, op. 14 : Épisode de la vie d’un artiste … en cinq parties | * Symphonie fantastique, op. 14: IV. Marche au supplice | 1830 |
 | `6574405c` | Berlioz – The Damnation of Faust, op. 24 | * La Damnation de Faust : Première Partie : Scène 3. Marche Hongroise (Orchestre) | 1845‑1846 |
 | `3f4b1135` | Berlioz – The Roman Carnival Overture for Orchestra, op. 9 | * The Roman Carnival Overture for Orchestra, op. 9 | 1843 |
-| `386166d9` | Binge – Elizabethan Serenade | * Elizabethan Serenade | 1951 |
 | `04173a43` | Bizet – Carmen Suite no. 1 (arr. Guiraud) | * VI. Les Toréadors. Allegro giocoso | 1875 |
 | `280ebc4d` | Bizet – Carmen Suite no. 2 (arr. Guiraud) | * II. Habanera | 1875 |
-| `45efd8f4` | Bizet – Carmen, WD 31 | * Carmen : Acte I. No. 5 Habanera « L’amour est un oiseau rebelle » (Carmen, chœur) | 1875 |
+| `45efd8f4` | Bizet – Carmen, WD 31 | * Carmen : Acte I. No. 5 Habanera « L’amour est un oiseau rebelle » (Carmen, chœur) | 1873‑1875 |
 | `a4578f4c` | Bizet – L’Arlésienne Suite no. 1, op. 23bis | * III. Adagietto | 1872 |
 | `6ec79e92` | Bizet – L’Arlésienne Suite no. 2 (arr. Guiraud) | * IV. Farandole | 1872 |
-| `2dd0dc53` | Bizet – Les Pêcheurs de perles | * Acte I. No. 2 Duo « Au fond du temple saint » (Zurga, Nadir) | 1863 |
+| `2dd0dc53` | Bizet – Les Pêcheurs de perles, WD 13 | * Les Pêcheurs de perles : Acte I. No. 2 Duo « Au fond du temple saint » (Zurga, Nadir) | 1863 |
 | `1aaa044f` | Bizet – Petite Suite d'orchestre (Jeux d'enfants), op. 22 | * V. Galop. Le Bal | 1871 |
-| `37b35e9f` | Bizet – Symphonie no. 1 en ut majeur | * Symphony No. 1 in C major: II. Adagio | 1855 |
-| `28fb7cb4` | Bloch – Baal Shem: Three Pictures of Chassidic Life | * II. Nigun | 1923 |
-| `0e9d27ec` | Bloch – Schelomo | * Schelomo | 1915‑1916 |
+| `37b35e9f` | Bizet – Symphony in C major, WD 33 | * Symphony No. 1 in C major: II. Adagio | 1855 |
 | `491aba59` | Boccherini – 6 String Quintets, op. 11 (G.271-276) | * Quintet in E major, G. 275, op. 11 no. 5: III. Minuetto (con un poco di moto) | 1771 |
-| `5e6d614e` | Boëllmann – Suite Gothique, op. 25 | * IV. Toccata | 1895 |
 | `be546cd2` | Borodin – In the Steppes of Central Asia | * In the Steppes of Central Asia | 1880 |
 | `9a81051a` | Borodin – Polovtsian Dances (arr. Glazunov, Rimsky‐Korsakov) | * Polovtsian Dances no. 8, “Dance of the Polovtsian Maidens”: Presto, 6/8, F major | 1887 |
 | `fc571a2e` | Borodin – String Quartet no. 2 in D major | * III. Notturno. Andante | 1881 |
 | `06780369` | Brahms – 16 Waltzes, op. 39 | * Walzer, op. 39: Nr. 15 As-dur | 1865 |
 | `915d1a6f` | Brahms – 3 intermezzi, op. 117 | * No. 2 in B-flat minor. Andante non troppo e con molta espressione | 1892 |
+| `e7aa2f0b` | Brahms – 4 Piano Pieces, op. 119 | * No. 3. Intermezzo in C major. Grazioso e giocoso | 1893 |
 | `af4390fa` | Brahms – 5 Lieder, op. 49 | * Nr. 4. Wiegenlied “Guten Abend, gute Nacht” | 1868 |
-| `36f68bce` | Brahms – 6 Piano Pieces, op. 118 | * 6 Klavierstücke, op. 118: Nr. 2. Intermezzo in A-Dur. Andante teneramente | 1893 |
+| `36f68bce` | Brahms – 6 Piano Pieces, op. 118 | * No. 2. Intermezzo in A major. Andante teneramente | 1893 |
 | `1b9379af` | Brahms – 7 Fantasias, op. 116 | * No. 4 in E major. Intermezzo. Adagio | 1892 |
 | `429d234c` | Brahms – 8 Piano Pieces, op. 76 | * 8 Klavierstücke, op. 76: Nr. 2. Capriccio in B minor: Allegretto non troppo | 1871‑1878 |
 | `21b72b56` | Brahms – Academic Festival Overture, op. 80 | * Academic Festival Overture, op. 80 | 1880 |
-| `abf0cc42` | Brahms – Alto Rhapsody, op. 53 | * Alto Rhapsody, op. 53 | 1869 |
 | `168a76c9` | Brahms – Ballades, op. 10 | * No. 4 in B major. Andante con moto | 1854 |
 | `4f696a09` | Brahms – Cello Sonata no. 1 in E minor, op. 38 | * I. Allegro non troppo | 1862‑1865 |
 | `c86bf9ef` | Brahms – Cello Sonata no. 2 in F major, op. 99 | * I. Allegro vivace | 1886 |
-| `b078677e` | Brahms – Concerto for Piano and Orchestra no. 1 in D minor, op. 15 | * III. Rondo. Allegro non troppo | 1854‑1859 |
+| `b078677e` | Brahms – Concerto for Piano and Orchestra no. 1 in D minor, op. 15 | * I. Maestoso | 1854‑1859 |
 | `11c6eebb` | Brahms – Concerto for Piano and Orchestra no. 2 in B-flat major, op. 83 | * III. Andante – Più adagio | 1878‑1881 |
 | `40215afd` | Brahms – Concerto for Violin and Orchestra in D major, op. 77 | * I. Allegro non troppo | 1878 |
 | `304289a2` | Brahms – Concerto for Violin, Cello, and Orchestra in A minor, op. 102 “Double Concerto” | * I. Allegro | 1887 |
 | `362813da` | Brahms – Ein deutsches Requiem, op. 45 | * IV. “Wie lieblich sind Deine Wohnungen” (Chor) | 1865‑1868 |
-| `3f13a790` | Brahms – Hungarian Dances for orchestra (orch. Schmeling) | * Hungarian Dance No. 5 | 1879 |
+| `ca2d13aa` | Brahms – F-A-E Sonata | * Sonata for Violin and Piano, WoO post 2, "F-A-E": III. Scherzo in C minor | 1853 |
 | `ef54cde3` | Brahms – Hungarian Dances for orchestra, WoO 1 | * Book 1, no. 1 in G minor: Allegro molto | 1867‑1869 |
-| `e7aa2f0b` | Brahms – Piano Pieces, op. 119 | * Klavierstücke, op. 119: Nr. 3. Intermezzo in C-Dur. Grazioso e giocoso | 1893 |
 | `0f006b80` | Brahms – Piano Quartet no. 1 in G minor, op. 25 | * IV. Rondo alla Zingarese. Presto | 1856‑1861 |
 | `71acad7c` | Brahms – Quintet for Clarinet, 2 Violins, Viola, and Cello in B minor, op. 115 | * I. Allegro | 1891 |
 | `2f53005d` | Brahms – Quintet for Piano, 2 Violins, Viola, and Cello in F minor, op. 34 | * I. Allegro non troppo | 1862‑1864 |
 | `46eb5c48` | Brahms – Sonata for Clarinet and Piano no. 1 in F minor, op. 120 no. 1 | * I. Allegro appassionato | 1894 |
 | `e198ff71` | Brahms – Sonata for Clarinet and Piano no. 2 in E-flat major, op. 120 no. 2 | * II. Allegro appassionato | 1894 |
-| `3b44283a` | Brahms – Sonata for Piano and Violin no. 3 in D minor, op. 108 | * I. Allegro | 1886‑1888 |
+| `3b44283a` | Brahms – Sonata for Piano and Violin no. 3 in D minor, op. 108 | * II. Adagio | 1886‑1888 |
 | `5188c466` | Brahms – Sonata for Piano no. 3 in F minor, op. 5 | * II. Andante. Andante espressivo - Andante molto | 1853 |
 | `5f772c89` | Brahms – Sonata for Violin and Piano no. 2 in A major, op. 100 "Thun" | * I. Allegro amabile | 1886 |
-| `792f5001` | Brahms – Sonate Nr. 1 G-Dur für Klavier und Violine, op. 78 „Regenlied-Sonate“ | * I. Vivace ma non troppo | 1878‑1879 |
 | `0e06c142` | Brahms – String Quartet no. 1 in C minor, op. 51 no. 1 | * I. Allegro | 1873 |
 | `6c55a312` | Brahms – String Quartet no. 2 in A minor, op. 51 no. 2 | * I. Allegro non troppo | 1873 |
 | `c1b0e8a2` | Brahms – Symphony no. 1 in C minor, op. 68 | * Sinfonie Nr. 1 c-Moll, op. 68: I. Un poco sostenuto – Allegro | 1855‑1876 |
@@ -241,11 +235,13 @@
 | `5effd88b` | Brahms – Trio for Horn, Violin & Piano in E-flat major, op. 40 | * Trio für Klavier, Violine und Horn Es-Dur, op. 40: I. Andante – Poco più animato | 1865 |
 | `1fcd64b8` | Brahms – Trio for Piano, Clarinet, and Cello in A minor, op. 114 | * I. Allegro | 1891 |
 | `cf9dbeb7` | Brahms – Trio for Piano, Violin, and Cello no. 1 in B major, op. 8 | * I. Allegro con brio | 1853‑1854 |
-| `105c3e6c` | Brahms – Trio for Piano, Violin, and Cello no. 2 in C major, op. 87 | * I. Allegro - Animato | 1880‑1882 |
+| `105c3e6c` | Brahms – Trio for Piano, Violin, and Cello no. 2 in C major, op. 87 | * I. Allegro – Animato | 1880‑1882 |
 | `b7c96bb8` | Brahms – Trio for Piano, Violin, and Cello no. 3 in C minor, op. 101 | * I. Allegro energico | 1886 |
 | `d6565eab` | Brahms – Variations on a Theme by Joseph Haydn, op. 56a | * Thema. Chorale St. Antoni. Andante | 1873 |
-| `9e3f1515` | Brahms – Zwei Rhapsodien, op. 79 | * Nr. 2 g-moll: Molto passionato, ma non troppo allegro | 1879 |
-| `a9ae3de3` | Britten – A Ceremony of Carols, op. 28 | * III. There is no Rose | 1942‑1943 |
+| `792f5001` | Brahms – Violin Sonata No. 1 in G major, op. 78, "Rain Sonata" | * Sonate Nr. 1 G-Dur für Klavier und Violine, op. 78 „Regenlied-Sonate“: I. Vivace ma non troppo | 1878‑1879 |
+| `9e3f1515` | Brahms – Zwei Rhapsodien, op. 79 | * 2 Rhapsodies, op. 79: No. 2 in G minor. Molto passionato, ma non troppo allegro | 1879 |
+| `a9ae3de3` | Britten – A Ceremony of Carols, op. 28 | * IV. (b) Balulalow | 1942‑1943 |
+| `e600a9ce` | Britten – Death in Venice | * Act I | ? |
 | `76fbff20` | Britten – Simple Symphony, op. 4 | * II. Playful Pizzicato | 1933‑1934 |
 | `ace72a0f` | Britten – The Young Person’s Guide to the Orchestra, op. 34 | * XV. Fugue. Allegro molto | 1946 |
 | `514024f4` | Bruch – Kol Nidrei, op. 47 | * Kol Nidrei, op. 47 | 1880 |
@@ -258,14 +254,14 @@
 | `1c0cb34d` | Bruckner – Symphony no. 7 in E major, WAB 107 | * I. Allegro moderato | 1881‑1883 |
 | `dfb8d6c2` | Bruckner – Symphony no. 8 in C minor, WAB 108 | * I. Allegro moderato | 1892 |
 | `2a1b9a00` | Bruckner – Symphony no. 9 in D minor, WAB 109 | * I. Feierlich, misterioso | 1896 |
-| `0a1fc308` | Cage – In a Landscape | * In a Landscape | 1948 |
+| `6c9acb47` | Caldara – Maddalena ai piedi di Cristo | * Maddalena ai piedi di Cristo | ? |
 | `601f215b` | Casella – À la manière de…, op. 17 bis | * À la manière de Borodine | 1912‑1913 |
 | `661e07e3` | Catalani – La Wally | * Atto I. “Ebben? Ne andrò lontana” (Wally) | 1891 |
 | `8cb1e049` | Chabrier – España | * España | 1883 |
 | `cd2de458` | Charpentier – Louise | * Acte III, Scène I. “Depuis le jour” (Louise) | 1900 |
 | `d00148c7` | Charpentier – Te Deum, H. 146 | * Prélude | 1688‑1698 |
 | `32d64d90` | Chausson – Poème, op. 25 | * Poème, op. 25 | 1896 |
-| `d1f6b371` | Chopin – 24 Préludes pour le piano, op. 28 | * Prélude no. 15 in D‐flat major, op. 28 “Raindrop”: Sostenuto | 1835‑1839 |
+| `d1f6b371` | Chopin – 24 Preludes, op. 28 | * Prélude no. 15 in D‐flat major, op. 28 “Raindrop”: Sostenuto | 1835‑1839 |
 | `4c9f3751` | Chopin – Andante spianato et Grande polonaise brillante in E‐flat major, op. 22 | * I. Andante spianato | 1834 |
 | `f94364c5` | Chopin – Ballade no. 1 in G minor, op. 23 | * Ballade no. 1 in G minor, op. 23 | 1831‑1835 |
 | `30775d65` | Chopin – Ballade no. 2 in F major, op. 38 | * Ballade no. 2 in F major, op. 38 | 1836‑1839 |
@@ -282,10 +278,19 @@
 | `108abf05` | Chopin – Impromptu no. 1 in A‐flat major, op. 29: Allegro assai | * Impromptu no. 1 in A‐flat major, op. 29: Allegro assai | 1837 |
 | `82f36f6a` | Chopin – Impromptu no. 2 in F‐sharp major, op. 36: Andantino | * Impromptu no. 2 in F‐sharp major, op. 36: Andantino | 1839 |
 | `e64a4256` | Chopin – Impromptu no. 3 in G‐flat major, op. 51: Vivace | * Impromptu no. 3 in G‐flat major, op. 51: Vivace | 1842 |
-| `99abedc4` | Chopin – Mazurkas, op. 17 | * Mazurka no. 13 in A minor, op. 17 no. 4 | 1822‑1823 |
+| `a7edf93f` | Chopin – Introduction and Polonaise brillante for cello & piano in C major, op. 3 | * Introduction and Polonaise brillante for cello & piano in C major, op. 3 | 1829‑1830 |
+| `99abedc4` | Chopin – Mazurkas, op. 17 | * Mazurka no. 13 in A minor, op. 17 no. 4 | 1832‑1833 |
 | `d6df8d5e` | Chopin – Mazurkas, op. 24 | * Mazurka no. 17 in B‐flat minor, op. 24 no. 4 | 1834‑1835 |
+| `4a277712` | Chopin – Mazurkas, op. 30 | * Mazurka no. 21 in C‐sharp minor, op. 30 no. 4 | 1837 |
 | `78ca3d04` | Chopin – Mazurkas, op. 33 | * Mazurka no. 23 in D major, op. 33 no. 2, CT. 73 | 1838 |
+| `54038089` | Chopin – Mazurkas, op. 41 | * Mazurka no. 27 in E minor, op. 41 no. 2 | 1838 |
+| `90af0be5` | Chopin – Mazurkas, op. 50 | * Mazurka no. 32 in C‐sharp minor, op. 50 no. 3 | ? |
+| `abecce76` | Chopin – Mazurkas, op. 56 | * Mazurka no. 34 in C major, op. 56 no. 2 | ? |
+| `0de86236` | Chopin – Mazurkas, op. 59 | * No. 3 in F‐sharp minor. Vivace | ? |
 | `ee497326` | Chopin – Mazurkas, op. 6 | * Mazurka no. 2 in C‐sharp minor, op. 6 no. 2 | 1830 |
+| `e72c4958` | Chopin – Mazurkas, op. 63 | * Mazurka no. 41 in C‐sharp minor, op. 63 no. 3 | ? |
+| `b4e553d9` | Chopin – Mazurkas, op. 67 | * Mazurka no. 45 in A minor, op. 67 no. 4 | ? |
+| `c0afa6d3` | Chopin – Mazurkas, op. 68 | * Mazurka no. 47 in A minor, op. 68 no. 2 | ? |
 | `db18d139` | Chopin – Mazurkas, op. 7 | * Mazurka no. 5 in B‐flat major, op. 7 no. 1 | 1830‑1832 |
 | `a7619cf9` | Chopin – Nocturne no. 20 in C‐sharp minor “Reminiscence”, op. posth. 1 no. 16, B. 49, KKIVa/16 | * Nocturne no. 20 in C‐sharp minor “Reminiscence”, op. posth. 1 no. 16, B. 49, KKIVa/16 | 1830 |
 | `a954562c` | Chopin – Nocturne no. 21 in C minor, op. posth. 2 no. 8, B. 108, KK IVb/8 | * Nocturne no. 21 in C minor, op. posth. 2 no. 8, B. 108, KK IVb/8 | 1837 |
@@ -298,6 +303,8 @@
 | `d8373f6d` | Chopin – Nocturnes, op. 55 | * Nocturne no. 15 in F minor, op. 55 no. 1: Andante | 1842‑1844 |
 | `d69af78d` | Chopin – Nocturnes, op. 62 | * Nocturne no. 17 in B major, op. 62 no. 1: Andante | 1846 |
 | `660d0d25` | Chopin – Nocturnes, op. 9 | * Nocturne no. 2 in E‐flat major, op. 9 no. 2: Andante | 1830‑1832 |
+| `46e4d18b` | Chopin – Polonaise in A‐flat major, op. 53 “Heroique” | * Polonaise in A‐flat major, op. 53 “Heroique” | 1842 |
+| `a9047c0f` | Chopin – Polonaise in F‐sharp minor, op. 44 | * Polonaise in F‐sharp minor, op. 44 | 1840‑1841 |
 | `a077a0ca` | Chopin – Polonaise‐fantaisie in A‐flat major, op. 61: Allegro maestoso | * Polonaise‐fantaisie in A‐flat major, op. 61: Allegro maestoso | 1846 |
 | `eb68888d` | Chopin – Polonaises | * Polonaise in A major, op. 40 no. 1 “Military” | 1838 |
 | `287854cf` | Chopin – Prélude in C‐sharp minor, op. 45 | * Prélude in C‐sharp minor, op. 45 | 1841 |
@@ -309,27 +316,22 @@
 | `14a6bd0d` | Chopin – Sonata for Cello and Piano in G minor, op. 65 | * III. Largo | 1846 |
 | `7f3f7fdf` | Chopin – Sonata for Piano no. 2 in B‐flat minor, op. 35 “Funeral March” | * III. Marche funèbre. Lento | 1839 |
 | `2eeca1e5` | Chopin – Sonata for Piano no. 3 in B minor, op. 58 | * I. Allegro maestoso | 1844 |
-| `806d7cad` | Chopin – Tarantelle in A-flat major, op. 43 | * Tarantelle in A-flat major, op. 43 | 1841 |
 | `af95b69f` | Chopin – Trois nouvelles études for Piano, B. 130, KKIIb/3 | * Trois nouvelles études for Piano no. 2 in A‐flat major, B. 130 no. 2: Allegretto | 1839 |
 | `dad62c26` | Chopin – Waltz no. 1 in E‐flat major, op. 18 “Grande Valse brillante” | * Waltz no. 1 in E‐flat major, op. 18 “Grande Valse brillante” | 1833 |
 | `09560144` | Chopin – Waltz no. 14 in E minor, B. 56, KK IVa/15 | * Waltz no. 14 in E minor, B. 56, KK IVa/15 | 1830 |
 | `1e51fb41` | Chopin – Waltz no. 15 in E major, B. 44, KK IVa/12 | * Waltz no. 15 in E major, B. 44, KK IVa/12 | 1829 |
-| `0739272d` | Chopin – Waltz no. 16 in A‐flat major, B. 21, KK IVa/13 | * Waltz no. 16 in A‐flat major, B. 21, KK IVa/13 | 1827‑1830 |
-| `239f34ce` | Chopin – Waltz no. 17 in E‐flat major, B. 46, KK IVa/14 | * Waltz no. 17 in E‐flat major, B. 46, KK IVa/14 | 1827 |
-| `e13a0f5e` | Chopin – Waltz no. 18 in E‐flat major, B. 133, KK IVb/10 “Sostenuto” | * Waltz no. 18 in E‐flat major, B. 133, KK IVb/10 “Sostenuto” | 1840 |
 | `8792e229` | Chopin – Waltz no. 19 in A minor, B. 150, KK IVb/11 | * Waltz no. 19 in A minor, B. 150, KK IVb/11 | 1847 |
 | `234b0fa6` | Chopin – Waltz no. 5 in A‐flat major, op. 42 “Grande valse” | * Waltz no. 5 in A‐flat major, op. 42 “Grande valse” | 1840 |
 | `91029a84` | Chopin – Waltzes, op. 34 | * Waltz no. 3 in A minor, op. 34 no. 2 | 1835‑1838 |
 | `c16cdb94` | Chopin – Waltzes, op. 64 | * Waltz no. 6 in D‐flat major, op. 64 no. 1 “Minute Waltz” | 1846‑1847 |
 | `f3013a02` | Chopin – Waltzes, op. 69 | * Waltz no. 9 in A‐flat major, op. 69 no. 1 | 1829‑1835 |
 | `a56208f3` | Chopin – Waltzes, op. 70 | * Waltz no. 11 in G‐flat major, op. 70 no. 1 | 1829‑1832 |
-| `beaa593a` | Cilea – L’arlesiana | * Atto II. “È la solita storia del pastore” (Lamento di Federico) | 1897 |
+| `beaa593a` | Cilea – L’Arlesiana | * Atto II. “È la solita storia del pastore” (Lamento di Federico) | 1897 |
 | `900b0632` | Clarke – The Prince of Denmark’s March | * The Prince of Denmark’s March | 1700 |
+| `5c4dd92e` | Copland – Appalachian Spring | * Appalachian Spring | 1942‑1944 |
 | `a46f3c70` | Copland – Appalachian Spring Suite | * VII. Doppio movimento: Variations on a Shaker Hymn | 1945 |
 | `f846bc6f` | Copland – Fanfare for the Common Man | * Fanfare for the Common Man | 1942 |
-| `c72e86c7` | Copland – Four Dance Episodes from Rodeo | * Rodeo: IV. Hoedown | 1942 |
 | `f5155e79` | Corelli – 12 concerti grossi, op. 6 | * Concerto Grosso in G minor, op. 6 no. 8 “Christmas Concerto”: VI. Pastorale (Largo) | 1712 |
-| `906ee67e` | Cottrau – Santa Lucia | * Santa Lucia | ? |
 | `bd18eb14` | Debussy – Children’s Corner, L. 113, CD 119 | * VI. Golliwogg’s Cake‐Walk | 1906‑1908 |
 | `ede113fb` | Debussy – Deux arabesques, L. 66, CD 74 | * No. 1. Andantino con moto | 1890‑1891 |
 | `727783b1` | Debussy – Deux danses pour Harpe et Orchestre, L. 103, CD 113 | * Deux danses pour Harpe et Orchestre, L. 103: Danse sacrée | 1904 |
@@ -342,7 +344,6 @@
 | `8f8c2b3e` | Debussy – L’Isle joyeuse, L. 106, CD 109 | * L’Isle joyeuse, L. 106, CD 109 | 1903‑1904 |
 | `6b73c1be` | Debussy – La Mer, trois esquisses symphoniques pour orchestre, L. 109 | * I. “De l’aube à midi sur la mer” | 1903‑1905 |
 | `0f39c280` | Debussy – La plus que lente, L. 121, CD 128 | * La plus que lente, L. 121, CD 128 | 1910 |
-| `65fdfe75` | Debussy – Nocturne, L. 82, CD 89 | * Nocturne, L. 82, CD 89 | 1892 |
 | `386d977f` | Debussy – Nocturnes, L. 91, CD 98 | * II. Fêtes | 1897‑1899 |
 | `3e401575` | Debussy – Pour le piano, L. 95, CD 95 | * I. Prélude. À Mademoiselle M.W. de Romilly. Assez animé et très rythmé - Tempo di cadenza - Tempo I | 1894‑1901 |
 | `9e9d8173` | Debussy – Prelude to the Afternoon of a Faun, L. 86, CD 87 | * Prelude to the Afternoon of a Faun, L. 86, CD 87 | 1891‑1894 |
@@ -350,16 +351,18 @@
 | `df86a927` | Debussy – Préludes, Livre II, L. 123 | * Préludes, Book II: 12. Feux d’artifice | 1912‑1913 |
 | `7158411f` | Debussy – Rêverie, L. 68, CD 76 | * Rêverie, L. 68, CD 76 | 1890 |
 | `347e5bc7` | Debussy – Sonata for Cello and Piano | * I. Prologue | 1915 |
-| `f8efedb2` | Debussy – Sonata for flute, viola and harp, L. 137 | * I. Pastorale | 1915 |
-| `776d55b7` | Debussy – Sonate pour violon et piano en sol mineur, L. 140 | * I. Allegro vivo | 1916‑1917 |
-| `42dbb579` | Debussy – String Quartet in G minor, Op. 10, L. 85, CD 91 | * String Quartet No. 1 in G minor, Op. 10: I. Animé et très décidé | 1892‑1893 |
+| `f8efedb2` | Debussy – Sonata for Flute, Viola and Harp, L. 137 | * I. Pastorale | 1915 |
+| `776d55b7` | Debussy – Sonata for Violin and Piano in G minor, L. 140 | * I. Allegro vivo | 1916‑1917 |
+| `42dbb579` | Debussy – String Quartet in G minor, Op. 10, L. 85, CD 91 | * I. Animé et très décidé | 1892‑1893 |
 | `51c5a474` | Debussy – Suite bergamasque, L. 75, CD 82 | * III. Clair de lune | 1890‑1905 |
 | `937f3282` | Debussy – Syrinx, L. 129, CD 137 | * Syrinx, L. 129, CD 137 | 1913 |
 | `ea9195ab` | Delibes – Lakmé | * Acte I. No. 2 Duetto « Viens, Mallika, les lianes en fleurs » … « Dôme épais le jasmin » (Lakmé, Mallika) | 1881‑1882 |
-| `a109759a` | Delius – On Hearing the First Cuckoo in Spring, RT vi/19/1 | * On Hearing the First Cuckoo in Spring, RT vi/19/1 | 1912 |
+| `b7efae03` | Delius – Appalachia, RT ii/2 | * Appalachia, RT ii/2 | ? |
+| `a109759a` | Delius – On Hearing the First Cuckoo in Spring, RT VI/19 no. 1 | * On Hearing the First Cuckoo in Spring, RT VI/19 no. 1 | 1912 |
+| `28ca82a3` | Delius – Sea Drift, RT ii/3 | * Sea Drift, RT ii/3 | 1903‑1904 |
+| `177fd9aa` | Donizetti – L’Ange de Nisida | * L’Ange de Nisida | ? |
 | `e753558f` | Donizetti – L’elisir d’amore | * Atto II. Romanza “Una furtiva lagrima” (Nemorino) | 1832 |
-| `dea153fe` | Donizetti – Lucia di Lammermoor | * Atto III, Scena 2. no. 15. “Tombe degli avi miei” (Edgardo) | 1835 |
-| `d7b9fe12` | Dowland – Queene Elizabeth, her Galliard, P. 41 | * Queene Elizabeth, her Galliard, P. 41 | ? |
+| `dea153fe` | Donizetti – Lucia di Lammermoor | * Atto III, scena 2. no. 15. “Tombe degli avi miei” (Edgardo) | 1835 |
 | `336fd476` | Dukas – La Péri | * Fanfare pour précéder La Péri | 1911 |
 | `39c69a8c` | Dukas – The Sorcerer's Apprentice | * The Sorcerer's Apprentice | 1896‑1897 |
 | `077beb4e` | Dvořák – 8 Humoresques, B. 187, op. 101 | * Humoresque no. 7 for Piano in G-flat major, B. 187/7, op. 101 no. 7: Poco lento e grazioso | 1894 |
@@ -382,46 +385,43 @@
 | `2b92747a` | Elgar – Cockaigne (In London Town), op. 40 | * Cockaigne (In London Town), op. 40 | 1897 |
 | `fe9c08b1` | Elgar – Introduction and Allegro for Strings, op. 47 | * Introduction and Allegro for Strings and Orchestra, op. 47: Introduction | 1905 |
 | `f9ee7f5f` | Elgar – Pomp and Circumstance Military Marches, op. 39 | * March no. 1 in D major | 1901‑1930 |
-| `e49c8de1` | Elgar – Salut d’amour, op. 12 | * Salut d’amour, op. 12 | 1888 |
-| `af19cd3d` | Elgar – Serenade for Strings in E minor, op. 20 | * II. Larghetto | 1892 |
+| `99e81974` | Elgar – Salut d’amour, op. 12 | * Salut d’amour, op. 12 | 1888 |
+| `af19cd3d` | Elgar – Serenade for Strings in E minor, op. 20 | * I. Allegro piacevole | 1892 |
 | `074617b5` | Elgar – Sospiri, op. 70 | * Sospiri, op. 70 | 1914 |
-| `3a6b6fe0` | Elgar – Symphony no. 1 in A-flat major, op. 55 | * I. Andante. Nobilmente e semplice | 1907‑1908 |
+| `3a6b6fe0` | Elgar – Symphony no. 1 in A-flat major, op. 55 | * IV. Lento - Allegro | 1907‑1908 |
 | `626bef05` | Elgar – Variations on an Original Theme (‘Enigma’), op. 36 | * IX. Nimrod (Adagio) | 1898‑1899 |
 | `26ea58b3` | Falla – El amor brujo | * VIII. Danza ritual del fuego | 1914‑1915 |
 | `f21bf203` | Falla – Homenaje, pour le tombeau de Claude Debussy, G. 56 | * Homenaje, pour le tombeau de Claude Debussy, G. 56 | 1920 |
 | `d0c2f4fe` | Falla – Nights in the Gardens of Spain | * Noches en los jardines de España: I. En el Generalife | 1909‑1915 |
-| `63f6de21` | Falla – Seven Spanish Folksongs | * Siete canciones populares españolas, G. 40, nº 5: Nana | 1914 |
 | `ce22eeec` | Falla – The Three-Cornered Hat, Suite No. 2 | * II. The Miller's Dance (Farruca) | 1921 |
 | `621c4838` | Fauré – Berceuse for Violin (or Cello) and Piano in D major, op. 16 | * Berceuse for Violin (or Cello) and Piano in D major, op. 16 | 1878‑1879 |
-| `a8564b82` | Fauré – Élégie, op. 24 | * Élégie, op. 24 | 1883 |
-| `8c9813e4` | Fauré – Fantaisie pour flûte & piano en ut majeur, op. 79 | * Fantaisie pour flûte & piano en ut majeur, op. 79 | 1898 |
+| `3ea7989b` | Fauré – Élégie, op. 24 (cello and piano) | * Élégie, op. 24 (cello and piano) | 1883 |
 | `fd26fa0f` | Fauré – Pavane in F-sharp minor, op. 50 | * Pavane in F-sharp minor, op. 50 | 1887 |
 | `74bcefb4` | Fauré – Pelléas et Mélisande, op. 80 | * III. Sicilienne | 1893‑1902 |
 | `ddf3869c` | Fauré – Piano Quartet no. 1 in C minor, op. 15 | * II. Scherzo (Allegro vivo) | 1876‑1883 |
 | `5cb34cb0` | Fauré – Requiem, op. 48 | * IV. Pie Jesu | 1887‑1890 |
 | `d4a90ba5` | Fauré – Sicilienne, op. 78 | * Sicilienne, op. 78 | 1898 |
 | `5f4a4898` | Fauré – Sonata for Violin and Piano no. 1 in A major, op. 13 | * I. Allegro molto | 1876 |
-| `671c59bc` | Flotow – Martha: Atto III. “M’apparì tutt’amor” (Lionel) | * Martha: Atto III. “M’apparì tutt’amor” (Lionel) | 1849 |
+| `60e1e2f2` | Feldman – For Philip Guston | * For Philip Guston | 1984 |
 | `0a987622` | Franck – 3 Pièces pour grand orgue | * Pièce héroïque, FWV 37 | 1878 |
 | `80c1bb41` | Franck – Prelude, Chorale and Fugue | * I. Prelude | 1884 |
 | `4dfff025` | Franck – Sonata for Violin and Piano in A major, M. 8, CFF 123 | * I. Allegretto ben moderato | 1886 |
 | `1f83b1af` | Franck – Symphony in D minor, op. 48 | * I. Lento - Allegro non troppo | 1886‑1888 |
 | `ad97ee62` | Franck – Trois chorals pour orgue | * Chorale no. 3 in A minor | 1890 |
-| `8611bed1` | Franck – Variations symphoniques pour piano et orchestre, FWV 46 | * III. Allegro non troppo | 1885 |
 | `c8d8615a` | Fučík – Entry of the Gladiators | * Entry of the Gladiators | 1897 |
 | `7e7d799a` | Gershwin – An American in Paris | * An American in Paris | 1928 |
+| `1b74d74a` | Gershwin – Concerto for Piano and Orchestra in F major | * I. Allegro | 1925 |
 | `d9ef69ab` | Gershwin – Cuban Overture | * Cuban Overture | 1932 |
-| `1094de73` | Gershwin – Porgy and Bess | * Act I, Scene I. “Summertime” (Clara) | 1934‑1935 |
-| `60b22df4` | Gershwin – Rhapsody in Blue (orch. Grofé) | * Rhapsody in Blue (orch. Grofé) | 1924 |
+| `1094de73` | Gershwin – Porgy and Bess | * Act I, Scene I. “Summertime” (Clara) | 1933‑1935 |
+| `bf7e3ad3` | Gershwin – Rhapsody in Blue (orch. Grofé) | * Rhapsody in Blue (orch. Grofé) | 1924 |
 | `013d4aad` | Gershwin – Three Preludes | * No. 2. Andante con moto e poco rubato | 1926 |
-| `520ac9a2` | Giordano – Andrea Chénier | * Atto III. “La mamma morta” (Maddalena, Gérard) | 1896 |
+| `45ec51ab` | Giazotto – Adagio for Strings and Organ in G minor | * Adagio for Strings and Organ in G minor | ? |
+| `520ac9a2` | Giordano – Andrea Chénier | * Atto III. “La mamma morta” (Maddalena, Gérard) | 1894‑1895 |
 | `d1b335d1` | Glinka – Ruslan and Lyudmila | * Overture | 1837‑1842 |
-| `e865b3c1` | Gluck – Orpheus und Eurydike (arr. Dörffel) | * Orfeo ed Euridice, Wq. 30: Ballet in D minor “Dance of the Blessed Spirits” | ? |
-| `a2117f42` | Gounod – Faust | * Acte III. « Quel trouble inconnu me pénètre ! » … No. 12 Cavatine « Salut ! demeure chaste et pure » (Faust) | 1845‑1859 |
-| `71944c9a` | Gounod – Romeo and Juliet | * Roméo et Juliette : Acte I. No. 3 Ariette « Je veux vivre dans ce rêve » (Juliette) | 1865‑1866 |
+| `a2117f42` | Gounod – Faust, CG 4 | * Acte III. « Quel trouble inconnu me pénètre ! » … No. 12 Cavatine « Salut ! demeure chaste et pure » (Faust) | 1845‑1859 |
 | `fb723ace` | Grainger – Irish Tune from County Derry | * Irish Tune from County Derry | 1902‑1911 |
 | `fb6cc4b7` | Granados – Goyescas, H.64 | * No. 4: Quejas o la maja y el ruiseñor | 1911 |
-| `b95fea1e` | Grieg – Concerto in A minor for Piano and Orchestra, op. 16 | * I. Allegro molto moderato | 1868 |
+| `b95fea1e` | Grieg – Concerto in A minor for Piano and Orchestra, op. 16 | * II. Adagio | 1868 |
 | `7554a660` | Grieg – Holberg Suite, op. 40 | * Fra Holbergs tid, op. 40: I. Præludium (Allegro vivace) | 1884‑1885 |
 | `e6e5dee6` | Grieg – Lyriske stykker | * Lyric Pieces, Book 8, op. 65: No. 6. Wedding Day at Troldhaugen | 1891 |
 | `d5d9aa32` | Grieg – Peer Gynt Suite no. 1, op. 46 | * I. Morning Mood | 1875 |
@@ -429,25 +429,24 @@
 | `1418776f` | Grieg – Peer Gynt, op. 23 | * 2. akt: I Dovregubbens hall | 1875 |
 | `67a15006` | Grieg – Sonata for Violin and Piano no. 3 in C minor, op. 45 | * II. Allegretto espressivo alla romanza | 1886‑1887 |
 | `71060811` | Grieg – Two Elegiac Melodies, op. 34 | * No. 2. The Last Spring | 1880 |
-| `7cdb9553` | Grofé – Grand Canyon Suite | * III. On the Trail | 1929‑1931 |
-| `a163c285` | Handel – Concerto grosso in A minor, op. 6 no. 4, HWV 322 | * I. Larghetto affettuoso | 1739 |
+| `62050871` | Gubaidulina – Canticle of the Sun | * Canticle of the Sun | 1997 |
+| `a163c285` | Handel – Concerto grosso in A minor, op. 6 no. 4, HWV 322 | * II. Allegro | 1739 |
 | `296fed5b` | Handel – Concerto grosso in G major, op. 6 no. 1, HWV 319 | * I. A tempo giusto | 1739 |
-| `426b7e1c` | Handel – Messiah, HWV 56 | * Part II, no. 44. Chorus: “Hallelujah” | 1741 |
+| `426b7e1c` | Handel – Messiah, HWV 56 | * Part II, no. 44. Chorus “Hallelujah” | 1741 |
 | `925c3677` | Handel – Music for the Royal Fireworks, HWV 351 | * IV. La Réjouissance | 1749 |
-| `ec22e0c6` | Handel – Organ Concerto in F major, op. 4 no. 4, HWV 292 | * IV. Allegro | 1735 |
+| `ec22e0c6` | Handel – Organ Concerto in F major, op. 4 no. 4, HWV 292 | * I. Allegro | 1735 |
 | `813a0567` | Handel – Serse, HWV 40 | * Atto I, no. 2. Arioso “Ombra mai fù” (Serse) | 1737‑1738 |
 | `493b61ba` | Handel – Water Music, HWV 348–350 | * Water Music, Suite no. 2 in D major, HWV 349: 12. Alla hornpipe | 1717 |
 | `fc9b4aec` | Haydn – Andante con variazioni in F-moll, Hob. XVII:6 "Un piccolo divertimento" | * Andante con variazioni in F-moll, Hob. XVII:6 "Un piccolo divertimento" | 1793 |
 | `1139ecc7` | Haydn – Cello Concerto no. 1 in C major, Hob. VIIb:1 | * II. Adagio | 1761‑1765 |
 | `122d68d7` | Haydn – Cello Concerto no. 2 in D major, Hob. VIIb:2, op. 101 | * III. Rondo: Allegro | 1783 |
-| `c77e1961` | Haydn – Die Schöpfung, Hob. XXI:2 | * Die Schöpfung, Hob XXI:2: Part I: XIV. Chor und Terzett: Die Himmel erzählen die Ehre Gottes | 1796 |
-| `b2650ffe` | Haydn – Piano Concerto no. 11 in D major, Hob. XVIII:11 | * I. Vivace | 1782 |
+| `b2650ffe` | Haydn – Piano Concerto no. 11 in D major, Hob. XVIII:11 | * III. Rondo all’ungarese. Allegro assai | 1782 |
 | `ea1b28a6` | Haydn – Piano Sonata no. 60 in C major, Hob. XVI:50 | * I. Allegro | 1795 |
 | `19458141` | Haydn – Piano Sonata no. 62 in E-flat major, Hob. XVI:52 | * III. Finale: Presto | 1794 |
 | `21ccd102` | Haydn – Piano Trios, Hob. XV:24-26 | * Piano Trio no. 39 in G major, Hob. XV:25: III. Rondo "in the Gypsies' stile". Presto | 1795 |
 | `a723b328` | Haydn – String Quartet in C major, op. 76 no. 3 Hob. III:77 “Kaiser” | * II. Poco Adagio. Cantabile | 1796‑1797 |
 | `efe6cde8` | Haydn – String Quartet in D minor, op. 76 no. 2, Hob. III:76 "Fifths" | * I. Allegro | 1796‑1797 |
-| `f1ac96bf` | Haydn – Symphony no. 100 in G major, Hob. I:100 "Military" | * I. Adagio - Allegro | 1794 |
+| `f1ac96bf` | Haydn – Symphony no. 100 in G major, Hob. I:100 "Military" | * II. Allegretto | 1794 |
 | `da30a1dc` | Haydn – Symphony no. 101 in D major, Hob. I:101 “Clock” | * II. Andante | 1794 |
 | `0800b1a6` | Haydn – Symphony no. 102 in B-flat major, Hob. I:102 | * I. Largo - Vivace | 1794 |
 | `0e97d921` | Haydn – Symphony no. 103 in E-flat major, Hob. I:103 “Drumroll” | * I. Adagio - Allegro con spirito | 1795 |
@@ -455,7 +454,6 @@
 | `a082d6c0` | Haydn – Symphony no. 88 in G major, Hob. I:88 | * IV. Finale. Allegro con spirito | 1787 |
 | `24d45fec` | Haydn – Symphony no. 92 in G major, Hob. I:92 "Oxford" | * I. Adagio - Allegro spiritoso | 1789 |
 | `3e1453b3` | Haydn – Symphony no. 94 in G major, Hob. I:94 “Surprise” | * II. Andante | 1791 |
-| `142ae099` | Haydn – Symphony no. 95 in C minor, Hob. I:95 | * I. Allegro moderato | 1791 |
 | `99783678` | Haydn – Symphony no. 96 in D major, Hob. I:96 "Miracle" | * IV. Finale. Vivace assai | 1791 |
 | `eb4cf616` | Haydn – Symphony no. 99 in E-flat major, Hob. I:99 | * I. Adagio - Vivace assai | 1793 |
 | `0c2f8487` | Haydn – Trumpet Concerto in E-flat major | * Konzert für Trompete und Orchester Es-Dur, Hob. VIIe:1: III. Allegro | 1796 |
@@ -464,9 +462,10 @@
 | `fc89d2b2` | Humperdinck – Hänsel und Gretel | * Hänsel und Gretel: Vorspiel (Overture) | 1891‑1892 |
 | `b9c55462` | Janáček – Sinfonietta | * IV. Allegretto (The Street) | 1926 |
 | `19dd75a1` | Janáček – Sonata for Violin & Piano, JW VII/7 | * I. Con moto | 1914 |
-| `ed491125` | Janáček – String Quartet no. 1, JW VII/8 “Kreutzer Sonata” | * String Quartet no. 1: I. Adagio - Con moto | 1923 |
-| `96adb6a3` | Janáček – String Quartet no. 2 "Intimate Letters" | * I. Andante | 1928 |
+| `ed491125` | Janáček – String Quartet no. 1, JW VII/8 “Kreutzer Sonata” | * String Quartet no. 1: I. Adagio – Con moto | 1923 |
+| `96adb6a3` | Janáček – String Quartet no. 2 “Intimate Letters” | * I. Andante | 1928 |
 | `a28705df` | Joplin – Maple Leaf Rag | * Maple Leaf Rag | 1899 |
+| `2ce8cd50` | Joplin – The Easy Winners | * The Easy Winners | 1901 |
 | `8833a765` | Joplin – The Entertainer | * The Entertainer | 1902 |
 | `3abf8cb1` | Khachaturian – Masquerade Suite, op. 48a | * I. Waltz | 1944 |
 | `eda2e2b3` | Khachaturian – Spartacus, op. 82 | * Spartacus: Adagio of Spartacus & Phrygia | 1955 |
@@ -475,12 +474,10 @@
 | `d9030387` | Kreisler – Caprice viennois, op. 2 | * Caprice viennois, op. 2 | 1910 |
 | `b17b78e3` | Kreisler – Tambourin chinois, op. 3 | * Tambourin chinois, op. 3 | 1905 |
 | `9cf137ed` | Lalo – Symphonie espagnole in D minor, op. 21 | * II. Scherzando. Allegro molto | 1874 |
-| `a6f7b108` | Lehár – Das Land des Lächelns | * Akt II. Nr. 11 „Dein ist mein ganzes Herz” (Sou-Chong) | 1929 |
 | `1065a858` | Lehár – Die lustige Witwe | * Akt III. Nr. 15. Duett „Lippen schweigen” … „Bei jedem Walzerschritt” (Hanna, Danilo) | 1905 |
 | `7f357dfc` | Lehár – Gold und Silber-Walzer, op. 79 | * Gold und Silber-Walzer, op. 79 | ? |
 | `3ab8fcaa` | Leoncavallo – Pagliacci | * Atto I. “Recitar!” … “Vesti la giubba” (Canio) | 1892 |
-| `8c90ffa1` | Liszt – 19 Hungarian Rhapsodies, S. 244 / R. 106 | * No. 2 in C-sharp minor, S. 244 no. 2 | 1846‑1885 |
-| `77f77898` | Liszt – 6 Hungarian Rhapsodies for Orchestra, S. 359 (orch. Doppler) | * Hungarian Rhapsody for Orchestra no. 2 in C minor, S. 359/2 | ? |
+| `8c90ffa1` | Liszt – 19 Hungarian Rhapsodies, S. 244 / R. 106 | * No. 2 in C‐sharp minor | 1846‑1885 |
 | `29954628` | Liszt – Années de pèlerinage | * Années de pèlerinage, Deuxième année; Italie, S. 161: Sonetto 104 del Petrarca, S. 161 no. 5 | 1877 |
 | `d7793d9f` | Liszt – Concerto for Piano and Orchestra no. 1 in E‐flat major, S. 124 | * I. Allegro maestoso | 1830‑1856 |
 | `f0563d96` | Liszt – Consolations, S. 172 | * Consolation in D‐flat major, S. 172 no. 3: Lento placido | 1849‑1850 |
@@ -489,9 +486,9 @@
 | `5346c5d4` | Liszt – Grandes études de Paganini, S. 141 | * No. 3. La campanella in G‐sharp minor | 1851 |
 | `49d54dc0` | Liszt – Harmonies poétiques et religieuses, S. 173 | * No. 7. Funérailles | 1849 |
 | `7d2dae89` | Liszt – Konzert-Paraphrase über Verdis "Rigoletto", S. 434 | * Konzert-Paraphrase über Verdis "Rigoletto", S. 434 | 1855‑1859 |
-| `5e852053` | Liszt – Les Préludes, S. 97 | * Les Préludes, S. 97 | 1848 |
+| `5e852053` | Liszt – Les Préludes, S. 97 | * Les Préludes, S. 97 | 1850‑1855 |
 | `879ddafd` | Liszt – Liebesträume, S. 541 | * No. 3 Liebestraum in A flat major “Dream of Love” | 1850 |
-| `982af684` | Liszt – Mephisto Waltz no. 1, S. 514 "Der Tanz in der Dorfschenke" | * Mephisto Waltz no. 1, S. 514 "Der Tanz in der Dorfschenke" | 1860 |
+| `982af684` | Liszt – Mephisto Waltz no. 1, S. 514 “Der Tanz in der Dorfschenke” | * Mephisto Waltz no. 1, S. 514 “Der Tanz in der Dorfschenke” | 1860 |
 | `6cc8e1aa` | Liszt – Réminiscences de Don Juan, S. 418 | * Réminiscences de Don Juan, S. 418 | 1841 |
 | `df6d181d` | Liszt – Sonata for Piano in B minor, S. 178 | * Sonata for Piano in B minor, S. 178 | 1852‑1853 |
 | `675ac1b7` | Liszt – Transcendental Études, S. 139, R. 2b | * XI. “Harmonies du soir” in D‐flat major. Andantino | 1851 |
@@ -509,19 +506,17 @@
 | `adcdc472` | Mahler – Symphony no. 5 | * Symphony no. 5 in C-sharp minor: IV. Adagietto. Sehr langsam | 1901‑1902 |
 | `f693fd6d` | Mahler – Symphony no. 6 in A minor | * Symphonie Nr. 6 in a-Moll: I. Allegro energico, ma non troppo. Heftig, aber markig | 1903‑1904 |
 | `9f866c9a` | Mahler – Symphony no. 7 in E minor “Lied der Nacht” | * I. Langsam – Allegro risoluto, ma non troppo | 1904‑1905 |
-| `e0cc93c7` | Mahler – Symphony no. 8 “Symphony of a Thousand” | * Symphony no. 8 in E-flat major “Symphony of a Thousand”: Part II. Closing Scene from Goethe's Faust: o. "Blicket auf zum Retterblick" (Doctor Marianus, Chor und Knaben Chor) | 1906‑1907 |
+| `e0cc93c7` | Mahler – Symphony no. 8 “Symphony of a Thousand” | * Symphony no. 8 in E-flat major “Symphony of a Thousand”: Part II. Closing Scene from Goethe's Faust: a. Poco adagio | 1906‑1907 |
 | `0d459ba8` | Mahler – Symphony no. 9 in D major | * IV. Adagio. Sehr langsam und noch zurückhaltend | 1908‑1909 |
 | `14514e77` | Mahler – The Song of the Earth | * I. Drinking Song of Earth’s Sorrows | 1908‑1909 |
 | `529756c0` | Marcello – Concerto for Oboe and Strings in D minor | * II. Adagio | ? |
-| `9e131dd9` | Mascagni – Cavalleria rusticana | * Intermezzo | 1890 |
-| `f0be02e5` | Mason – Nearer, My God, to Thee | * Nearer, My God, to Thee | 1856 |
-| `2a3bf259` | Massenet – Thaïs | * Acte II. Entr’acte “Méditation” | 1894 |
+| `9e131dd9` | Mascagni – Cavalleria rusticana | * Intermezzo | 1888‑1889 |
+| `2a3bf259` | Massenet – Thaïs | * Acte II. Entr’acte “Méditation” | 1892‑1893 |
+| `980c0f92` | Mayr – L’amor coniugale | * L’amor coniugale | ? |
 | `e2a0b12c` | Mendelssohn – A Midsummer Night's Dream, op. 61 | * A Midsummer Night’s Dream, op. 61: no. 9. Wedding March: Allegro vivace | 1842 |
-| `750a717e` | Mendelssohn – Cello Sonata no. 2 in D major, op. 58 | * I. Allegro assai vivace | 1843 |
-| `7481155b` | Mendelssohn – Hear My Prayer | * II. “O For the Wings of a Dove!” Con un poco più di moto | 1844 |
 | `19dab9f1` | Mendelssohn – Octet in E-flat major, op. 20 | * III. Scherzo: Allegro leggerissimo | 1825 |
 | `16dea66a` | Mendelssohn – Piano Concerto no. 1 in G minor, op. 25 | * II. Andante | 1831 |
-| `592979bd` | Mendelssohn – Rondo capriccioso, op. 14 | * Rondo capriccioso, op. 14 | 1824 |
+| `592979bd` | Mendelssohn – Rondo capriccioso, op. 14 | * Rondo capriccioso in E major, op. 14: Andante | 1824 |
 | `1ab2a0ee` | Mendelssohn – Song Without Words, op. 109 | * Song Without Words, op. 109 | 1845 |
 | `f70722cf` | Mendelssohn – Songs Without Words, op. 19b | * Song Without Words in E major, Op. 19b No. 1 | 1829‑1830 |
 | `fe2e9ed4` | Mendelssohn – Songs Without Words, op. 62 | * Song Without Words in A major, Op. 62 No. 6 | 1841‑1844 |
@@ -536,8 +531,8 @@
 | `4bb2c66a` | Mendelssohn – Variations Sérieuses in D minor, op. 54 | * Variations Sérieuses in D minor, op. 54 | 1841 |
 | `c230858f` | Mendelssohn – Violin Concerto in E minor, op. 64 | * I. Allegro molto appassionato | 1838‑1844 |
 | `92eab622` | Messiaen – Quartet for the End of Time | * Quatuor pour la fin du Temps : V. Louange à l'Éternité de Jesus | 1940 |
-| `fe664803` | Meyerbeer – L’africana: Atto IV. “Mi batte il cor” … “O Paradiso” | * L’africana: Atto IV. “Mi batte il cor” … “O Paradiso” | ? |
 | `693e3a75` | Monti – Csárdás | * Csárdás | 1904 |
+| `a0241177` | Mozart – Adagio for Piano in B minor, K. 540 | * Adagio for Piano in B minor, K. 540 | 1788 |
 | `36aadcde` | Mozart – Adagio for Violin and Orchestra in E major, K. 261 | * Adagio for Violin and Orchestra in E major, K. 261 | 1776 |
 | `29428bfd` | Mozart – Andante in C major for Flute and Orchestra, K. 285e/315 | * Andante in C major for Flute and Orchestra, K. 285e/315 | 1778 |
 | `d63c68b1` | Mozart – Ave verum corpus, K. 618 | * Ave verum corpus, K. 618 | 1791 |
@@ -554,51 +549,52 @@
 | `7245c9c6` | Mozart – Concerto for Piano and Orchestra no. 23 in A major, K. 488 | * II. Andante (Adagio) | 1786 |
 | `55831a35` | Mozart – Concerto for Piano and Orchestra no. 25 in C major, K. 503 | * I. Allegro maestoso | 1786 |
 | `da9ed009` | Mozart – Concerto for Piano no. 12 in A major, K. 385p / K3 386a / KV 414 | * I. Allegro | 1782 |
-| `4a0c8736` | Mozart – Concerto for Piano no. 14 in E-flat major, K. 449 "First Ployer" | * II. Andantino | 1784 |
+| `4a0c8736` | Mozart – Concerto for Piano no. 14 in E‐flat major, K. 449 “First Ployer” | * II. Andantino | 1784 |
 | `24f76afe` | Mozart – Concerto for Piano no. 17 in G major, K. 453 "Second Ployer" | * I. Allegro | 1784 |
 | `63ec17bb` | Mozart – Concerto for Piano no. 20 in D minor, K. 466 | * I. Allegro | 1785 |
 | `f210c793` | Mozart – Concerto for Piano no. 21 in C major, K. 467 | * II. Andante | 1785 |
 | `ea68754a` | Mozart – Concerto for Piano no. 22 in E-flat major, K. 482 | * III. Allegro | 1785 |
 | `c225a2bb` | Mozart – Concerto for Piano no. 24 in C minor, K. 491 | * I. Allegro | 1785‑1786 |
 | `1cc7ad76` | Mozart – Concerto for Piano no. 26 in D major, K. 537 “Coronation” | * II. Larghetto | 1788 |
-| `4469dadb` | Mozart – Concerto for Piano no. 27 in B-flat major, K. 595 | * I. Allegro | 1791 |
+| `4469dadb` | Mozart – Concerto for Piano no. 27 in B-flat major, K. 595 | * III. Rondo. Allegro | 1791 |
 | `bcd1c23c` | Mozart – Concerto for Piano no. 9 in E-flat major, K. 271 “Jenamy” | * I. Allegro | 1777 |
 | `14705098` | Mozart – Concerto for Violin and Orchestra no. 1 in B-flat major, K. 207 | * I. Allegro moderato | 1773 |
 | `5507316e` | Mozart – Concerto for Violin and Orchestra no. 2 in D major, K. 211 | * I. Allegro moderato | 1775 |
-| `eb704829` | Mozart – Concerto for Violin and Orchestra no. 3 in G major, K. 216 “Straßburg” | * I. Allegro aperto | 1775 |
+| `eb704829` | Mozart – Concerto for Violin and Orchestra no. 3 in G major, K. 216 “Straßburg” | * I. Allegro | 1775 |
 | `b6ce043d` | Mozart – Concerto for Violin and Orchestra no. 4 in D major, K. 218 | * I. Allegro aperto | 1775 |
 | `f0f4b09b` | Mozart – Concerto for Violin and Orchestra no. 5 in A major, K. 219 “Turkish” | * III. Rondeau. Tempo di menuetto – Allegro | 1775 |
 | `5fd685aa` | Mozart – Concerto in C major for Flute, Harp & Orchestra, K. 297c/299 | * II. Andantino | 1778 |
-| `a1558b7b` | Mozart – Così fan tutte ossia La scuola degli amanti, K. 588 | * Così fan tutte: Atto I. No. 10 Terzettino “Soave sia il vento” (Fiordligi, Dorabella, Don Alfonso) | 1789‑1790 |
+| `a1558b7b` | Mozart – Così fan tutte ossia La scuola degli amanti, K. 588 | * Così fan tutte: Ouvertura | 1789‑1790 |
 | `7f3ef0cf` | Mozart – Divertimento for String Quartet in B-flat major, K. 125b/137 "Salzburg Symphony no. 2" | * I. Andante | 1772 |
 | `e9914523` | Mozart – Divertimento for String Quartet in D major, K. 125a/136 “Salzburg Symphony no. 1” | * I. Allegro | 1772 |
 | `3bc5b0d1` | Mozart – Divertimento for String Quartet in F major, K. 125c/138 "Salzburg Symphony no. 3" | * I. Allegro | 1772 |
+| `b3b1e2b3` | Mozart – Don Giovanni | * Atto I. No. 7 Duettino “Là ci darem la mano” (Don Giovanni, Zerlina) | 1787 |
 | `16778d83` | Mozart – Exsultate, jubilate, K. 158a/165 | * IV. Alleluia | 1773 |
 | `a653f923` | Mozart – Fantasia for Piano in D minor, K. 397/385g | * Fantasia for Piano in D minor, K. 397/385g | 1782 |
-| `95557a03` | Mozart – Fantasia no. 4 in C minor, K. 475 | * I. Adagio | 1785 |
-| `b3b1e2b3` | Mozart – Il dissoluto punito, ossia il Don Giovanni, K. 527 | * Don Giovanni: Atto I. No. 7 Duettino “Là ci darem la mano” (Don Giovanni, Zerlina) | 1787 |
 | `14b1ddad` | Mozart – Oboe Concerto in C major, K. 314 / 271k | * I. Allegro aperto | 1777 |
 | `824298ba` | Mozart – Quartet for Flute, Violin, Viola & Cello no. 1 in D major, K. 285 | * II. Adagio | 1777 |
 | `f5860b09` | Mozart – Quartet for Oboe, Violin, Viola & Cello in F major, K. 368b/370 | * III. Rondeau. Allegro | 1781 |
 | `0123dd18` | Mozart – Quartet for Piano no. 1 in G minor, K. 478 | * I. Allegro | 1785 |
+| `d7646788` | Mozart – Quartet for Strings no. 14 in G major, K. 387 “Haydn Quartetti”, “Spring” | * I. Allegro vivace assai | 1782 |
+| `060cf3e7` | Mozart – Quartet for Strings no. 15 in D minor, K. 417b/421 “Haydn Quartetti” | * I. Allegro moderato | 1783 |
 | `e69f07fe` | Mozart – Quartet for Strings no. 17 in B-flat major, K. 458 "Haydn Quartetti", "Hunt" | * I. Allegro vivace assai | 1784 |
-| `4d9a78f9` | Mozart – Quartet for Strings no. 19 in C major, K. 465 "Haydn Quartetti", "Dissonance" | * I. Adagio - Allegro | 1785 |
+| `4d9a78f9` | Mozart – Quartet for Strings no. 19 in C major, K. 465 "Haydn Quartetti", "Dissonance" | * I. Adagio – Allegro | 1785 |
 | `a95dfe17` | Mozart – Quintet for Clarinet, 2 Violins, Viola & Cello in A major, K. 581 "Stadler Quintet" | * II. Larghetto | 1789 |
 | `32c8943f` | Mozart – Requiem in D minor, K. 626 (orch. Süßmayr) | * III. Sequenz: f. Lacrimosa dies illa | 1791 |
-| `d2ed2a20` | Mozart – Rondo D-Dur, KV 485. Allegro | * Rondo D-Dur, KV 485. Allegro | 1786 |
-| `672de28e` | Mozart – Rondo for Piano no. 3 in A minor, K. 511: Andante | * Rondo for Piano no. 3 in A minor, K. 511: Andante | 1787 |
 | `487ea6b7` | Mozart – Rondo for Violin and Orchestra in C major, K. 373 | * Rondo for Violin and Orchestra in C major, K. 373 | 1781 |
+| `672de28e` | Mozart – Rondo in A minor, K. 511. Andante | * Rondo in A minor, K. 511. Andante | 1787 |
+| `d2ed2a20` | Mozart – Rondo in D major, K. 485. Allegro | * Rondo in D major, K. 485. Allegro | 1786 |
 | `f334182c` | Mozart – Serenade no. 13 for Strings in G major, K. 525 „Eine kleine Nachtmusik“ | * I. Allegro | 1787 |
 | `fd8901a1` | Mozart – Serenade no. 6 in D major, K. 239 “Serenata notturna” | * I. Marcia. Maestoso | 1776 |
 | `21e6f678` | Mozart – Sinfonia concertante for Violin, Viola and Orchestra in E-flat major, K. 364/320d | * I. Allegro maestoso | 1779 |
-| `70d1fa96` | Mozart – Sonata for Piano no. 10 in C major, K. 300h/330 | * I. Allegro moderato | 1783 |
-| `a488a020` | Mozart – Sonata for Piano no. 11 in A major, K. 300i/331 “Alla Turca” | * III. Rondo alla Turca. Allegretto | 1783 |
-| `5b587196` | Mozart – Sonata for Piano no. 12 in F major, K. 300k/332 | * II. Adagio | 1783 |
+| `70d1fa96` | Mozart – Sonata for Piano no. 10 in C major, K. 300h/330 | * I. Allegro moderato | 1779‑1783 |
+| `a488a020` | Mozart – Sonata for Piano no. 11 in A major, K. 300i/331 “Alla Turca” | * III. Rondo alla Turca. Allegretto | 1779‑1783 |
+| `5b587196` | Mozart – Sonata for Piano no. 12 in F major, K. 300k/332 | * II. Adagio | 1779‑1783 |
 | `5057d730` | Mozart – Sonata for Piano no. 13 in B-flat major, K. 315c/333 | * I. Allegro | 1783 |
 | `c4762043` | Mozart – Sonata for Piano no. 14 in C minor, K. 457 | * I. Molto allegro | 1784 |
 | `11364bbd` | Mozart – Sonata for Piano no. 15 in F major, K. 533 | * I. Allegro | 1788 |
 | `a2ad223d` | Mozart – Sonata for Piano no. 16 in C major, K. 545 "Sonata facile" | * 1. Allegro | 1788 |
-| `a484f227` | Mozart – Sonata for Piano no. 17 in B-flat major, K. 570 | * II. Adagio | 1789 |
+| `a484f227` | Mozart – Sonata for Piano no. 17 in B-flat major, K. 570 | * I. Allegro | 1789 |
 | `99538f90` | Mozart – Sonata for Piano no. 18 in D major, K. 576 "Trumpet", "Hunt" | * I. Allegro | 1789 |
 | `52912ca4` | Mozart – Sonata for Piano no. 2 in F major, K. 189e/280 | * I. Allegro assai | 1774 |
 | `97cc4159` | Mozart – Sonata for Piano no. 4 in E-flat major, K. 189g/282 | * I. Adagio | 1774 |
@@ -606,42 +602,44 @@
 | `28017093` | Mozart – Sonata for Piano no. 6 in D major, K. 205b/284 "Dürnitz" | * III. Tema (Andante) and 12 Variations | 1775 |
 | `53b2287b` | Mozart – Sonata for Piano no. 8 in A minor, K. 300d/310 | * I. Allegro maestoso | 1778 |
 | `bd91e456` | Mozart – Sonata for Piano no. 9 in D major, K. 284c/311 | * I. Allegro con spirito | 1777 |
-| `e99e8e9e` | Mozart – Symphony no. 25 for Orchestra in G minor, K. 173dB/183 "Little G Minor" | * I. Allegro con brio | 1773 |
-| `eb57f967` | Mozart – Symphony no. 29 for Orchestra in A major, K. 186a / 201 | * I. Allegro moderato | 1774 |
-| `45c53947` | Mozart – Symphony no. 31 in D major, K. 300a/297 "Paris" | * III. Allegro | 1778 |
-| `f45f868d` | Mozart – Symphony no. 35 for Orchestra in D major, K. 385 “Haffner” | * I. Allegro con spirito | 1782 |
-| `611a55ef` | Mozart – Symphony no. 36 for Orchestra in C major, K. 425 “Linz” | * I. Adagio – Allegro spiritoso | 1783 |
-| `7a1a2491` | Mozart – Symphony no. 38 for Orchestra in D major, K. 504 “Prague” | * I. Adagio – Allegro | 1786 |
-| `593773cf` | Mozart – Symphony no. 39 for Orchestra in E-flat major, K. 543 | * I. Adagio – Allegro | 1788 |
+| `e99e8e9e` | Mozart – Symphony no. 25 in G minor, K. 173dB/183 "Little G Minor" | * I. Allegro con brio | 1773 |
+| `eb57f967` | Mozart – Symphony no. 29 in A major, K. 186a / 201 | * I. Allegro moderato | 1774 |
+| `f45f868d` | Mozart – Symphony no. 35 in D major, K. 385 “Haffner” | * I. Allegro con spirito | 1782 |
+| `611a55ef` | Mozart – Symphony no. 36 in C major, K. 425 “Linz” | * I. Adagio – Allegro spiritoso | 1783 |
+| `7a1a2491` | Mozart – Symphony no. 38 in D major, K. 504 “Prague” | * I. Adagio – Allegro | 1786 |
+| `593773cf` | Mozart – Symphony no. 39 in E-flat major, K. 543 | * I. Adagio – Allegro | 1788 |
 | `724cdab2` | Mozart – Symphony no. 40 in G minor, K. 550 “Great” | * I. Allegro molto | 1788 |
-| `2590a54a` | Mozart – Symphony no. 41 for Orchestra in C major, K. 551 “Jupiter” | * IV. Molto allegro | 1788 |
+| `2590a54a` | Mozart – Symphony no. 41 in C major, K. 551 “Jupiter” | * IV. Molto allegro | 1788 |
 | `e208c5f5` | Mozart – The Magic Flute, K. 620 | * Die Zauberflöte: Akt II. No. 14 Arie „Der Hölle Rache kocht in meinem Herzen” (Die Königin der Nacht) | 1791 |
 | `8c6d8c96` | Mozart – The Marriage of Figaro, K 492 | * Le nozze di Figaro, K. 492: Atto II, Scena II. (no. 12) Canzona “Voi che sapete che cosa è amor” (Cherubino) | 1786 |
-| `3b768f87` | Mozart – Violin Sonata in B-flat major, K. 454 | * III. Allegretto | 1784 |
 | `7cd45975` | Mussorgsky – Night on Bald Mountain (orch. Rimsky‐Korsakov) | * Night on Bald Mountain (orch. Rimsky‐Korsakov) | 1867 |
 | `fef21cee` | Mussorgsky – Pictures at an Exhibition | * The great gate at Kiev | 1874 |
 | `e624d7dc` | Mussorgsky – Pictures at an Exhibition (orch. Ravel) | * Pictures at an Exhibition: X. The Great Gate of Kiev | 1874 |
 | `4bf24d79` | Nicolai – Die lustigen Weiber von Windsor | * Ouvertüre | 1845‑1849 |
-| `dc59f081` | Nielsen – Symphony no. 4, op. 29, FS 76 “The Inextinguishable” | * I. Allegro | 1914‑1916 |
-| `c283b670` | Offenbach – Die schöne Helena | * La Belle Hélène: Ouverture | ? |
 | `7ca9655b` | Offenbach – Les Contes d’Hoffmann | * Acte III. “Belle nuit, ô nuit d’amour” (Nicklausse, Giulietta) | 1880 |
 | `ee79cd92` | Offenbach – Orpheus in the Underworld | * Infernal Galop | 1860 |
-| `76c6b9c5` | Orff – Trionfi | * Carmina Burana: Fortuna imperatrix mundi: I. O Fortuna | 1936 |
+| `76c6b9c5` | Orff – Carmina Burana | * Fortuna imperatrix mundi: I. O Fortuna | 1936 |
 | `70ed831c` | Pachelbel – Canon and Gigue in D major, P. 37, T. 337 | * I. Canon | 1680 |
-| `ded18a4a` | Paganini – 24 Caprices for Solo Violin, op. 1, MS 25 | * 24 Caprices for Solo Violin, MS 25, op. 1 no. 24 in A minor: Tema con variazioni. Quasi presto | 1802‑1817 |
+| `ded18a4a` | Paganini – 24 Caprices for Solo Violin, op. 1, MS 25 | * No. 24 in A minor: Tema con variazioni. Quasi presto | 1802‑1817 |
 | `86f174b7` | Paganini – Concerto for Violin and Orchestra in D major, op. 6, MS 21 | * III. Rondò - Allegro spiritoso | 1815‑1816 |
 | `de10695e` | Parry – I was glad | * I was glad | 1902 |
 | `1dd56ba3` | Parry – Jerusalem | * Jerusalem | 1916 |
+| `53a20f2a` | Pärt – Für Alina | * Für Alina | 1976 |
 | `ff1fa880` | Pergolesi – Stabat Mater for soprano, alto, strings and basso continuo | * I. Duo: Stabat mater dolorosa | 1736 |
+| `532643e5` | Piazzolla – Adiós Nonino | * Adiós Nonino | 1959 |
 | `7b46292d` | Piazzolla – Histoire du tango | * II. Café 1930 | 1985 |
 | `48898169` | Piazzolla – La muerte del ángel | * La muerte del ángel | ? |
 | `e039120f` | Piazzolla – Libertango | * Libertango | 1974 |
 | `c51a45b9` | Piazzolla – Milonga del ángel | * Milonga del ángel | 1965 |
 | `f124195b` | Piazzolla – Oblivion | * Oblivion | 1982 |
 | `a289bd55` | Piazzolla – The Four Seasons of Buenos Aires | * Invierno porteño | 1970 |
-| `85a0c853` | Ponchielli – La Gioconda, op. 9 | * La Gioconda: Atto III, scena 2. Danza delle ore | 1876 |
+| `282a6f40` | Porpora – Carlo il calvo | * Carlo il calvo | ? |
+| `0c3ad453` | Porpora – Germanico in Germania | * Germanico in Germania | ? |
+| `1d53db6d` | Poulenc – Sonate pour clarinette et piano en si bémol majeur, FP 184 | * II. Romanza (Très calme) | 1962 |
+| `626d9753` | Prokofiev – Betrothal in a Monastery, op. 86 | * Betrothal in a Monastery, op. 86 | 1940‑1943 |
 | `f168363e` | Prokofiev – Lieutenant Kijé Suite, op. 60 | * IV. Troika | 1933 |
 | `812b5cc4` | Prokofiev – Peter and the Wolf, op. 67 | * Peter and the Wolf, op. 67: 1. Introduction (no narration) | 1936 |
+| `7c2b2fbe` | Prokofiev – Piano Sonata no. 2 in D minor, op. 14 | * I. Allegro, ma non troppo | 1912 |
 | `e70d0050` | Prokofiev – Piano Sonata no. 6 in A major, op. 82 | * I. Allegro moderato | 1939‑1940 |
 | `45d6ee5d` | Prokofiev – Piano Sonata no. 7 in B-flat major, op. 83 | * III. Precipitato | 1939‑1942 |
 | `57513a93` | Prokofiev – Piano Sonata no. 8 in B-flat major, op. 84 | * II. Andante sognando | 1939‑1944 |
@@ -649,16 +647,17 @@
 | `2e07dba6` | Prokofiev – Sonata for Cello and Piano in C major, op. 119 | * II. Moderato | 1949 |
 | `8ebb47bc` | Prokofiev – Sonata for Violin and Piano no. 1 in F minor, op. 80 | * I. Andante assai | 1938‑1946 |
 | `7048a029` | Prokofiev – Sonata for Violin and Piano no. 2 in D major, op. 94a | * I. Moderato | 1943 |
+| `cc2d3f24` | Prokofiev – Suite from "Love for Three Oranges", op. 33A | * III. Marche | 1919 |
 | `5983b48e` | Prokofiev – Symphony no. 1 in D major, op. 25 “Classical” | * I. Allegro | 1916‑1917 |
 | `4c31264a` | Prokofiev – Symphony no. 5 in B-flat major, op. 100 | * I. Andante | 1944 |
 | `931b4200` | Prokofiev – Violin Concerto no. 1 in D major, op. 19 | * I. Andantino – Andante assai | 1917 |
-| `13d340ea` | Prokofiev – Violin Concerto no. 2 in G minor, op. 63 | * I. Allegro moderato | 1935 |
-| `19da23f4` | Puccini – Il trittico | * Gianni Schicchi: “O mio babbino caro” (Lauretta) | 1917‑1918 |
-| `765c54af` | Puccini – La bohème | * Atto I, no. 6. “Che gelida manina!” (Rodolfo) | 1896 |
+| `13d340ea` | Prokofiev – Violin Concerto no. 2 in G minor, op. 63 | * II. Andante assai | 1935 |
+| `19da23f4` | Puccini – Il trittico | * Gianni Schicchi: “O mio babbino caro” (Lauretta) | 1913‑1918 |
+| `765c54af` | Puccini – La bohème | * Atto I, no. 6. “Che gelida manina!” (Rodolfo) | 1893‑1895 |
 | `e83a319a` | Puccini – Madama Butterfly | * Atto II. “Un bel dì, vedremo” (Butterfly) | 1904 |
-| `d8a080c3` | Puccini – Manon Lescaut | * Atto I. “Donna non vidi mai simile a questa!” (Des Grieux) | 1893 |
+| `d8a080c3` | Puccini – Manon Lescaut | * Atto I. “Donna non vidi mai simile a questa!” (Des Grieux) | 1889‑1892 |
 | `b3e15438` | Puccini – Tosca | * Atto III. “E lucevan le stelle” (Cavaradossi) | 1900 |
-| `f617e5ae` | Puccini – Turandot | * Atto III, scena 1. Aria “Nessun dorma” (Calaf) | 1921‑1924 |
+| `f617e5ae` | Puccini – Turandot | * Atto III, scena 1. Aria “Nessun dorma” (Calaf) | 1920‑1924 |
 | `4e13dc5f` | Purcell – Chacony in G minor for 2 violins, viola and continuo, Z. 730 | * Chacony in G minor for 2 violins, viola and continuo, Z. 730 | 1680 |
 | `0043a9b7` | Purcell – Dido and Aeneas, Z. 626 | * Act III, 37. Ground, Aria and Ritornello “When I am laid in earth” (Dido) | 1689 |
 | `820e42e0` | Rachmaninoff – 10 Preludes, op. 23 | * No. 5 in G minor: Alla marcia | 1901‑1903 |
@@ -687,17 +686,18 @@
 | `512fddf1` | Ravel – Jeux d’eau | * Jeux d’eau | 1901 |
 | `698cf12e` | Ravel – La Valse | * La Valse | 1919‑1920 |
 | `2443b5bb` | Ravel – Le tombeau de Couperin | * VI. Toccata | 1914‑1917 |
+| `e2bdea3b` | Ravel – Ma mère l’Oye | * V. Le Jardin féerique | 1908‑1910 |
 | `c9aacef3` | Ravel – Menuet antique | * Menuet antique | 1895 |
-| `1dc0574e` | Ravel – Menuet sur le nom d'Haydn | * Menuet sur le nom d'Haydn | 1909 |
+| `1dc0574e` | Ravel – Menuet sur le nom d’Haydn | * Menuet sur le nom d’Haydn | 1909 |
 | `8192e0b8` | Ravel – Miroirs | * IV. Alborada del gracioso | 1904‑1905 |
 | `7158bf7a` | Ravel – Pavane pour une infante défunte | * Pavane pour une infante défunte | 1899 |
-| `191c0821` | Ravel – Piano Concerto in G major | * II. Adagio assai | 1929‑1931 |
+| `191c0821` | Ravel – Piano Concerto in G major, M. 83 | * II. Adagio assai | 1929‑1931 |
 | `8753434f` | Ravel – Prélude, M. 65 | * Prélude, M. 65 | 1913 |
 | `47889055` | Ravel – Rapsodie espagnole | * I. Prélude à la nuit. Très modéré | 1895‑1908 |
 | `175894b9` | Ravel – Schéhérazade: Trois poèmes pour chant et orchestre | * Shéhérazade: II. La Flûte enchantée | 1903 |
 | `b49702b8` | Ravel – Sonata for Violin and Piano no. 2 | * II. Blues. Moderato | 1923‑1927 |
 | `1b581055` | Ravel – Sonatine | * I. Modéré | 1903‑1905 |
-| `8beb49f1` | Ravel – String Quartet in F major | * II. Assez vif - Très rythmé | 1902‑1903 |
+| `8beb49f1` | Ravel – String Quartet in F major | * II. Assez vif – Très rythmé | 1902‑1903 |
 | `a8998dbb` | Ravel – Trio avec piano en la mineur | * I. Modéré | 1914 |
 | `d6e59d93` | Ravel – Tzigane | * Tzigane | 1922‑1924 |
 | `96b050d7` | Ravel – Valses nobles et sentimentales | * IV. Assez animé | 1911 |
@@ -709,20 +709,20 @@
 | `82d6a244` | Rimsky‐Korsakov – The Tale of Tsar Saltan | * Flight of the Bumblebee | 1899‑1900 |
 | `4344e777` | Rodrigo – Concierto de Aranjuez | * II. Adagio | 1939 |
 | `dcbd010a` | Rodrigo – Fantasía para un gentilhombre | * IV. Canario | 1954 |
+| `0e71888a` | Rosas – Over the Waves | * Over the Waves | 1888 |
 | `1ce190e3` | Rossini – Guillaume Tell | * William Tell Overture: Finale, March of the Swiss Soldiers (allegro vivace) | 1829 |
 | `adeb0cf7` | Rossini – Il barbiere di Siviglia | * Atto I, N°2. Cavatina “Largo al factotum” (Figaro) | 1816 |
 | `77887635` | Rossini – Il signor Bruschino | * Sinfonia | 1812 |
 | `3eb0c94b` | Rossini – L’italiana in Algeri | * Sinfonia | 1813 |
 | `676bdcd4` | Rossini – La gazza ladra | * The Thieving Magpie: Overture | 1817 |
-| `66f32354` | Rossini – The Barber of Seville | * Il barbiere di Siviglia: Sinfonia | 1816 |
 | `0c80275f` | Rubinstein – 2 Mélodies, op. 3 | * No. 1 in F major | 1852 |
-| `289c4b5c` | Saint‐Saëns – Cello Concerto no. 1 in A minor, op. 33 | * I. Allegro non troppo | 1872 |
-| `640d92c6` | Saint‐Saëns – Danse macabre, op. 40 | * Danse macabre, op. 40 | 1874 |
-| `3397838b` | Saint‐Saëns – Havanaise in E major, op. 83 | * Havanaise in E major, op. 83 | 1887 |
-| `075a814d` | Saint‐Saëns – Introduction and Rondo capriccioso in A minor for Violin and Orchestra | * Introduction and Rondo capriccioso in A minor for Violin and Orchestra | 1863 |
-| `eb86844b` | Saint‐Saëns – Piano Concerto no. 2 in G minor, op. 22 | * II. Allegro scherzando | 1868 |
-| `7342dc65` | Saint‐Saëns – The Carnival of the Animals | * The Carnival of the Animals: XIII. The Swan | 1886 |
-| `e9effa77` | Saint‐Saëns – Violin Concerto no. 3 in B minor, op. 61 | * II. Andantino quasi allegretto | 1880 |
+| `289c4b5c` | Saint-Saëns – Cello Concerto no. 1 in A minor, op. 33 | * I. Allegro non troppo | 1872 |
+| `640d92c6` | Saint-Saëns – Danse macabre, op. 40 | * Danse macabre, op. 40 | 1874 |
+| `075a814d` | Saint-Saëns – Introduction and Rondo capriccioso in A minor for Violin and Orchestra | * Introduction and Rondo capriccioso in A minor for Violin and Orchestra | 1863 |
+| `eb86844b` | Saint-Saëns – Piano Concerto no. 2 in G minor, op. 22 | * II. Allegro scherzando | 1868 |
+| `c52d14fc` | Saint-Saëns – Sonata for Violin and Piano no. 1 in D minor, op. 75 | * I. Allegro agitato – Adagio | 1885 |
+| `7342dc65` | Saint-Saëns – The Carnival of the Animals | * XIII. The Swan | 1886 |
+| `e9effa77` | Saint-Saëns – Violin Concerto no. 3 in B minor, op. 61 | * II. Andantino quasi allegretto | 1880 |
 | `9a51f880` | Sarasate – Spanish Dances, op. 23 | * no. 2: Zapateado | 1880 |
 | `6998da09` | Sarasate – Zigeunerweisen, op. 20 | * Zigeunerweisen, op. 20 | 1878 |
 | `501f308d` | Satie – Gnossienne no. 4 | * Gnossienne no. 4 | 1891 |
@@ -730,8 +730,8 @@
 | `1a085f20` | Satie – Gnossienne no. 6 | * Gnossienne no. 6 | 1897 |
 | `c8dd2fee` | Satie – Gymnopédies | * Gymnopédie no. 1 | 1888 |
 | `c29c5a25` | Satie – Gymnopédies (orch. Debussy) | * Gymnopédies: I. Lent et grave | 1888 |
-| `e7b9f29a` | Satie – Trois Gnossiennes | * Gnossienne no. 1 | 1888‑1889 |
-| `232644a4` | Scarlatti – Sonata in A major, K 208, L 238: Adagio e cantabile | * Sonata in A major, K 208, L 238: Adagio e cantabile | 1756‑1757 |
+| `1fe5f1b0` | Satie – Je te veux | * Je te veux | 1897 |
+| `e7b9f29a` | Satie – Trois Gnossiennes | * Gnossienne no. 1 – Lent | 1888‑1889 |
 | `1caf85da` | Scarlatti – Sonata in A major, K 322, L 483: Allegro | * Sonata in A major, K 322, L 483: Allegro | ? |
 | `7d39f190` | Scarlatti – Sonata in B minor, K 87, L 33 | * Sonata in B minor, K 87, L 33 | 1756‑1757 |
 | `52b0d1a1` | Scarlatti – Sonata in C major, K 159, L 104 "La caccia": Allegro | * Sonata in C major, K 159, L 104 "La caccia": Allegro | 1756‑1757 |
@@ -739,10 +739,12 @@
 | `c466c92f` | Scarlatti – Sonata in D minor, K 32, L 423: Aria | * Sonata in D minor, K 32, L 423: Aria | ? |
 | `0ee7e99f` | Scarlatti – Sonata in E major, K. 380, L. 23: Andante comodo | * Sonata in E major, K. 380, L. 23: Andante comodo | 1756‑1757 |
 | `afc3fc5f` | Scarlatti – Sonata in F minor, K 466, L 118: Andante moderato | * Sonata in F minor, K 466, L 118: Andante moderato | 1756‑1757 |
-| `57082b35` | Schubert – 3 Klavierstücke, D. 946 | * Nr. 1 in es-Moll. Allegro assai | 1828 |
+| `1663fcb1` | Schoenberg – Moses und Aron | * Act II | 1930‑1932 |
+| `ba561d1c` | Schoenberg – Phantasy for Violin with Piano Accompaniment, op. 47 | * Phantasy for Violin with Piano Accompaniment, op. 47 | 1949 |
+| `57082b35` | Schubert – 3 Klavierstücke, D. 946 | * No. 1 in E‐flat minor. Allegro assai | 1828 |
 | `b4d1328b` | Schubert – 3 Marches militaires, op. 51, D. 733 | * Marche militaire, op. 51, D. 733 no. 1 in D major | 1818 |
-| `b6971a84` | Schubert – 4 Impromptus, op. 142, D. 935 | * Impromptu in A-flat major, D. 935 no. 2. Allegretto | 1827 |
-| `9d1fcbf9` | Schubert – 4 Impromptus, op. 90, D. 899 | * Impromptu in G-flat major, op. 90, D. 899: No. 3. Andante | 1827 |
+| `b6971a84` | Schubert – 4 Impromptus, op. 142, D. 935 | * Impromptu in A‐flat major, D. 935 no. 2. Allegretto | 1827 |
+| `9d1fcbf9` | Schubert – 4 Impromptus, op. 90, D. 899 | * Impromptu in G‐flat major, op. 90, D. 899: No. 3. Andante | 1827 |
 | `a0e76a3e` | Schubert – 6 Moments musicaux for Piano, op. 94, D. 780 | * No. 3 in F minor. Allegro moderato | 1823‑1828 |
 | `d614a0cd` | Schubert – An die Musik, D. 547 | * An die Musik, D. 547 | 1817 |
 | `d79e53ef` | Schubert – An Sylvia, D. 891 | * An Sylvia, D. 891 | 1826 |
@@ -768,7 +770,6 @@
 | `677d749c` | Schubert – Sonata (Duo) for Violin and Piano in A major, op. 162. D. 574 | * I. Allegro moderato | 1817 |
 | `813cd7d1` | Schubert – Sonata for Piano no. 13 in A major, op. posth. 120, D. 664 | * I. Allegro moderato | 1819 |
 | `7455dc7d` | Schubert – Sonata for Piano no. 14 in A minor, op. 143, D. 784 | * I. Allegro giusto | 1823 |
-| `12b2dd39` | Schubert – Sonata for Piano no. 16 in A minor, op. 42, D. 845 | * I. Moderato | 1825 |
 | `d0b81cac` | Schubert – Sonata for Piano no. 18 in G major, op. 78, D. 894 | * I. Molto moderato e cantabile | 1826 |
 | `5860cd7d` | Schubert – Sonata for Piano no. 19 in C minor, D. 958 | * I. Allegro | 1828 |
 | `c782e7e9` | Schubert – Sonata for Piano no. 20 in A major, D. 959 | * II. Andantino | 1828 |
@@ -782,10 +783,9 @@
 | `42899d69` | Schubert – String Quartet no. 15 in G major, D. 887, op. post. 161 | * I. Allegro molto moderato | 1826 |
 | `924a3a1e` | Schubert – String Quintet in C major, D. 956 | * II. Adagio | 1828 |
 | `aad41b19` | Schubert – Symphony no. 1 in D major, D. 82 | * IV. Allegro vivace | 1813 |
-| `6737bbaa` | Schubert – Symphony no. 2 in B-flat major, D. 125 | * I. Largo - Allegro vivace | 1814‑1815 |
 | `4cf2b820` | Schubert – Symphony no. 3 in D major, D. 200 | * II. Allegretto | 1815 |
 | `17cd24f0` | Schubert – Symphony no. 4 in C minor, D. 417 "Tragic" | * I. Adagio molto - Allegro vivace | 1816 |
-| `3376fb40` | Schubert – Symphony no. 5 in B-flat major, D. 485 | * I. Allegro | 1816 |
+| `3376fb40` | Schubert – Symphony no. 5 in B‐flat major, D. 485 | * I. Allegro | 1816 |
 | `0208ad5e` | Schubert – Symphony no. 6 in C major, D. 589 | * I. Adagio - Allegro | 1817‑1818 |
 | `b1e3d631` | Schubert – Symphony no. 8 in B minor, D. 759 “Unfinished” | * I. Allegro moderato | 1822 |
 | `d0699d54` | Schubert – Symphony no. 9 in C major, D. 944 “The Great” | * I. Andante – Allegro ma non troppo | 1825‑1826 |
@@ -795,40 +795,40 @@
 | `f90c60d1` | Schumann – Arabeske in C major, op. 18 | * Arabeske in C major, op. 18 | 1839 |
 | `20cb8152` | Schumann – Carnaval, op. 9 | * XII. Chopin | 1834‑1835 |
 | `c7c7addd` | Schumann – Cello Concerto in A minor, op. 129 | * I. Nicht zu schnell | 1850 |
-| `0883b91a` | Schumann – Concerto for Piano and Orchestra in A minor, op. 54 | * I. Allegro affettuoso | 1845 |
-| `304bda09` | Schumann – Davidsbündlertänze, op. 6 | * X. Balladenmäßig. Sehr rasch | 1837 |
+| `0883b91a` | Schumann – Concerto for Piano and Orchestra in A minor, op. 54 | * I. Allegro affettuoso | 1841‑1845 |
+| `304bda09` | Schumann – Davidsbündlertänze, op. 6 | * XIV. Zart und singend | 1837 |
 | `9416f9f5` | Schumann – Dichterliebe, op. 48 | * I. Im wunderschönen Monat Mai | 1840 |
 | `c418c7e2` | Schumann – Drei Fantasiestücke für Klarinette und Klavier, op. 73 | * Nr. 1. Zart und mit Ausdruck | 1849 |
-| `6642f474` | Schumann – Drei Romanzen für Pianoforte, op. 28 | * II. Einfach | 1839 |
 | `e0af92df` | Schumann – Fantasiestücke, op. 12 | * I. Des Abends | 1837 |
 | `27c866d2` | Schumann – Fantasy in C major, op. 17 | * I. Durchaus phantastisch und leidenschaftlich vorzutragen - Adagio - Im lebhaften Tempo - Im Legenden Ton | 1836 |
 | `a84f5671` | Schumann – Frauenliebe und -leben, op. 42 | * Nr. 4. Du Ring an meinem Finger | 1840 |
 | `a3f0f22c` | Schumann – Kinderszenen, op. 15 | * Scenes from Childhood: Dreaming | 1838 |
 | `103b79e5` | Schumann – Kreisleriana, op. 16 | * I. Äußerst bewegt | 1838 |
 | `d35e916a` | Schumann – Liederkreis, op. 39 | * Nr. 5. Mondnacht | 1840 |
-| `91da238f` | Schumann – Manfred: Dramatisches Gedicht nach Lord Byron op. 115 | * Ouvertüre | 1848‑1849 |
 | `a8f84136` | Schumann – Märchenbilder, op. 113 | * Nr. 1. Nicht schnell | 1851 |
 | `efcc3125` | Schumann – Piano Quartet in E-flat major, op. 47 | * III. Andante cantabile | 1842 |
 | `9e6cbe3d` | Schumann – Piano Quintet in E-flat major, op. 44 | * I. Allegro brillante | 1842 |
 | `458186d5` | Schumann – Sinfonie Nr. 3 Es-Dur, op. 97 “Rheinische” | * I. Lebhaft | 1850 |
 | `43277b1d` | Schumann – Sonata for Violin and Piano no. 1 in A minor, op. 105 | * I. Mit leidenschaftlichem Ausdruck | 1851 |
 | `3c2b098a` | Schumann – Sonata for Violin and Piano no. 2 in D minor, op. 121 | * III. Leise, einfach | 1851 |
+| `4b3ee944` | Schumann – String Quartet no. 1 in A minor, op. 41 no. 1 | * II. Scherzo: Presto | 1842 |
+| `88d18be7` | Schumann – String Quartet no. 3 in A major, op. 41 no. 3 | * I. Andante espressivo – Allegro molto moderato | 1842 |
 | `5dfe1c03` | Schumann – Symphonic Etudes for Piano, op. 13 | * I. Theme - Andante | 1834‑1835 |
 | `0ea0e0e3` | Schumann – Symphonie Nr. 1 B-Dur, op. 38 “Frühlings” | * I. Andante un poco maestoso - Allegro molto vivace | 1841 |
 | `46f8f519` | Schumann – Symphony no. 2 in C major, op. 61 | * I. Sostenuto assai - Un poco più vivace - Allegro ma non troppo - Con fuoco | 1845‑1846 |
-| `7b0a78cd` | Schumann – Symphony no. 4 in D minor, op. 120 | * II. Romanze. Ziemlich langsam | 1841 |
+| `7b0a78cd` | Schumann – Symphony no. 4 in D minor, op. 120 | * I. Ziemlich langsam - Lebhaft | 1841 |
 | `6636e0db` | Schumann – Toccata in C major, op. 7 | * Toccata in C major, op. 7 | 1829‑1833 |
 | `5c5a1180` | Schumann – Waldszenen, op. 82 | * VII. Vogel als Prophet. Langsam, sehr zart | 1848‑1849 |
+| `c75262d3` | Scriabin – Deux poèmes, op. 32 | * No. 1. Poème en fa dièse majeur | 1903 |
 | `bc2d0194` | Scriabin – Le Poème de l'extase, op. 54 "Symphony no. 4" | * Le Poème de l'extase, op. 54 "Symphony no. 4" | 1905‑1908 |
 | `9d445bc0` | Scriabin – Piano Sonata no. 10, op. 70. Moderato - Allegro | * Piano Sonata no. 10, op. 70. Moderato - Allegro | 1913 |
 | `1d09596d` | Scriabin – Piano Sonata no. 2 in G-sharp minor, op. 19 "Sonata-Fantasy" | * I. Andante | 1892‑1897 |
 | `6d14b9eb` | Scriabin – Piano Sonata no. 3 in F-sharp minor, op. 23 | * I. Drammàtico | 1897‑1898 |
-| `083a476b` | Scriabin – Piano Sonata no. 4 in F-sharp major, op. 30 | * I. Andante | 1903 |
 | `13596d4b` | Scriabin – Piano Sonata no. 5, op. 53 | * Piano Sonata no. 5, op. 53 | 1907 |
 | `91223e03` | Scriabin – Piano Sonata no. 9, op. 68 "Messe noire". Moderato quasi andante | * Piano Sonata no. 9, op. 68 "Messe noire". Moderato quasi andante | 1912‑1913 |
 | `357a8194` | Shostakovich – Cello Concerto no. 1 in E-flat major, op. 107 | * I. Allegretto | 1959 |
 | `c5270937` | Shostakovich – Cello Sonata in D minor, op. 40 | * II. Allegro | 1934 |
-| `063c624b` | Shostakovich – Concerto for Piano, Trumpet and String Orchestra no. 1 in C minor, op. 35 | * IV. Allegro con brio | 1933 |
+| `063c624b` | Shostakovich – Concerto for Piano, Trumpet and String Orchestra no. 1 in C minor, op. 35 | * I. Allegretto | 1933 |
 | `9f59de04` | Shostakovich – Festive Overture, op. 96 | * Festive Overture, op. 96 | 1954 |
 | `3ed3ae19` | Shostakovich – Piano Concerto no. 2 in F major, op. 102 | * II. Andante | 1957 |
 | `fbc37f9a` | Shostakovich – Piano Trio no. 2 in E minor, op. 67 | * I. Andante – Moderato | 1944 |
@@ -853,7 +853,6 @@
 | `809aadce` | Sibelius – Finlandia, op. 26 | * Finlandia, op. 26 | 1899 |
 | `479561d4` | Sibelius – Karelia Suite, op. 11 | * III. Alla marcia | 1893 |
 | `71d975cb` | Sibelius – Lemminkäinen Suite, op. 22 | * II. The Swan of Tuonela | 1895 |
-| `9252560d` | Sibelius – Pohjola's Daughter, Op. 49 | * Pohjola's Daughter, Op. 49 | 1906 |
 | `80b9c3cb` | Sibelius – Symphony no. 1 in E minor, op. 39 | * I. Andante ma non troppo - Allegro energico | 1898‑1899 |
 | `74d08c2f` | Sibelius – Symphony no. 2 in D major, op. 43 | * I. Allegretto | 1901‑1902 |
 | `440c6550` | Sibelius – Symphony no. 3 in C major, op. 52 | * I. Allegro moderato | 1904‑1907 |
@@ -863,17 +862,20 @@
 | `d9d35627` | Sibelius – Symphony no. 7 in C major, op. 105 | * Symphony no. 7 in C major, op. 105 | 1914‑1924 |
 | `303afc21` | Sibelius – Tapiola, op. 112 | * Tapiola, op. 112 | 1926 |
 | `67843334` | Sibelius – Violin Concerto in D minor, op. 47 | * I. Allegro moderato | 1903‑1904 |
+| `543d6b4e` | Sinding – 6 Stücke, op. 32 | * No. 3. Rustle of Spring | 1896 |
 | `be255a2d` | Smetana – Má vlast, JB 1:112 | * Má vlast: II. Vltava, JB 1:112/2 | 1874‑1879 |
 | `16f98641` | Smetana – String Quartet no. 1 in E minor "From My Life" | * I. Allegro vivo appassionato | 1876 |
-| `a156517b` | Smetana – The Bartered Bride | * Overture | 1863‑1866 |
+| `a156517b` | Smetana – The Bartered Bride | * The Bartered Bride: Overture | 1863‑1866 |
 | `a0d4d9e9` | Sor – Introduction and Variations on a Theme by Mozart, op. 9 | * Introduction and Variations on a Theme by Mozart, op. 9 | 1819 |
-| `19543b4b` | Sousa – El Capitán | * El Capitán | 1896 |
+| `7eb3a9d5` | Sousa – The Stars and Stripes Forever | * The Stars and Stripes Forever | 1896 |
 | `6543c18e` | Sousa – The Thunderer | * The Thunderer | 1889 |
+| `6ead70a7` | Sousa – The Washington Post | * The Washington Post | 1889 |
+| `bd5c3c66` | Stockhausen – Stimmung, Nr. 24 | * Stimmung, Nr. 24 | 1968 |
 | `89fb55bf` | Stölzel – Aria, BWV 508 “Bist du bei mir” | * Aria, BWV 508 “Bist du bei mir” | ? |
 | `9e4bcd2d` | Strauss – 4 Lieder, op. 27 | * Morgen!, op. 27 no. 4 | 1894 |
 | `be482645` | Strauss – Accelerationen, op. 234 | * Accelerationen, op. 234 | 1860 |
 | `fec1c6a5` | Strauss – Also sprach Zarathustra, op. 30 | * I. Einleitung | 1896 |
-| `21e81734` | Strauss – An Alpine Symphony | * 22. Night | 1900‑1915 |
+| `21e81734` | Strauss – An Alpine Symphony | * 1. Night | 1900‑1915 |
 | `62308818` | Strauss – Annen‐Polka, op. 117 | * Annen‐Polka, op. 117 | 1852 |
 | `71f4fb64` | Strauss – Artist’s Life, op. 316 | * Artist’s Life, op. 316 | 1867 |
 | `f8d124e2` | Strauss – Auf der Jagd, op. 373: Polka schnell | * Auf der Jagd, op. 373: Polka schnell | 1875 |
@@ -882,13 +884,14 @@
 | `f2d0754e` | Strauss – Der Zigeunerbaron | * Ouvertüre | 1885 |
 | `88504b20` | Strauss – Die Fledermaus | * Overture | 1874 |
 | `fd3e8e99` | Strauss – Don Juan | * Don Juan | 1888 |
-| `55f0a8a1` | Strauss – Don Quixote | * Epilogue: Don Quixote's Mind Clears. Death of Don Quixote | 1897 |
+| `55f0a8a1` | Strauss – Don Quixote | * Epilogue: Don Quixote’s Mind Clears. Death of Don Quixote | 1897 |
 | `927ad721` | Strauss – Egyptischer Marsch, op. 335 | * Egyptischer Marsch, op. 335 | 1869 |
 | `e0ee1792` | Strauss – Ein Heldenleben | * A Hero’s Life, op. 40: 1. The Hero | 1898 |
 | `49adc2c3` | Strauss – Éljen a Magyar, op. 332 | * Éljen a Magyar, op. 332 | 1869 |
 | `17c5bf4e` | Strauss – Emperor Waltz, op. 437 | * Emperor Waltz, op. 437 | 1889 |
 | `07393065` | Strauss – Four Last Songs, AV 150 | * 3. “When You Go to Sleep” | 1948 |
 | `3fff00e1` | Strauss – Im Krapfenwaldl, op. 336 | * Im Krapfenwaldl, op. 336 | 1869 |
+| `14f9456a` | Strauss – Intermezzo | * Intermezzo | 1918‑1923 |
 | `64bf568b` | Strauss – Leichtes Blut Galop, op. 319 | * Leichtes Blut Galop, op. 319 | 1867 |
 | `8be951cd` | Strauss – Love Songs, Op. 114 | * Love Songs, Op. 114 | 1852 |
 | `152ab7f6` | Strauss – Metamorphosen, study for 23 solo strings | * Metamorphosen, study for 23 solo strings | 1944‑1945 |
@@ -897,6 +900,7 @@
 | `6763c20d` | Strauss – On the Beautiful Blue Danube, op. 314 | * On the Beautiful Blue Danube, op. 314 | 1866 |
 | `a26cbcf8` | Strauss – Perpetuum mobile, op. 257 | * Perpetuum mobile, op. 257 | 1861 |
 | `df2755aa` | Strauss – Persischer Marsch, op. 289 | * Persischer Marsch, op. 289 | 1864 |
+| `270024e8` | Strauss – Pizzicato-Polka | * Pizzicato-Polka | 1869 |
 | `64e7a2e2` | Strauss – Radetzky March, op. 228 | * Radetzky March, op. 228 | 1848 |
 | `2eb55386` | Strauss – Rosen aus dem Süden, op. 388 | * Rosen aus dem Süden, op. 388 | 1880 |
 | `deb11247` | Strauss – Seid umschlungen, Millionen, op. 443 | * Seid umschlungen, Millionen, op. 443 | 1892 |
@@ -913,19 +917,18 @@
 | `b42a2d27` | Strauss – Voices of Spring | * Voices of Spring | 1882 |
 | `16e024c8` | Strauss – Where the Citrons Bloom, op. 364 | * Where the Citrons Bloom, op. 364 | 1874 |
 | `6237af8b` | Strauss – Wine, Woman and Song | * Wine, Woman and Song | 1869 |
-| `1a00a184` | Stravinsky – L’Oiseau de feu, suite de 1919 | * III. Danse infernale du roi Kachtcheï | 1919 |
 | `54dacada` | Stravinsky – Le Sacre du printemps | * II. Le Sacrifice: VI. Danse sacrale (L’Élue) | 1911‑1913 |
-| `57deae1f` | Stravinsky – Pétrouchka | * Tableau II. Chez Pétrouchka | 1947 |
-| `2fbaaf2d` | Stravinsky – The Firebird | * The Firebird: Act I, no. 14: Disappearance of Kastchei's Palace and Magical Creations, Return to Life of the Petrified Knights, General Rejoicing | 1909‑1910 |
+| `57deae1f` | Stravinsky – Pétrouchka | * Tableau II. Chez Pétrouchka | 1911 |
+| `2fbaaf2d` | Stravinsky – The Firebird | * The Firebird: Act I, no. 14: Disappearance of Kastchei’s Palace and Magical Creations, Return to Life of the Petrified Knights, General Rejoicing | 1909‑1910 |
 | `77b37e65` | Suppè – Light Cavalry | * Overture | 1866 |
 | `c54bedea` | Suppè – Poet and Peasant | * Overture | 1846 |
-| `48a40036` | Tallis – Spem in alium | * Spem in alium | 1570 |
+| `02684d90` | Suppè – The Beautiful Galatea | * Overture | 1865 |
 | `8a690c97` | Tárrega – Capricho árabe | * Capricho árabe | 1892 |
 | `98c48061` | Tárrega – Prelude for guitar no. 8 in A- "Lágrima" | * Prelude for guitar no. 8 in A- "Lágrima" | 1891‑1892 |
 | `854f7f28` | Tchaikovsky – Capriccio italien, op. 45 | * Capriccio italien, op. 45 | 1880 |
 | `03c670e9` | Tchaikovsky – Concerto for Piano and Orchestra no. 1 in B-flat minor, op. 23 | * I. Allegro non troppo e molto maestoso | 1874‑1875 |
 | `f7136e19` | Tchaikovsky – Concerto for Violin and Orchestra in D major, op. 35 | * I. Allegro moderato | 1878 |
-| `279613e8` | Tchaikovsky – Eugene Onegin, op. 24 | * Евгений Онегин, op. 24: Действие III, картина 1, no. 19. Полонез | 1880 |
+| `279613e8` | Tchaikovsky – Eugene Onegin, op. 24 | * Евгений Онегин, op. 24: Действие III, картина 1, no. 19. Полонез | 1877‑1878 |
 | `fa8bc8fc` | Tchaikovsky – Francesca da Rimini, op. 32 | * Francesca da Rimini, op. 32 | 1876 |
 | `6ce528d4` | Tchaikovsky – Marche slave in B-flat minor, op. 31 | * Marche slave in B-flat minor, op. 31 | 1876 |
 | `d33ffabe` | Tchaikovsky – Romeo and Juliet, Fantasy Overture, TH 42, ČW 39 | * Romeo and Juliet, Fantasy Overture, TH 42, ČW 39 | 1869 |
@@ -936,16 +939,14 @@
 | `11f48c5e` | Tchaikovsky – Swan Lake, op. 20 | * Act II, no. 10: Scene: Moderato | 1875‑1876 |
 | `e590ef34` | Tchaikovsky – Symphony no. 1 in G minor, op. 13 "Winter Daydreams" | * II. Land of Desolation, Land of Mists: Andante cantabile ma non tanto | 1866‑1868 |
 | `9127971c` | Tchaikovsky – Symphony no. 2 in C minor, op. 17 "Little Russian" | * I. Andante sostenuto – Allegro vivo | 1872 |
-| `e920883e` | Tchaikovsky – Symphony no. 3 in D major, op. 29 “Polish” | * I. Introduzione e Allegro - Moderato assai - Allegro brillante | 1875 |
 | `b9655de0` | Tchaikovsky – Symphony no. 4 in F minor, op. 36 | * IV. Finale. Allegro con fuoco | 1877‑1878 |
 | `9e906d77` | Tchaikovsky – Symphony no. 5 in E minor, op. 64 | * III. Valse. Allegro moderato | 1888 |
-| `15e0a721` | Tchaikovsky – Symphony no. 6 in B minor, op. 74 “Pathétique” | * I. Adagio - Allegro non troppo | 1893 |
+| `15e0a721` | Tchaikovsky – Symphony no. 6 in B minor, op. 74 “Pathétique” | * I. Adagio – Allegro non troppo | 1893 |
 | `fd337fdc` | Tchaikovsky – The Nutcracker (suite from the ballet), op. 71a | * III. Valse des fleurs. Tempo di Valse | 1892 |
-| `f3281e81` | Tchaikovsky – The Nutcracker, op. 71 | * The Nutcracker, Op. 71: Act II, Scene III. Pas de Deux: Variation II: Dance of the sugar-plum fairy | 1891‑1892 |
+| `f3281e81` | Tchaikovsky – The Nutcracker, op. 71 | * Act II, Scene III. Pas de Deux: Variation II: Dance of the sugar-plum fairy | 1891‑1892 |
 | `76cd571a` | Tchaikovsky – The Seasons, op. 37a | * VI. June “Barcarolle” | 1875‑1876 |
 | `f9764922` | Tchaikovsky – The Sleeping Beauty, op. 66a | * V. Valse | 1890 |
 | `36dfecf2` | Tchaikovsky – The Year 1812, Festival Overture in E-flat major, op. 49 | * The Year 1812, Festival Overture in E-flat major, op. 49 | 1880 |
-| `dce3a717` | Turina – Fandanguillo, op. 36 | * Fandanguillo, op. 36 | 1925 |
 | `06b34416` | Vaughan Williams – Fantasia on “Greensleeves” (arr. Greaves) | * Fantasia on “Greensleeves” (arr. Greaves) | 1924‑1928 |
 | `b4ebdd9b` | Vaughan Williams – Fantasia on a Theme by Thomas Tallis | * Fantasia on a Theme by Thomas Tallis | 1910 |
 | `561b8302` | Vaughan Williams – The Lark Ascending | * The Lark Ascending | 1914 |
@@ -954,47 +955,45 @@
 | `74301cbd` | Verdi – Il trovatore | * Atto II, scena 1. “Vedi! Le fosche notturne” (zingari) | 1853 |
 | `2d9b73da` | Verdi – La forza del destino | * Sinfonia | 1861 |
 | `24df0a9b` | Verdi – La traviata | * Atto I. Brindisi “Libiamo, ne’ lieti calici” (Alfredo, Coro, Violetta) | 1853 |
-| `1facfcc8` | Verdi – Luisa Miller | * Atto II. “Oh! fede negar potessi” / “Quando le sere al placido” (Rodolfo) | 1849 |
 | `2d73a8a6` | Verdi – Messa da requiem | * IIa. Dies irae: Dies irae (coro) | 1874 |
 | `445fc058` | Verdi – Nabucco | * Parte III, scena 2. Coro “Va, pensiero, sull’ali dorate” (Coro) | 1841 |
 | `0b1f0523` | Verdi – Otello | * Atto IV. “Ave Maria” (Desdemona) | 1887 |
 | `2dc7fb62` | Verdi – Rigoletto | * Atto III. “La donna è mobile” (Duca) | 1850‑1851 |
+| `1a694546` | Villa‐Lobos – Bachianas Brasileiras nº 5, W389 | * I. Aria (Cantilena) | 1938 |
 | `cc6ce264` | Villa‐Lobos – Choros nº 1, W161 | * Choros nº 1, W161 | 1920 |
 | `aea43c88` | Villa‐Lobos – Five Preludes, W419 | * Cinco prelúdios, W419, nº 1: Andante espressivo | 1940 |
-| `8d8db5d7` | Vivaldi – 12 Trio Sonatas, op. 1 | * Trio Sonata in D minor, op. 1 no. 12, RV 63 "La follia" | 1705 |
-| `fef499c9` | Vivaldi – Concerto a-Moll (nach A. Vivaldi, op. 3 Nr. 8), BWV 593 (arr. Bach) | * I. (Allegro) | 1713‑1714 |
+| `50690221` | Vinci – Catone in Utica | * Catone in Utica | ? |
+| `154ea1a9` | Vivaldi – Argippo, RV Anh. 137 | * Argippo, RV Anh. 137 | ? |
 | `4b8c6bb2` | Vivaldi – Concerto for Lute in D major, RV 93 | * II. Largo | 1730‑1731 |
 | `6ab1f532` | Vivaldi – Concerto for Mandolin in C major, RV 425 | * I. Allegro | ? |
 | `c2818719` | Vivaldi – Concerto for Strings in G major, RV 151 “Concerto alla rustica” | * I. Presto | 1729‑1730 |
 | `75ee223a` | Vivaldi – Concerto for Two Cellos in G minor, RV 531 | * I. Allegro | ? |
 | `8955ab0c` | Vivaldi – Concerto for Two Trumpets in C major, RV 537 | * I. Allegro | ? |
 | `6a4ec984` | Vivaldi – Concerto in D major, op. 10 no. 3, RV 428 “Il gardellino” | * I. Allegro | 1729 |
-| `0d2a5e67` | Vivaldi – Concerto in E major, op. 8 no. 1, RV 269 “Spring” | * 1. Allegro | 1723 |
+| `0d2a5e67` | Vivaldi – Concerto in E major, op. 8 no. 1, RV 269 “Spring” | * I. Allegro | 1723 |
 | `ba4e031d` | Vivaldi – Concerto in E-flat major, op. 8 no. 5, RV 253 "La tempesta di mare" | * I. (Allegro e) Presto | 1725 |
 | `ed77747a` | Vivaldi – Concerto in F major, op. 10 no. 1, RV 433 "La tempesta di mare" | * I. Allegro | 1729 |
 | `6eef015e` | Vivaldi – Concerto in F major, op. 10 no. 5, RV 434 | * I. Allegro ma non tanto | 1729 |
 | `251339db` | Vivaldi – Concerto in F major, op. 8 no. 3, RV 293 “Autumn” | * I. Allegro | 1723 |
 | `6a6c97eb` | Vivaldi – Concerto in F minor, op. 8 no. 4, RV 297 “Winter” | * II. Largo | 1723 |
 | `b7ab5da1` | Vivaldi – Concerto in G major for Two Mandolins, Strings and Continuo, RV 532 | * II. Andante | 1740 |
-| `54af113b` | Vivaldi – Concerto in G major, op. 10 no. 4, RV 435 | * III. Allegro | 1729 |
-| `6e356053` | Vivaldi – Concerto in G minor, op. 10 no. 2, RV 439 “La notte” | * V. Largo “Il sonno” | 1729 |
+| `6e356053` | Vivaldi – Concerto in G minor, op. 10 no. 2, RV 439 “La notte” | * VI. Allegro | 1729 |
 | `4f9cffd7` | Vivaldi – Concerto in G minor, op. 8 no. 2, RV 315 “Summer” | * III. Presto | 1723 |
 | `e7a37d0c` | Vivaldi – Flautino Concerto in C major, RV 443 | * II. Largo | 1728‑1729 |
 | `313c10ad` | Vivaldi – Flute Concerto in C minor, RV 441 | * I. Allegro non molto | ? |
 | `ec764fa1` | Vivaldi – Gloria in D major, RV 589 | * I. Gloria in excelsis Deo | 1713 |
-| `161dd98a` | Vivaldi – L’estro armonico, op. 3 | * Concerto in A minor for Two Violins, Cello and Strings, op. 3 no. 8, RV 522, 'Con due Violini obligati': III. Allegro | 1711 |
+| `161dd98a` | Vivaldi – L’estro armonico, op. 3 | * Concerto in A minor for Two Violins, Cello and Strings, op. 3 no. 8, RV 522, “Con due Violini obligati”: II. Larghetto e spiritoso | 1711 |
+| `829f0907` | Vivaldi – L'Oracolo in Messenia | * L'Oracolo in Messenia | ? |
 | `45798fca` | Wagner – Das Rheingold, WWV 86A | * Das Rheingold: Scene II | 1854‑1856 |
-| `4d644732` | Wagner – Die Meistersinger von Nürnberg, WWV 96 | * Vorspiel | 1863‑1867 |
+| `4d644732` | Wagner – Die Meistersinger von Nürnberg, WWV 96 | * Die Meistersinger von Nürnberg, WWV 96: Vorspiel | 1863‑1867 |
 | `a87e8996` | Wagner – Die Walküre, WWV 86B | * The Valkyrie: Ride of the Valkyries | 1854‑1856 |
 | `c906f057` | Wagner – Götterdämmerung, WWV 86D | * Excerpt from Götterdämmerung, WWV 86D: Akt III, Scene II. Trauermusik beim Tode Siegfrieds | 1869‑1874 |
 | `1d774427` | Wagner – Lohengrin, WWV 75 | * Lohengrin: Act III, Scene I. Bridal Chorus (Choir) | 1846‑1848 |
-| `9181dd6e` | Wagner – Parsifal | * Atto II. “Ho visto il figlio sul materno sen” | 1877‑1882 |
 | `98434ad8` | Wagner – Parsifal, WWV 111 | * I. Aufzug, Vorspiel | 1877‑1882 |
 | `b7db99d4` | Wagner – Siegfried Idyll, WWV 103 | * Siegfried Idyll, WWV 103 | 1870 |
-| `d6897b63` | Wagner – Siegfried: Waldweben | * Siegfried: Waldweben | 1856‑1871 |
-| `9b1bd955` | Wagner – Tannhäuser und der Sängerkrieg auf Wartburg, WWV 70 | * Excerpt from Tannhäuser und der Sängerkrieg auf Wartburg, WWV 70: Aufzug III, Scene I. Pilgerchor: “Beglückt darf nun dich” | 1843‑1845 |
-| `d801c361` | Wagner – Tannhäuser: Ouverture and Venusberg Music | * Tannhäuser und der Sängerkrieg auf Wartburg, WWV 70: Ouvertüre | 1843‑1845 |
-| `561be908` | Wagner – The Flying Dutchman | * Overture | 1840‑1841 |
+| `fcf065d9` | Wagner – Siegfried, WWV 86C | * Siegfried: Waldweben | 1854‑1856 |
+| `9b1bd955` | Wagner – Tannhäuser und der Sängerkrieg auf Wartburg, WWV 70 | * Tannhäuser und der Sängerkrieg auf Wartburg, WWV 70: Ouvertüre | 1843‑1845 |
+| `561be908` | Wagner – The Flying Dutchman | * The Flying Dutchman: Overture | 1840‑1841 |
 | `ae217ba8` | Wagner – Tristan und Isolde, WWV 90 | * Excerpt from Tristan und Isolde, WWV 90: Akt III, Szene III. Liebestod. “Mild und leise wie er lächelt” | 1857‑1859 |
 | `c9f9f244` | Waldteufel – The Skaters, op. 183 | * The Skaters, op. 183 | 1882 |
 | `567bd986` | Walton – Crown Imperial | * Crown Imperial | 1937 |
@@ -1004,3 +1003,4 @@
 | `69476138` | Wieniawski – Scherzo-tarantelle, op. 16 | * Scherzo-tarantelle, op. 16 | 1855 |
 | `3148af46` | Williams – Three Pieces from Schindler’s List | * Main Theme | 1993 |
 | `6129b55e` | Ysaÿe – 6 Sonatas for Solo Violin, op. 27 | * Sonata for Solo Violin in D minor, op. 27 no. 3 | 1923 |
+| `6101e9c6` | Zemlinsky – String Quartet no. 2, op. 15 | * String Quartet no. 2, op. 15 | 1913‑1915 |
