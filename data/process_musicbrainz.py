@@ -77,6 +77,8 @@ DYNAMIC_PART_SCORE_FILTER = {
     "PART_SCORE_AT_LOWER_WSS": 90,  # Required part score (0-100) for a work with WSS <= LOWER_BOUND.
     "PART_SCORE_AT_UPPER_WSS": 75,  # Required part score (0-100) for a work with WSS >= UPPER_BOUND.
 }
+MIN_PARTS_KEPT = 3              # The top N parts of a work always pass the dynamic filter...
+MIN_PARTS_KEPT_FLOOR = 50.0     # ...as long as their part score is at least this.
 
 # --- Work Type Transformation Rules ---
 TYPE_MAPPING = {
@@ -162,6 +164,47 @@ def _normalize_punctuation(text: str) -> str:
         .replace("\u201D", '"')   # \u201d RIGHT DOUBLE QUOTATION MARK
         .replace("\u201E", '"')   # \u201e DOUBLE LOW-9 QUOTATION MARK
     )
+
+
+_BWV_VERSION_TAIL_RE = re.compile(r"BWV\s?\d+\.\d+/{1,2}(\d+[a-z]?)\b")
+
+# Catalogue numbers: system + number + optional letter (+ ":N" for Hob./TWV-style keys).
+# Single-letter systems need the dot so "D major" or "K 2" noise doesn't match.
+_CATALOGUE_RE = re.compile(
+    r"\b(op|BWV|KV|K\.|D\.|Hob\.?|HWV|RV|WoO|TWV|BuxWV|Wq|S\.|Sz|FP|Z\.|SWV|L\.|B\.|JW|Op)\.?\s*"
+    r"((?:[IVX]+[a-z]?:)?\d+[a-zA-Z]?(?::[A-Za-z]?\d+)?)(\.\d+)?",
+)
+
+
+def _catalogue_keys(text: str) -> Set[Tuple[str, str]]:
+    """Extracts (system, number) catalogue keys, e.g. {('op', '124')}."""
+    return {
+        (_catalogue_system(m.group(1)), m.group(2))
+        for m in _CATALOGUE_RE.finditer(text or "")
+    }
+
+
+def _catalogue_system(raw: str) -> str:
+    system = raw.rstrip(".").casefold()
+    return "k" if system == "kv" else system
+
+
+_ARRANGER_SUFFIX_RE = re.compile(r"\s*\((?:orch|arr)\.[^)]*\)", re.IGNORECASE)
+
+_FULL_GID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
+
+
+def normalize_name_for_matching(text: str) -> str:
+    """Normalizes a composer or work name for config lookups.
+
+    MusicBrainz renames and re-hyphenates artists (U+2010 vs ASCII hyphen),
+    so config keys are compared after NFKC, hyphen and quote normalization,
+    case folding, and stripping the trailing ", " of mononym sort names.
+    """
+    normalized = unicodedata.normalize("NFKC", text or "")
+    normalized = normalized.replace("\u2010", "-").replace("\u2011", "-")
+    normalized = _normalize_punctuation(normalized)
+    return normalized.casefold().strip().rstrip(",").strip()
 
 
 def _tokenize_title(text: str) -> Set[str]:
@@ -329,19 +372,39 @@ class MusicbrainzProcessor:
     flat, curated dataset.
     """
 
-    def __init__(self, composers_data: List[Dict[str, Any]]):
+    def __init__(
+        self,
+        composers_data: List[Dict[str, Any]],
+        previous_top_level_gids: Optional[Set[str]] = None,
+    ):
         """
         Initializes the processor.
         :param composers_data: A list of composer dictionaries from the raw JSON file.
+        :param previous_top_level_gids: Short GIDs of the works in the committed
+            lisztnup.json, for the new-umbrella report.
         """
         self.stats: Counter = Counter()
+        self.previous_top_level_gids: Set[str] = previous_top_level_gids or set()
         
         # Load work processing configuration before parsing so raw hierarchy
         # overrides can reshape MusicBrainz parent/child mistakes early.
         with open("WORK_PROCESSING_CONFIG.yaml", "r", encoding="utf-8") as f:
             config = yaml.safe_load(f) or {}
-        self.excluded_composers = set(config.get("excluded_composers") or [])
+        # Entries are a sort name ('Last, First') or a {gid, name} mapping.
+        # GIDs survive MusicBrainz renames; names are compared normalized.
+        self.excluded_composer_gids: Set[str] = set()
+        self.excluded_composer_names: Set[str] = set()
+        for entry in config.get("excluded_composers") or []:
+            if isinstance(entry, dict):
+                if entry.get("gid"):
+                    self.excluded_composer_gids.add(entry["gid"])
+                if entry.get("name"):
+                    self.excluded_composer_names.add(normalize_name_for_matching(entry["name"]))
+            else:
+                self.excluded_composer_names.add(normalize_name_for_matching(entry))
         self.excluded_works = set((config.get("excluded_works") or {}).keys())
+        self.title_overrides: Dict[str, str] = config.get("title_overrides") or {}
+        self.orphan_merge_exceptions: Set[str] = set(config.get("orphan_merge_exceptions") or [])
         self.wss_overrides = config.get("wss_overrides") or {}
         self.pss_overrides = config.get("pss_overrides") or {}
         self.manual_classification_overrides = config.get("manual_classification_overrides") or {}
@@ -350,6 +413,7 @@ class MusicbrainzProcessor:
         self.promote_subworks_to_top_level: Set[str] = set(
             hierarchy_overrides.get("promote_subworks_to_top_level") or []
         )
+        self.promoted_root_gids: Set[str] = set()
 
         # Load year numbers from add_year_numbers pipeline
         self.year_numbers_path = Path("add_year_numbers/WORK_YEAR_NUMBERS.yml")
@@ -366,8 +430,35 @@ class MusicbrainzProcessor:
         # children can inherit parent classifications from rules/overrides.
         with open("WORK_TYPE_MATCHING_RULES.yaml", "r", encoding="utf-8") as f:
             rules = yaml.safe_load(f)
-        self.general_rules = rules.get("general_rules", {})
-        self.composer_specific_rules = rules.get("composer_specific_rules", {})
+        # Work names are matched with U+2010 hyphens normalized to ASCII, so
+        # patterns get the same treatment.
+        def normalize_rule_block(block: Dict[str, Any]) -> Dict[str, Any]:
+            normalized: Dict[str, Any] = {}
+            for rule_type, patterns in (block or {}).items():
+                if isinstance(patterns, list):
+                    patterns = [p.replace("\u2010", "-") if isinstance(p, str) else p for p in patterns]
+                elif isinstance(patterns, dict):
+                    patterns = normalize_rule_block(patterns)
+                normalized[rule_type] = patterns
+            return normalized
+
+        self.general_rules = normalize_rule_block(rules.get("general_rules", {}))
+        # Evaluated before composer-specific rules: forms whose medium is
+        # unambiguous whoever wrote them (e.g. chorale preludes are organ works).
+        self.priority_rules = normalize_rule_block(rules.get("priority_rules", {}))
+        self.composer_specific_rules = {
+            key: normalize_rule_block(block)
+            for key, block in (rules.get("composer_specific_rules", {}) or {}).items()
+        }
+        # Composer rule blocks are keyed by GID or by sort name. Names are
+        # matched normalized so MB renames and hyphen changes don't silently
+        # disable a block.
+        self._composer_rules_lookup: Dict[str, Dict[str, Any]] = {}
+        for key, composer_rules in self.composer_specific_rules.items():
+            lookup_key = key if _FULL_GID_RE.match(key) else normalize_name_for_matching(key)
+            if lookup_key in self._composer_rules_lookup:
+                log.warning("DUPLICATE COMPOSER RULE KEY | %s (normalized: %s)", key, lookup_key)
+            self._composer_rules_lookup[lookup_key] = composer_rules or {}
         self.final_work_types = set(self.general_rules.keys()) | {
             work_type for work_type in TYPE_MAPPING.values() if work_type != "other"
         }
@@ -458,9 +549,11 @@ class MusicbrainzProcessor:
                     parent_source_type = work.get("type") or inherited_type or "Unknown"
                     parent_type = self._resolve_work_type(
                         work_gid,
-                        work.get("name", ""),
+                        self.title_overrides.get(work_gid, work.get("name", "")),
                         parent_source_type,
                         composer_name,
+                        current_composer["gid"],
+                        record_unresolved=False,
                     )
                     parent_begin_year, parent_end_year = self._apply_year_override(
                         work_gid,
@@ -482,6 +575,7 @@ class MusicbrainzProcessor:
                             promoted_roots,
                         )
                         promoted_roots.append(child)
+                        self.promoted_root_gids.add(child.get("gid"))
 
                     self.stats["work_hierarchy_parents_removed"] += 1
                     self.stats["work_hierarchy_subworks_promoted"] += len(children)
@@ -506,8 +600,10 @@ class MusicbrainzProcessor:
 
             return rewritten
 
+        current_composer: Dict[str, Optional[str]] = {"gid": None}
         normalized_data: List[Dict[str, Any]] = []
         for composer in raw_data:
+            current_composer["gid"] = composer.get("gid")
             composer_copy = dict(composer)
             promoted_roots: List[Dict[str, Any]] = []
             composer_copy["works"] = rewrite_works(
@@ -557,6 +653,21 @@ class MusicbrainzProcessor:
                 f"Add to COUNTRY_REGION_MAP or COUNTRY_COMPOSER_MAP."
             ) from None
 
+    def _clean_title(self, work_gid: str, name: str) -> str:
+        """Applies title overrides and strips MusicBrainz BWV version tails.
+
+        MB's new BWV numbering shows as 'BWV 545.3/545' or 'BWV 855.1//855a';
+        the traditional number after the slash is the one players know.
+        A bare version number (BWV 30.1 vs 30.2) names distinct works and stays.
+        """
+        if work_gid in self.title_overrides:
+            log.info("TITLE OVERRIDE | %s -> %s (%s)", name, self.title_overrides[work_gid], work_gid)
+            return self.title_overrides[work_gid]
+        cleaned = _BWV_VERSION_TAIL_RE.sub(r"BWV \1", name)
+        if cleaned != name:
+            log.debug("TITLE CLEANED (BWV version tail) | %s -> %s (%s)", name, cleaned, work_gid)
+        return cleaned
+
     def _parse_work_tree(
         self, work_dict: Dict[str, Any], parent_type: Optional[str] = None
     ) -> MBWork:
@@ -569,7 +680,7 @@ class MusicbrainzProcessor:
         recordings = [MBRecording(**rec) for rec in work_dict.get("recordings", [])]
         return MBWork(
             gid=work_dict["gid"],
-            name=work_dict["name"],
+            name=self._clean_title(work_dict["gid"], work_dict["name"]),
             type=current_type,
             begin_year=work_dict["begin_year"],
             end_year=work_dict["end_year"],
@@ -587,6 +698,11 @@ class MusicbrainzProcessor:
         log.info("=" * 60)
         log.info("STAGE 1: Filter composers by birth year")
         composers_active = self._filter_composers_by_birth_year(self.composers)
+
+        # Stage 1.5: Merge orphan movements ("<root name>: ...") into their root
+        log.info("=" * 60)
+        log.info("STAGE 1.5: Merge orphan movements into their root work")
+        self._merge_orphan_movements(composers_active)
 
         # Stage 2: Generate Work Candidates (Initial Scoring)
         # We calculate scores now for deduplication prioritization.
@@ -664,6 +780,8 @@ class MusicbrainzProcessor:
         # Apply specific patches
         self._apply_special_patches(final_work_list)
         self._report_potential_work_hierarchy_dissolves(final_work_list)
+        self._report_new_umbrella_works(final_work_list)
+        self._report_catalogue_duplicates(final_work_list)
 
         final_output = FinalOutput(composers=final_composers, works=final_work_list)
         self._write_unresolved_log(final_output)
@@ -683,6 +801,87 @@ class MusicbrainzProcessor:
                          c.name, c.gid, c.birth_year or "unknown", MIN_BIRTH_YEAR)
                 self.stats["composers_dropped_birth_year"] += 1
         return filtered
+
+
+    def _merge_orphan_movements(self, composers: List[MBComposer]) -> None:
+        """
+        Merges top-level works named "<name of another root>: ..." into that root.
+
+        MusicBrainz sometimes lacks the parts link for a movement, so it shows up
+        as its own work next to its parent. The orphan becomes a part of the root,
+        or its recordings join the root's existing part of the same name. Merging
+        (not dropping) keeps orphans that out-score their parent. Left alone:
+        suites drawn from the root ("Sylvia: Ballet Suite"), third-party
+        arrangements of an unarranged root ("... (orch. X)": a different version,
+        handled by the query and work_exceptions), promoted subworks, excluded
+        works, works with a manual_classification_overrides entry (curated as a
+        standalone work, e.g. the orchestral "Miroirs: Une barque sur l'océan")
+        and orphan_merge_exceptions.
+        """
+        for composer in composers:
+            roots_by_key: Dict[str, List[MBWork]] = defaultdict(list)
+            for work in composer.works:
+                roots_by_key[normalize_name_for_matching(work.name)].append(work)
+
+            merged_gids: Set[str] = set()
+            for orphan in composer.works:
+                if (
+                    orphan.gid in self.orphan_merge_exceptions
+                    or orphan.gid in self.promoted_root_gids
+                    or orphan.gid in self.excluded_works
+                    or orphan.gid in self.manual_classification_overrides
+                ):
+                    continue
+                orphan_key = normalize_name_for_matching(orphan.name)
+                # Longest root name that the orphan's name starts with, followed by ":".
+                root = None
+                for idx in [i for i, ch in enumerate(orphan_key) if ch == ":"][::-1]:
+                    candidates = [
+                        w for w in roots_by_key.get(orphan_key[:idx].strip(), [])
+                        if w is not orphan and w.gid not in merged_gids and w.gid not in self.excluded_works
+                    ]
+                    if candidates:
+                        root = max(candidates, key=lambda w: (len(w.subworks), w.gid))
+                        break
+                if root is None:
+                    continue
+                if "suite" in orphan_key[idx:]:
+                    continue
+                if _ARRANGER_SUFFIX_RE.search(orphan.name) and not _ARRANGER_SUFFIX_RE.search(root.name):
+                    continue
+                if not root.subworks:
+                    log.info("ORPHAN NOT MERGED (root has no parts) | %s (%s) | root: %s (%s) | Composer: %s",
+                             orphan.name, orphan.gid, root.name, root.gid, composer.name)
+                    continue
+
+                same_part = next(
+                    (leaf for leaf in self._iter_leaves(root)
+                     if normalize_name_for_matching(leaf.name) == orphan_key),
+                    None,
+                )
+                if same_part is not None and not orphan.subworks:
+                    known = {r.gid for r in same_part.recordings}
+                    same_part.recordings.extend(r for r in orphan.recordings if r.gid not in known)
+                    action = f"recordings joined part {same_part.gid}"
+                else:
+                    root.subworks.append(orphan)
+                    action = "added as part"
+                merged_gids.add(orphan.gid)
+                self.stats["orphan_movements_merged"] += 1
+                log.info("ORPHAN MOVEMENT MERGED | %s (%s) -> %s (%s) | %s | Composer: %s",
+                         orphan.name, orphan.gid, root.name, root.gid, action, composer.name)
+
+            if merged_gids:
+                composer.works = [w for w in composer.works if w.gid not in merged_gids]
+
+    @staticmethod
+    def _iter_leaves(work: MBWork):
+        """Yields the leaf works of a work tree."""
+        if not work.subworks:
+            yield work
+            return
+        for sub in work.subworks:
+            yield from MusicbrainzProcessor._iter_leaves(sub)
 
     def _generate_work_candidates(self, composers: List[MBComposer]) -> List[FinalWork]:
         """
@@ -750,6 +949,18 @@ class MusicbrainzProcessor:
                     else:
                         self.stats["parts_dropped_no_deezerid"] += 1
 
+                # Root as single part: the leaves yield no Deezer IDs but the root's
+                # own recordings do (mirrors WORK PROMOTED TO LEAF).
+                if not potential_parts and root_work.subworks and len(root_work.recordings) >= MIN_RECORDINGS_PER_PART:
+                    root_deezer_ids = self.deezer_overrides.get(root_work.gid) or self._select_deezer_ids(root_work.recordings)
+                    if root_deezer_ids:
+                        log.info("WORK ROOT USED AS PART (no leaf has Deezer IDs) | %s (%s) | Composer: %s | IDs: %s",
+                                 root_work.name, root_work.gid, composer.name, root_deezer_ids)
+                        self.stats["works_root_used_as_part"] += 1
+                        potential_parts.append(
+                            FinalPart(gid=root_work.gid, name=root_work.name, deezer=root_deezer_ids, score=100.0)
+                        )
+
                 if not potential_parts:
                     self.stats["works_dropped_became_empty"] += 1
                     log.debug("WORK SKIPPED (no parts with Deezer IDs) | %s (%s) | Composer: %s | Source type: %s",
@@ -767,6 +978,11 @@ class MusicbrainzProcessor:
                     override = self.year_overrides[root_work.gid]
                     log.debug("YEAR OVERRIDE | %s (%s) | %s/%s -> %s", root_work.name, root_work.gid, begin_year, end_year, override)
                     begin_year, end_year = self._apply_year_override(root_work.gid, begin_year, end_year)
+                if begin_year is not None and end_year is not None and begin_year > end_year:
+                    log.info("YEAR CLAMPED (begin > end) | %s (%s) | %s/%s -> None/%s",
+                             root_work.name, root_work.gid, begin_year, end_year, end_year)
+                    self.stats["years_clamped_begin_after_end"] += 1
+                    begin_year = None
 
                 work_type = self._transform_type(root_work, composer)
                 log.info("WORK CANDIDATE | %s (%s) | Composer: %s | Source type: %s | Final type: %s | WSS: %.2f | Parts: %d",
@@ -988,6 +1204,92 @@ class MusicbrainzProcessor:
                     len(subwork.subworks),
                 )
 
+    def _report_new_umbrella_works(self, works: List[FinalWork]) -> None:
+        """
+        Reports roots whose direct subworks were top-level works in the committed
+        lisztnup.json: MusicBrainz editors added a collection parent above
+        standalone works, which then collapse into one entry. Candidates for
+        promote_subworks_to_top_level.
+        """
+        if not self.previous_top_level_gids:
+            log.info("New umbrella works: skipped (no previous lisztnup.json)")
+            return
+
+        candidates = []
+        for final_work in works:
+            root_work = self._root_work_map.get(final_work.gid)
+            if not root_work or short_gid(root_work.gid) in self.previous_top_level_gids:
+                continue
+            previous_children = [
+                sub for sub in root_work.subworks if short_gid(sub.gid) in self.previous_top_level_gids
+            ]
+            if previous_children:
+                composer_name = self._composer_names.get(final_work.composer, final_work.composer)
+                candidates.append((composer_name, final_work, previous_children))
+
+        print(f"New umbrella works over previously top-level works: {len(candidates)}")
+        if not candidates:
+            return
+        log.warning("=" * 60)
+        log.warning("NEW UMBRELLA WORKS OVER PREVIOUSLY TOP-LEVEL WORKS: %d", len(candidates))
+        log.warning("Review; if the subworks are standalone works, copy under promote_subworks_to_top_level:")
+        for composer_name, final_work, previous_children in candidates:
+            log.warning("    - '%s' # %s - %s (%d of %d subworks were top-level: %s)",
+                        final_work.gid, composer_name, final_work.name, len(previous_children),
+                        len(self._root_work_map[final_work.gid].subworks),
+                        "; ".join(sub.name for sub in previous_children[:3]))
+
+    def _report_catalogue_duplicates(self, works: List[FinalWork]) -> None:
+        """
+        Reports pairs of works by one composer that share a full catalogue key
+        (system + number + case-sensitive letter + sub-number, e.g. 'op. 10 no. 3').
+        A review aid for excluded_works, not an automatic merge. 'op.' keys
+        also need similar titles, since opus numbers are reused across catalogues.
+        """
+        def full_keys(name: str) -> Set[Tuple[str, str]]:
+            keys = set()
+            for m in _CATALOGUE_RE.finditer(name):
+                system = _catalogue_system(m.group(1))
+                number = m.group(2) + (m.group(3) or "")
+                # A member of a set ("op. 10 no. 3", "B. 47: Book I: I. ...") keeps
+                # what follows the number in its key, so it never pairs with the
+                # set or with a sibling.
+                rest = name[m.end():]
+                if re.search(r"^/\d|\b(no|nr|book|buch|livre)\b\.?\s*\w|[n°º]\s*\d|:", rest, re.IGNORECASE):
+                    number += "/" + " ".join(_tokenize_title(rest))
+                number += "".join(f"/no{n}" for n in re.findall(r"\bno\.?\s*(\d+)", name[:m.start()], re.IGNORECASE))
+                keys.add((system, number))
+            return keys
+
+        by_composer: Dict[str, List[Tuple[FinalWork, Set[Tuple[str, str]]]]] = defaultdict(list)
+        for work in works:
+            keys = full_keys(work.name)
+            if keys:
+                by_composer[work.composer].append((work, keys))
+
+        pairs = []
+        for composer_gid, entries in by_composer.items():
+            for i, (work_a, keys_a) in enumerate(entries):
+                for work_b, keys_b in entries[i + 1:]:
+                    shared = keys_a & keys_b
+                    if not shared:
+                        continue
+                    if all(system == "op" for system, _ in shared):
+                        tokens_a, tokens_b = _tokenize_title(work_a.name), _tokenize_title(work_b.name)
+                        if len(tokens_a & tokens_b) / len(tokens_a | tokens_b) < 0.4:
+                            continue
+                    pairs.append((self._composer_names.get(composer_gid, composer_gid), work_a, work_b, shared))
+
+        print(f"Potential catalogue-number duplicates: {len(pairs)}")
+        if not pairs:
+            return
+        log.warning("=" * 60)
+        log.warning("POTENTIAL CATALOGUE-NUMBER DUPLICATES: %d (review; add the weaker entry to excluded_works)", len(pairs))
+        for composer_name, work_a, work_b, shared in pairs:
+            log.warning("DUPLICATE CANDIDATE | %s | %s | %s (%s, %.2f) <-> %s (%s, %.2f)",
+                        composer_name, ", ".join(f"{s} {n}" for s, n in sorted(shared)),
+                        work_a.name, work_a.gid, work_a.score, work_b.name, work_b.gid, work_b.score)
+
     def _format_part_names(self, works: List[FinalWork]) -> None:
         """
         Strips redundant work-name prefixes from part names in-place.
@@ -1082,6 +1384,13 @@ class MusicbrainzProcessor:
         # 3. No valid pattern found
         return part_name
 
+    def _is_excluded_composer(self, composer_gid: str, composer_name: str) -> bool:
+        """True if the composer is in excluded_composers, by GID or normalized name."""
+        return (
+            composer_gid in self.excluded_composer_gids
+            or normalize_name_for_matching(composer_name) in self.excluded_composer_names
+        )
+
     def _apply_manual_exclusions(self, works: List[FinalWork]) -> List[FinalWork]:
         """
         Filters out composers and works defined in config files *before* heavy processing.
@@ -1091,7 +1400,7 @@ class MusicbrainzProcessor:
             # Check Excluded Composer
             if w.composer in self._composer_names:
                 c_name = self._composer_names[w.composer]
-                if c_name in self.excluded_composers:
+                if self._is_excluded_composer(w.composer, c_name):
                     self.stats["works_dropped_excluded_composer"] += 1
                     log.info("WORK DROPPED (excluded composer) | %s (%s) | Composer: %s", w.name, w.gid, c_name)
                     continue
@@ -1113,16 +1422,38 @@ class MusicbrainzProcessor:
         and 'Op. 8' (Score 5).
         Resolution: 'Spring' remains in 'The Four Seasons'. It is removed from 'Op. 8'.
         """
-        # Sort works by score descending. The highest-scoring work gets "dibs" on parts.
+        # Sort works by score descending. The highest-scoring work gets "dibs" on parts,
+        # unless the part name carries the catalogue number of exactly one of its
+        # parents (the op. 124 overture belongs to op. 124, not to op. 114).
         sorted_works = sorted(works, key=lambda w: w.score, reverse=True)
-        
+
+        parents_by_part: Dict[str, List[FinalWork]] = defaultdict(list)
+        for work in sorted_works:
+            for part in work.parts:
+                parents_by_part[part.gid].append(work)
+
+        part_owner: Dict[str, str] = {}
+        for part_gid, parents in parents_by_part.items():
+            if len(parents) < 2:
+                continue
+            part_name = next(p.name for p in parents[0].parts if p.gid == part_gid)
+            part_keys = _catalogue_keys(part_name)
+            named_parents = [w for w in parents if _catalogue_keys(w.name) & part_keys]
+            if len(named_parents) == 1 and named_parents[0] is not parents[0]:
+                part_owner[part_gid] = named_parents[0].gid
+                log.info("PART ASSIGNED BY CATALOGUE NUMBER | %s (%s) | to %s (%s) instead of %s (%s)",
+                         part_name, part_gid, named_parents[0].name, named_parents[0].gid,
+                         parents[0].name, parents[0].gid)
+                self.stats["parts_assigned_by_catalogue_number"] += 1
+
         claimed_part_gids: Set[str] = set()
         cleaned_works = []
 
         for work in sorted_works:
             unique_parts = []
             for part in work.parts:
-                if part.gid not in claimed_part_gids:
+                owner = part_owner.get(part.gid)
+                if part.gid not in claimed_part_gids and (owner is None or owner == work.gid):
                     claimed_part_gids.add(part.gid)
                     unique_parts.append(part)
                 else:
@@ -1165,9 +1496,36 @@ class MusicbrainzProcessor:
             if len(part_gids) > 1:
                 runtime_banned_ids.add(did)
                 self.stats["deezer_ids_banned_collisions"] += 1
-        
+
         if runtime_banned_ids:
             log.warning(f"Banned {len(runtime_banned_ids)} Deezer IDs due to part collisions.")
+
+        # Pass 2b: A cross-work collision must not silently empty a piece. If the
+        # colliding parts have similar titles (duplicate MB works for one piece),
+        # or the part of the highest-WSS work would lose its last ID, the ID stays
+        # on that part instead of being banned everywhere.
+        part_locations: Dict[str, Tuple[FinalWork, FinalPart]] = {
+            part.gid: (work, part) for work in works for part in work.parts
+        }
+        kept_id_owner: Dict[int, str] = {}
+        for did in sorted(runtime_banned_ids):
+            holders = [part_locations[g] for g in deezer_to_parts[did]]
+            if len({work.gid for work, _ in holders}) < len(holders):
+                continue  # Intra-work collision (one track on two movements): stays banned.
+            holders.sort(key=lambda wp: (-wp[0].score, -wp[1].score, wp[1].gid))
+            top_work, top_part = holders[0]
+            if all(_are_titles_similar(top_part.name, part.name) for _, part in holders[1:]):
+                reason = "similar titles"
+            elif not [x for x in top_part.deezer if x not in runtime_banned_ids]:
+                reason = "last ID"
+            else:
+                continue
+            winner = top_part
+            kept_id_owner[did] = winner.gid
+            self.stats["deezer_ids_kept_on_one_part"] += 1
+            log.info("DEEZER COLLISION RESOLVED (%s) | ID %s kept on %s (%s) | removed from: %s",
+                     reason, did, winner.name, winner.gid,
+                     "; ".join(f"{part.name} ({part.gid}) in {work.name}" for work, part in holders if part is not winner))
 
         # Pass 3: Purge banned IDs from all works
         cleaned_works = []
@@ -1179,15 +1537,18 @@ class MusicbrainzProcessor:
                     continue
                 # Filter IDs
                 original_ids = set(part.deezer)
-                valid_ids = [did for did in part.deezer if did not in runtime_banned_ids]
+                valid_ids = [
+                    did for did in part.deezer
+                    if did not in runtime_banned_ids or kept_id_owner.get(did) == part.gid
+                ]
                 part.deezer = valid_ids
-                
+
                 if part.deezer:
                     cleaned_parts.append(part)
                 else:
                     self.stats["parts_dropped_all_deezer_banned"] += 1
                     banned_in_part = original_ids.intersection(runtime_banned_ids)
-                    log.debug("PART DROPPED (No Deezer remaining after ban) | %s (%s) | Work: %s (%s) | Offending IDs: %s", 
+                    log.info("PART DROPPED (No Deezer remaining after ban) | %s (%s) | Work: %s (%s) | Offending IDs: %s",
                               part.name, part.gid, work.name, work.gid, banned_in_part)
             
             work.parts = cleaned_parts
@@ -1251,15 +1612,28 @@ class MusicbrainzProcessor:
                         log.info("WORK DROPPED (WSS < %.2f) | %s (%s) | %.2f", MINIMUM_WSS, work.name, work.gid, work.score)
                         continue
 
-                # 2. Check Dynamic Part Score Threshold
+                # 2. Check Dynamic Part Score Threshold. The top MIN_PARTS_KEPT parts
+                #    always stay (above a floor), so one movement gaining recordings
+                #    can't push all its siblings out.
                 dynamic_threshold = self._get_dynamic_part_score_threshold(work.score)
+                top_part_gids = {
+                    p.gid for p in sorted(work.parts, key=lambda p: (-p.score, p.gid))[:MIN_PARTS_KEPT]
+                    if p.score >= MIN_PARTS_KEPT_FLOOR
+                }
                 valid_parts = []
                 for p in work.parts:
                     if p.score >= dynamic_threshold:
                         valid_parts.append(p)
+                    elif p.gid in top_part_gids:
+                        valid_parts.append(p)
+                        self.stats["parts_kept_as_top_parts"] += 1
+                        log.debug("PART KEPT (top %d) | %s (%s) | Work: %s (%s) | score %.2f < threshold %.2f",
+                                  MIN_PARTS_KEPT, p.name, p.gid, work.name, work.gid, p.score, dynamic_threshold)
                     else:
                         self.stats["parts_dropped_by_dynamic_score"] += 1
-                
+                        log.debug("PART DROPPED (threshold) | %s (%s) | Work: %s (%s) | score %.2f < threshold %.2f",
+                                  p.name, p.gid, work.name, work.gid, p.score, dynamic_threshold)
+
                 work.parts = valid_parts
                 
                 if work.parts:
@@ -1295,7 +1669,7 @@ class MusicbrainzProcessor:
         # 1. Select Valid Composers
         for composer in original_composers:
             count = composer_work_counts[composer.gid]
-            if count >= MIN_WORKS_PER_COMPOSER and composer.name not in self.excluded_composers:
+            if count >= MIN_WORKS_PER_COMPOSER and not self._is_excluded_composer(composer.gid, composer.name):
                 final_composers.append(
                     FinalComposer(
                         gid=composer.gid,
@@ -1467,10 +1841,14 @@ class MusicbrainzProcessor:
         source_type: Optional[str],
         composer_name: str,
         composer_gid: Optional[str] = None,
+        record_unresolved: bool = True,
     ) -> str:
         """Determines the simplified work type based on rules."""
         work_type = source_type or "Unknown"
-        work_name_normalized = work_name.replace("’", "'").replace("“", '"').replace("”", '"')
+        work_name_normalized = (
+            work_name.replace("’", "'").replace("“", '"').replace("”", '"')
+            .replace("\u2010", "-").replace("\u2011", "-")
+        )
 
         if work_gid in self.manual_classification_overrides:
             result = self.manual_classification_overrides[work_gid]
@@ -1494,21 +1872,44 @@ class MusicbrainzProcessor:
                       work_name, work_gid, work_type, composer_name)
             return "ballet"
 
-        # Composer specific rules
-        if composer_name in self.composer_specific_rules:
-            for rule_type, patterns in self.composer_specific_rules[composer_name].items():
-                if isinstance(patterns, list):
-                    for pattern in patterns:
-                        if isinstance(pattern, str) and re.search(pattern, work_name_normalized, re.IGNORECASE):
-                            log.debug("TYPE RESOLVED (composer-specific rule) | %s (%s) | %s -> %s | Composer: %s | Pattern: %s",
-                                      work_name, work_gid, work_type, rule_type, composer_name, pattern)
-                            return rule_type
+        # Priority rules (medium-defining forms, before any composer rule)
+        for rule_type, patterns in self.priority_rules.items():
+            if isinstance(patterns, list):
+                for pattern in patterns:
+                    if isinstance(pattern, str) and re.search(pattern, work_name_normalized, re.IGNORECASE):
+                        log.debug("TYPE RESOLVED (priority rule) | %s (%s) | %s -> %s | Composer: %s | Pattern: %s",
+                                  work_name, work_gid, work_type, rule_type, composer_name, pattern)
+                        return rule_type
+
+        # Composer specific rules (looked up by GID, then by normalized name).
+        # An optional 'priority' block is evaluated before the composer's other rules.
+        composer_rules = self._composer_rules_lookup.get(composer_gid or "") \
+            or self._composer_rules_lookup.get(normalize_name_for_matching(composer_name)) \
+            or {}
+        ordered_rules = list((composer_rules.get("priority") or {}).items()) + [
+            (rule_type, patterns) for rule_type, patterns in composer_rules.items() if rule_type != "priority"
+        ]
+        for rule_type, patterns in ordered_rules:
+            if isinstance(patterns, list):
+                for pattern in patterns:
+                    if isinstance(pattern, str) and re.search(pattern, work_name_normalized, re.IGNORECASE):
+                        log.debug("TYPE RESOLVED (composer-specific rule) | %s (%s) | %s -> %s | Composer: %s | Pattern: %s",
+                                  work_name, work_gid, work_type, rule_type, composer_name, pattern)
+                        return rule_type
 
         if work_type in TYPE_MAPPING and TYPE_MAPPING[work_type] != "other":
             result = TYPE_MAPPING[work_type]
             log.debug("TYPE RESOLVED (TYPE_MAPPING) | %s (%s) | %s -> %s | Composer: %s",
                       work_name, work_gid, work_type, result, composer_name)
             return result
+
+        # Composer default type (single-medium composers), after the MB type
+        # so works MusicBrainz types explicitly keep that type.
+        default_type = composer_rules.get("default")
+        if isinstance(default_type, str):
+            log.debug("TYPE RESOLVED (composer default) | %s (%s) | %s -> %s | Composer: %s",
+                      work_name, work_gid, work_type, default_type, composer_name)
+            return default_type
 
         # General rules
         for rule_type, patterns in self.general_rules.items():
@@ -1521,7 +1922,7 @@ class MusicbrainzProcessor:
 
         log.debug("TYPE UNRESOLVED (no rule matched) | %s (%s) | Source type: %s -> other | Composer: %s",
                   work_name, work_gid, work_type, composer_name)
-        if composer_gid is not None:
+        if composer_gid is not None and record_unresolved:
             self.unresolved_work_candidates[composer_gid].append((work_name, work_type))
         return "other"
 
@@ -1706,6 +2107,18 @@ def load_id_set(filename: str) -> Set[int]:
         return set(int(line.strip()) for line in path.read_text().splitlines() if line.strip())
     return set()
 
+def load_committed_top_level_gids() -> Set[str]:
+    """Short GIDs of the works in the git-committed static/lisztnup.json (empty if unavailable)."""
+    try:
+        committed = subprocess.run(
+            ["git", "show", "HEAD:static/lisztnup.json"],
+            capture_output=True, check=True, text=True, cwd="..",
+        ).stdout
+        return {w["gid"] for w in json.loads(committed)["works"]}
+    except (OSError, subprocess.CalledProcessError, ValueError, KeyError) as e:
+        print(f"Could not read the committed lisztnup.json for the umbrella report: {e}")
+        return set()
+
 def generate_markdown_report(final_output: FinalOutput) -> None:
     """Generates LIBRARY.md."""
     composer_map = {c.gid: c.name for c in final_output.composers}
@@ -1773,7 +2186,7 @@ def main() -> None:
     log.addHandler(fh)
 
     # Run Pipeline
-    processor = MusicbrainzProcessor(data)
+    processor = MusicbrainzProcessor(data, load_committed_top_level_gids())
     final_output = processor.process()
 
     # Save Output

@@ -100,6 +100,22 @@ general_rules:
     - for Lute|pour le luth
     - \b(Sequenza|Ricercar|Divisions)\b
 
+#=============================================================================
+# Priority rules: evaluated before composer_specific_rules and general_rules,
+# for forms whose medium does not depend on the composer.
+#=============================================================================
+priority_rules:
+  organ:
+    # Chorale preludes, fantasias, partitas and variations on chorales.
+    # Choralsatz and the four-part chorales (BWV 250-438) stay vocal.
+    # Third-party arrangements ("arr. Stravinsky", "after Brahms") are not organ works.
+    - ^(?!.*(\b(arr|orch|transcr)\.|\bafter\b)).*(Choralvorspiel|Choralbearbeitung|Chorale Preludes?|Choral-?(ph|f)antasie|Chorale (Partita|Variations|Fantasia)|Choralpartita)
+
+# Per composer: patterns by type, tried in order. Keys are the sort name (matched
+# after NFKC/hyphen normalization) or the composer GID. Optional keys:
+#   priority: {type: [patterns]}  tried before this composer's other rules
+#   default: <type>               for single-medium composers; applied after the
+#                                 MusicBrainz work type, before general_rules
 composer_specific_rules:
   'Adams, John':
     orchestral:
@@ -131,6 +147,7 @@ composer_specific_rules:
     organ:
       - Deuxième Fantaisie|Postlude pour l'office
       - Clement Janequin
+    default: organ
   'Albéniz, Isaac':
     solo:
       - 'Asturias' # Guitar arr.
@@ -221,6 +238,10 @@ composer_specific_rules:
     piano:
       - March in F
   'Bach, Johann Sebastian':
+    priority:
+      organ:
+        # BWV 525-771 are the organ works (unless arranged by someone else).
+        - ^(?!.*\b(orch|arr|transcr)\.).*\bBWV\s?(52[5-9]|5[3-9]\d|6\d\d|7[0-6]\d|77[01])\b
     orchestral:
       - orch\.
     concerto:
@@ -231,7 +252,7 @@ composer_specific_rules:
     piano:
       - Goldberg Variations|Well-Tempered Clavier|Wohltemperierte Klavier
       - Clavier-büchlein|Klavierbüchlein
-      - (English|French|Partita).*Suites?|Französische Suiten
+      - (English|French|Partita).*Suites?|Französische Suiten|Französische Suite\b
       - Italian Concerto|Italienisches Konzert|Ouvertüre nach französischer Art
       - (\d+|Sechs|Zwölf)?\s?kleine Präludien|Small Preludes
       - Invention|Inventio|Sinfonia.*BWV\s?[789]|Duetto.*BWV 8|Capriccio.*BWV 99
@@ -285,6 +306,7 @@ composer_specific_rules:
     solo:
       - Caazapá|Choro de saudade|Confesión|Danza paraguaya|Estudio de concierto|La catedral|Maxixe|Preludio|Suite andina|Un sueño en la floresta|Una limosna|Valses|Villancico|Minueto en si mayor
       - Mazurka appassionata|Vidalita con variaciones
+    default: solo
   'Barrière, Jean-Baptiste':
     chamber:
       - sonates pour violoncelle
@@ -318,13 +340,15 @@ composer_specific_rules:
     ballet:
       - The Creatures of Prometheus|Musik zu einem Ritterballett
     chamber:
-      - Große Fugue|Archduke Trio|Ghost Trio|Septett|Serenade.*op\. 25|Rondo.*WoO 4|Sonatina for Mandolin|duos for clarinet|Adagio for Mandolin|Deutsche Tänze|5 Pieces for Mechanical Clock|Mödlinger Tänze
+      - Große Fugue|Archduke Trio|Ghost Trio|Septett|Serenade.*op\. 25|Rondo.*WoO 41\b|Sonatina for Mandolin|duos for clarinet|Adagio for Mandolin|Deutsche Tänze|5 Pieces for Mechanical Clock|Mödlinger Tänze
       - Se vuol ballare
     orchestral:
       - 12 German Dances|Marches for Military Band|König Stephan|Triumpfmarsch|Congratulatory Minuet|Polonaise for Military Music
       - March for Military Music|March for Military Music in D major|WoO\s?24|WoO\.?\s?24|WoO 22\b
     vocal:
       - Irish Songs|Welsh Songs|Scottish Folksongs|An die ferne Geliebte|Der glorreiche Augenblick|Elegiac Song|Signor Abate!|Der Liebende|23 Songs|WoO 222|Hess 275|Tremate
+      # Canons and musical jokes
+      - \bWoO\s?(159|1[6-9]\d|20[1-5]|22[1-9])\b|\bCanon\b.*\b(WoO|Hess)\b|\bHess\s?(229|27[4-7])\b
   'Benjamin, George':
     chamber:
       - Viola, Viola
@@ -557,9 +581,13 @@ composer_specific_rules:
       - Bredon Hill
   'Buxtehude, Dieterich':
     vocal:
-      - BuxWV\s?([1-9]|\d\d|1[0-2]\d)
+      - BuxWV\s?([1-9]|\d\d|1[0-2]\d)\b
     organ:
-      - BuxWV\s?(1[3-9]\d|2[0-2]\d)|(Prae|Præ)ludium|Toccata|Canzona|Fugue
+      - BuxWV\s?(1[3-9]\d|2[0-2]\d)\b|(Prae|Præ)ludium|Toccata|Canzona|Fugue
+    piano:
+      - BuxWV\s?(2[3-4]\d|25[01])\b
+    chamber:
+      - BuxWV\s?(25[2-9]|2[67]\d)\b
   'Byrd, William':
     piano:
       - Browning|Fantasia, MB13|MB46|My Ladye Nevells Booke|The Bells|The Leaves be Green|Earle of Oxford's March|Pavan.*Earl of Salisbury
@@ -658,7 +686,7 @@ composer_specific_rules:
       - Pilgrim Jesus|Thou, my love
   'Chopin, Frédéric':
     piano:
-      - Ballade|Berceuse|Fantaisie|Barcarolle|Nocturne|Polonaise|Scherzo|Waltz|Étude|Mazurka|Prélude|Impromptu|Bolero
+      - Ballade|Berceuse|Fantaisie|Barcarolle|Nocturne|Polonaise|Scherzo|Waltz|Étude|Mazurka|Pr[ée]lude|Impromptu|Bolero
       - \bFugue in A minor\b
       - Chants polonais|Allegro de concert|Rondo|Largo|Tarantelle|Bourrée|Cantabile|Contredanse|Galop
       - B\. 151|Albumleaf
@@ -936,7 +964,7 @@ composer_specific_rules:
       - Amor brujo
   'Farrenc, Louise':
     piano:
-      - 30 Etudes|Air russe varié
+      - 30 [EÉ]tudes|Air russe varié
   'Fauré, Gabriel':
     orchestral:
       - Pelléas et Mélisande|Masques et bergamasques|orch\.|Shylock
@@ -1392,8 +1420,11 @@ composer_specific_rules:
     vocal:
       - Épithalame
   'Joplin, Scott':
+    opera:
+      - Treemonisha
     piano:
       - .*Rag|Bethena|Elite Syncopations|Euphonic Sounds|Heliotrope Bouquet|The Entertainer|Breeze From Alabama|Eugenia|Sugar Cane|The Cascades|The Favorite|The Strenuous Life|The Sycamore|Weeping Willow
+    default: piano
   'Järnefelt, Armas':
     orchestral:
       - Suite for Small Orchestra
@@ -1518,9 +1549,10 @@ composer_specific_rules:
   'Langlais, Jean':
     organ:
       - Trois paraphrases grégoriennes
-  'Lanner, Josef':
+  'e9090bb2-7262-4f9a-bfbf-1ebd507f7f33': # Lanner, Joseph (MB renamed him from 'Josef')
     orchestral:
       - Die Schönbrunner|Steyrische Tänze
+      - \b(Walzer|Waltz|Ländler|Polka|Galopp|Tänze|Quadrille|Marsch)\b
   'Larsson, Lars‐Erik':
     orchestral:
       - Pastoral Suite
@@ -1636,7 +1668,7 @@ composer_specific_rules:
       - Champagne Galop|Copenhagen Steam Railway Galop
   'Lutosławski, Witold':
     orchestral:
-      - Livre pour orchestre|Musique funèbre|Three Postludes|Little Suite|Mi-parti
+      - Livre pour orchestre|Musique funèbre|Funeral Music|Three Postludes|Little Suite|Mi-parti
     chamber:
       - Partita|Preludia taneczne
       - Bucoliques|Theme of Paganini
@@ -1667,7 +1699,7 @@ composer_specific_rules:
       - Capriccio sopra|Consonanze strauaganti
   'Madetoja, Leevi':
     orchestral:
-      - Pohjalaisia|Okon Fuoko
+      - Pohjalaisia|Okon Fuoko|Sinfoni(nen|en) sarja
   'Mahler, Gustav':
     vocal:
       - Knaben Wunderhorn|Selbstgefühl|Zu Straßburg
@@ -1726,6 +1758,9 @@ composer_specific_rules:
     concerto:
       - Tabuh-Tabuhan
   'Medtner, Nikolai':
+    priority:
+      chamber:
+        - Violin Sonata
     piano:
       - Fairy Tales|Morceaux|Forgotten Melodies|Sonata|Romantic Sketches
     chamber:
@@ -1741,6 +1776,7 @@ composer_specific_rules:
   'Mendelssohn, Fanny':
     piano:
       - Das Jahr|Notturno in G minor|Ostersonate
+      - Lieder (for|für) (the |das )?(Piano|Pianoforte|Klavier)
   'Mendelssohn, Felix':
     chamber:
       - Song Without Words, op\. 109
@@ -1803,7 +1839,7 @@ composer_specific_rules:
   'Molinaro, Simone':
     solo:
       - Intavolatura
-  'Mompou, Federico':
+  'dfdae2ad-92b8-4409-9b62-3f7aca5b0606': # Mompou, Frederic (MB renamed him from 'Federico')
     piano:
       - Cançó i dansa|Música callada|Paisajes|Preludi|Scènes d'enfants|Suburbis|Charmes|Cants màgics|Dialogues
       - thème de Chopin
@@ -1811,6 +1847,7 @@ composer_specific_rules:
       - El combat del somni
     solo:
       - Suite compostelana
+    default: piano
   'Moncayo, José Pablo':
     orchestral:
       - Huapango
@@ -1863,6 +1900,7 @@ composer_specific_rules:
       - Piano Sonata .* K\.\s?\d+|Fantasia .* K\.\s?\d+|Adagio.*K\.\s(617a|356)|Präludium.*K\.|Piano piece|for Keyboard|Rondo no\.?\s?2
       - The London Sketchbook|(Allegro|Andante|Menuett|Minuet) in . major|Romanze in A-flat major|Rondo D-Dur, KV 485|Allegro in B-flat major
       - Unser dummer Pöbel meint
+      - ^(Allegro|Andante|Menuett|Minuet|Rondo|Fugue|Fantasia|Suite|Marche funebre|Adagio|Pr[äa]ludium)\b(?!.*\b(for|für|and|und)\b).* in [A-G]\b|Minuets for Clavier
     orchestral:
       - Serenade .* K\.|Eine kleine Nachtmusik|Marches, K\. 320a|Church Sonata .* for Orchestra|Turkish March
     chamber:
@@ -2129,6 +2167,9 @@ composer_specific_rules:
     solo:
       - 3 Spanish Dances|El abejorro
   'Purcell, Henry':
+    priority:
+      chamber:
+        - Fantasia|Fantazia|In Nomine
     piano:
       - A New Scotch Tune|A new Irish tune|Ground|Hornpipe|Round O|Trumpet Tune|Minuet, Z\. 649|Sefuchi's Farewell|The Queen's Dolour|Harpsichord Suite|March, Z\. 647|Riggadoon
     vocal:
@@ -2568,6 +2609,9 @@ composer_specific_rules:
     solo:
       - Les Adieux|estudios|Progressive Lessons|Short Pieces|Sonata.*op\. 15b|Twenty Studies|Introduction and Variations
       - 24 Exercises|op\.\s?35|Mes Ennuis|Eight Small Pieces
+    chamber:
+      - \b(Duet|Duo|Duos)\b|(two|2) guitars
+    default: solo
   'Sorabji, Kaikhosru Shapurji':
     piano:
       - Gulistān|Fantasie Espagnole|Le Jardin Parfumé|Opus Clavicembalisticum|St\. Bertrand de Comminges
@@ -2607,7 +2651,7 @@ composer_specific_rules:
       - Walzer|Polka|Freiheits-Marsch
   'Strauss, Johann, II':
     orchestral:
-      - \b(Waltz|Walzer|Polka|Galopp|Marsch|Quadrille)\b|Accelerationen|Morgenblätter|Rosen aus dem Süden|Tales From the Vienna Woods|Vienna Blood|Vienna Bonbons|Voices of Spring|Im Krapfenwaldl|Where the Citrons Bloom|Seid umschlungen, Millionen|Elektrophor|Schnellpolka|op\.\s?297|Leichtes Blut|op\.\s?319|Leichtes Blut Galop|Love Songs|Wine, Woman and Song|Demolirer|Erinnerung an Covent-Garden|Postillon d'amour
+      - \b(Waltz|Walzer|Polka|Galopp|Marsch|Quadrille)\b|Accelerationen|Morgenblätter|Rosen aus dem Süden|Tales From the Vienna Woods|Vienna Blood|Vienna Bonbons|Voices of Spring|Im Krapfenwaldl|Where the Citrons Bloom|Seid umschlungen, Millionen|Elektrophor|Schnellpolka|op\.\s?297|Leichtes Blut|op\.\s?319|Leichtes Blut Galop|Light of Heart|Roses from the South|[ÉE]ljen a Magyar|Long live the Magyar|Love Songs|Wine, Woman and Song|Demolirer|Erinnerung an Covent-Garden|Postillon d'amour
   'Strauss, Josef':
     orchestral:
       - Aquarellen|Jokey-Polka|Marien-Klänge|Music of the Spheres|Ohne Sorgen|Plappermäulchen|The Dragonfly|Transaktionen|Die Schwätzerin|Künstler-Gruß
@@ -3011,6 +3055,7 @@ composer_specific_rules:
       - Études-Caprices
     chamber:
       - Mazurkas caractéristiques|Mazurkas de salon
+      - Thème original varié
   'Wikander, David':
     vocal:
       - Kung Liljekonvalje
