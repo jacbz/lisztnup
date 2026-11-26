@@ -527,6 +527,7 @@ excluded_works:
   '4afcf58f-3907-4b09-a77d-ef53bf9a5022': 'Time Lapse'  # Nyman, Michael - film cue (A Zed & Two Noughts)
   '4549bef1-de98-46ee-b5cb-86e3a2fbbd9e': 'Don Carlos'  # Verdi - French original; the Italian Don Carlo (d83f0a23) is the standard entry
   '92136bd3-6900-4c10-b18e-be10e12fa312': 'Fontana Mix'  # Cage - tape work (maintainer: tape works are out)
+  'cec99528-3b11-4989-b344-e7fc5616e707': 'Adagio in G minor'  # Giazotto - Rasquin version; the standard Adagio is 45ec51ab
   '920c9e01-23f6-40f6-ad4d-79c5e9c86130': 'Williams Mix'  # Cage - tape work (maintainer: tape works are out)
   '6e55f3ae-db68-49ee-9457-184fa0c4f1d7': 'Valzer (Parlami di me)'  # Rota, Nino - La dolce vita film cue (MB: part of medley 'La Dolce Vita Suite')
   # --- audit 2026-11: popular song (Neapolitan canzoni / Schlager rule) ---
@@ -937,6 +938,8 @@ deezer_overrides:
 # --- Manual Classification Overrides ---
 # Manually force a work into a specific type category.
 manual_classification_overrides:
+  'b31a4dfe-23ed-408e-8c4a-a6785ce01876': orchestral  # Gounod - Marche funèbre d'une marionnette (his orchestration)
+  'ca6d73c6-c59e-4903-a44c-208b451418a3': chamber  # Reich - Music for 18 Musicians (ensemble)
   # --- two pianos / piano four hands are chamber (maintainer decision 2026-11) ---
   '3f545326-e3e8-4090-a60b-4e3f650bea29': chamber  # 3 Marches for Piano 4 Hands, op. 45
   '9af0443a-c4c6-3841-acd1-99e75a60e01a': chamber  # 6 Variations for 2 Pianos in D major on “Ich denke dein”, WoO 74
