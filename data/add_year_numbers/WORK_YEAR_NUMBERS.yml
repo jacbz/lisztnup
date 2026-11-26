@@ -453,7 +453,7 @@ c7ee187a-be4d-4f88-87ca-d7313e8e4562: 1832
 69bea231-3f73-4e82-b1f5-e02385a906fe: 1952
 6b6812b1-9c04-41e9-a13a-bbcc285e5d0e: 1767
 11818640-17dc-4760-b10b-6eae149beaaf: 1761
-7234d26e-981d-493f-83d6-1c515ced842a: 1762
+7234d26e-981d-493f-83d6-1c515ced842a: 1774  # Gluck - Orphée et Eurydice, Wq. 41 (final check 2026-11)
 ebd6604c-4cea-436d-a502-34ac521ebc55: [1749, 1750]
 2b30d8e8-f521-4e78-afca-192cb04a3cf2: 1916
 c6c1d21b-4f73-43d8-8c4f-502fdf691fff: [null, 1760]
@@ -482,8 +482,8 @@ aeba89c4-4a28-49c1-b187-755e63b47896: 1720
 b08bebd8-bddd-48ac-b8cd-016048a3af51: 1591
 a7299f7e-237f-47af-ba83-0d35e6d812cd: [1770, 1774]
 1a1ad1b3-a12e-4cb1-9b5e-757de65c770e: 1763
-1689fd8f-6e2c-4b93-ba0e-464bc2db9fe9: 1800
-bfbd1308-44d7-4612-aac9-701aeacd32e8: 1800
+1689fd8f-6e2c-4b93-ba0e-464bc2db9fe9: 1779  # Haydn - L'Isola disabitata (final check 2026-11)
+bfbd1308-44d7-4612-aac9-701aeacd32e8: 1791  # Haydn - L’anima del filosofo (Orfeo ed Euridice), Hob. XXVIII:13 (final check 2026-11)
 e833e451-5634-428b-b007-1577e4bee60b: 1766
 0133b53d-f1e0-4043-a1d0-2dd24564cb20: 1796
 26bf7812-72ae-4a90-b40f-546d817b4c19: 1798
@@ -1280,7 +1280,7 @@ a7ed648a-963e-40ec-9026-61941d8d0359: 1888
 74a7c9cc-d76c-4184-807a-622ce059a76f: [1910, 1911]
 351988dc-f04c-4c9c-a311-cd5ece243cf9: 1944
 8acf6c28-7db3-42f3-8c79-d761fdb0ab89: 1920
-57deae1f-4fb3-40c3-aa4f-3167ea0e806a: 1947
+57deae1f-4fb3-40c3-aa4f-3167ea0e806a: 1911  # Stravinsky - Pétrouchka (final check 2026-11)
 4175222b-8675-4468-82f7-a5be8c48a049: 1918
 35ca279f-3a70-44a4-bf8f-ebc7d47985da: 1664
 5cc455ea-57a5-4d5a-888b-c31ef0055605: 1651
@@ -1607,7 +1607,7 @@ e18672bc-54bb-4cfc-be00-c09b7cc4c1e1: [1555, 1560]
 ceea9c73-1d2a-34ba-83a4-604e3a5afee6: [1756, 1757]
 1fd4ab16-fa89-31d9-8272-a2d7e225e5c5: 1790
 c9d0f254-78e9-4331-b034-8b3342491cd4: [null, 1623]
-8508b18b-800a-413c-b29d-e4e279b6fa9c: [null, 1680]
+8508b18b-800a-413c-b29d-e4e279b6fa9c: 1657  # Schmelzer - Lamento sopra la morte di Ferdinand III (final check 2026-11)
 8b519735-4924-4ccb-8f0b-8bbe8e23f3a4: 1901
 8c287d99-6e1a-459b-9093-3a034a58be0b: 1950
 bc36e47e-c92f-47b3-a2ff-2da1352dda11: 1952
@@ -1795,3 +1795,10 @@ e49652ab-542c-4bcd-90ea-4fa190b39463: [1914, 1916]  # Busoni - Arlecchino (audit
 d9fa1202-f94b-4fab-8485-b6b258da984d: 1694
 5d11b61a-1ce0-452e-95ab-84ace7e11a11: null
 454350aa-f04e-452c-b7e4-26fb2393a6f1: 2011
+947c58d4-8311-47ce-a59a-f4ef781bb5c6: [1795, 1796]  # Haydn - The Seven Last Words of Our Savior on the Cross, Hob XX:2 (final check 2026-11)
+9f892fd2-f03a-4964-81df-1e6e6bb20e1a: 1918  # Poulenc - Sonata for 2 clarinets, FP 7 (final check 2026-11)
+43788a31-caa2-4677-893f-f8e6b928479d: 1947  # Prokofiev - Symphony no. 4 in C major, op. 112 (final check 2026-11)
+76a89f44-b214-4b58-95ed-58cb86107cdd: 1940  # Sibelius - Finlandia-hymni, op. 26 (final check 2026-11)
+8c225a2a-a14a-4225-af28-acd429c745a3: 1932  # Gershwin - George Gershwin’s Songbook (final check 2026-11)
+360fe258-2f78-3b91-9ec1-949502878999: 1904  # Grieg - Lyric Suite, op. 54 (orch. Seidl) (final check 2026-11)
+252d8e6c-8acd-484e-ad21-1c026a3c90cd: 1973  # Rutter - Suite (final check 2026-11)

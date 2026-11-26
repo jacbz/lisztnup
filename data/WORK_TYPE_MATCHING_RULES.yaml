@@ -228,7 +228,7 @@ composer_specific_rules:
     solo:
       - Sonata in A minor for Solo Flute
     piano:
-      - Preußische Sonaten|Württembergische Sonaten|für Kenner und Liebhaber|Wq\.\s(66|67|118|114|50|62|65)|H\.\s(1|272|300|542|224|138|66)|Kurze und leichte Clavierstücke|Petites Pièces|ungedruckten Clavier-Sonaten|Fantasia in D minor
+      - Preußische Sonaten|Württembergische Sonaten|für Kenner und Liebhaber|Wq\.\s(66|67|118|114|50|62|65)|\bH\.\s(1|272|300|542|224|138|66)(?![\d.])|Kurze und leichte Clavierstücke|Petites Pièces|ungedruckten Clavier-Sonaten|Fantasia in D minor
       - Wq\.? 63|Arioso con variazioni
     chamber:
       - Viola da gamba Sonata|Wq\.\s(80|86)|H\.\s(536|509)
@@ -336,7 +336,7 @@ composer_specific_rules:
       - O rosa bella
   'Beethoven, Ludwig van':
     piano:
-      - Für Elise|Diabelli Variations|Pathétique Sonata|Appassionata Sonata|Moonlight Sonata|Hammerklavier|Waldstein|Ecossaises|2 Preludes, op\. 39|3 Pieces for Musical Clock|Bagatelles|Sonata for Piano|Variations for Piano
+      - Für Elise|Diabelli Variations|Pathétique Sonata|Appassionata Sonata|Moonlight Sonata|Hammerklavier|Waldstein|Ecossaises|2 Preludes, op\. 39|3 Pieces for Musical Clock|Bagatelles|Sonata for Piano|Variations for Piano(?!,| and)
     ballet:
       - The Creatures of Prometheus|Musik zu einem Ritterballett
     chamber:
