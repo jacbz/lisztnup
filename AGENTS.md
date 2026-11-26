@@ -4,7 +4,7 @@
 
 ## Project
 
-**Liszt'n Up!** — A serverless, web-based classical music guessing game for local multiplayer on a tablet. Four game modes (Timeline, Classic, Buzzer, Bingo). 11,800+ works, 1,000+ composers, 31,000+ tracks.
+**Liszt'n Up!** — A serverless, web-based classical music guessing game for local multiplayer on a tablet. Four game modes (Timeline, Classic, Buzzer, Bingo). 12,000+ works, 1,000+ composers, 31,000+ tracks.
 
 ## Tech Stack
 

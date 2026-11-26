@@ -21,7 +21,7 @@
 | `7031bd90` | Bach – Chromatische Fantasie und Fuge d-Moll, BWV 903 | * I. Fantasie | 1717‑1723 |
 | `fe8612d1` | Bach – Concerto for 2 Violins in D minor, BWV 1043 | * II. Largo ma non tanto | 1730‑1731 |
 | `7f5f3f86` | Bach – Concerto no. 5 for Keyboard and Orchestra in F minor, BWV 1056 | * II. Largo | 1738 |
-| `1d51e560` | Bach – Goldberg Variations, BWV 988 | * Goldberg-Variationen, BWV 988: Aria | 1741 |
+| `1d51e560` | Bach – Goldberg Variations, BWV 988 | * Aria | 1741 |
 | `97a2c256` | Bach – Italian Concerto in F major, BWV 971 | * I. [Allegro] | 1735 |
 | `e74a3a95` | Bach – Keyboard Concerto in D minor, BWV 1052 | * I. Allegro | 1738 |
 | `179cc1f2` | Bach – Orchestral Suite no. 2 in B minor, BWV 1067 | * VII. Badinerie | 1738‑1739 |
@@ -34,10 +34,10 @@
 | `1697a1ed` | Bach – Sonata no. 1 in G minor for Violin Solo, BWV 1001 | * I. Adagio | 1720 |
 | `c324226d` | Bach – Sonate für Violine und Klavier c-Moll, BWV 1017 | * I. Largo | 1717‑1723 |
 | `0a633962` | Bach – Sonate für Violine und Klavier E-Dur, BWV 1016 | * I. Adagio | 1720 |
-| `45afb3b2` | Bach – St Matthew Passion, BWV 244 | * Matthäus-Passion, BWV 244: Teil II, XXXIX. Aria (Alto) "Erbarme dich, mein Gott" | 1727 |
-| `e562bb8c` | Bach – The Art of Fugue, BWV 1080 | * Die Kunst der Fuge, BWV 1080: I. Contrapunctus 1 | 1742‑1750 |
+| `45afb3b2` | Bach – St Matthew Passion, BWV 244 | * Teil II, XXXIX. Aria (Alto) "Erbarme dich, mein Gott" | 1727 |
+| `e562bb8c` | Bach – The Art of Fugue, BWV 1080 | * I. Contrapunctus 1 | 1742‑1750 |
 | `bd511c33` | Bach – The Well-Tempered Clavier, BWV 846–893 | * The Well-Tempered Clavier, Book I: Prelude and Fugue no. 1 in C major, BWV 846: Prelude | 1722 |
-| `c4f0bd0a` | Bach – Toccata and Fugue in D minor, BWV 565 | * Toccata und Fuge d-Moll, BWV 565: I. Toccata | 1703‑1707 |
+| `c4f0bd0a` | Bach – Toccata and Fugue in D minor, BWV 565 | * I. Toccata | 1703‑1707 |
 | `5543ddeb` | Bach – Violin Concerto in A minor, BWV 1041 | * I. Allegro | 1717‑1723 |
 | `7e466a70` | Bach – Violin Concerto in E major, BWV 1042 | * I. Allegro | 1717‑1723 |
 | `206b0877` | Bach – Violin Partita no. 1 in B minor, BWV 1002 | * I. Allemanda | 1720 |
@@ -88,7 +88,7 @@
 | `c35b4956` | Beethoven – Symphony no. 9 in D minor, op. 125 “Choral” | * IV. Finale. Presto – Allegro assai | 1822‑1824 |
 | `53ac5ed4` | Beethoven – Trio for Piano, Violin, and Cello no. 7 in B-flat major, op. 97 “Archduke” | * I. Allegro moderato | 1810‑1811 |
 | `3ee98c65` | Bellini – Norma | * Atto I, scena 1. Scena e cavatina “Casta diva, che inargenti” (Norma, coro) | 1831 |
-| `312510a8` | Berlioz – Symphonie fantastique, op. 14 : Épisode de la vie d’un artiste … en cinq parties | * Symphonie fantastique, op. 14: IV. Marche au supplice | 1830 |
+| `312510a8` | Berlioz – Symphonie fantastique, op. 14 : Épisode de la vie d’un artiste … en cinq parties | * IV. Marche au supplice | 1830 |
 | `3f4b1135` | Berlioz – The Roman Carnival Overture for Orchestra, op. 9 | * The Roman Carnival Overture for Orchestra, op. 9 | 1843 |
 | `04173a43` | Bizet – Carmen Suite no. 1 (arr. Guiraud) | * VI. Les Toréadors. Allegro giocoso | 1875 |
 | `280ebc4d` | Bizet – Carmen Suite no. 2 (arr. Guiraud) | * II. Habanera | 1875 |
@@ -109,6 +109,7 @@
 | `11c6eebb` | Brahms – Concerto for Piano and Orchestra no. 2 in B-flat major, op. 83 | * III. Andante – Più adagio | 1878‑1881 |
 | `40215afd` | Brahms – Concerto for Violin and Orchestra in D major, op. 77 | * I. Allegro non troppo | 1878 |
 | `362813da` | Brahms – Ein deutsches Requiem, op. 45 | * IV. “Wie lieblich sind Deine Wohnungen” (Chor) | 1865‑1868 |
+| `e058123b` | Brahms – Hungarian Dances for orchestra (orch. Parlow) | * WoO 1, Book 1, no. 5 in G minor: Allegro - Vivace | 1869‑1880 |
 | `71acad7c` | Brahms – Quintet for Clarinet, 2 Violins, Viola, and Cello in B minor, op. 115 | * I. Allegro | 1891 |
 | `3b44283a` | Brahms – Sonata for Piano and Violin no. 3 in D minor, op. 108 | * II. Adagio | 1886‑1888 |
 | `5f772c89` | Brahms – Sonata for Violin and Piano no. 2 in A major, op. 100 "Thun" | * I. Allegro amabile | 1886 |
@@ -117,10 +118,10 @@
 | `e79fbd3e` | Brahms – Symphony no. 3 in F major, op. 90 | * Sinfonie Nr. 3 F-Dur, op. 90: III. Poco allegretto | 1883 |
 | `abc15adc` | Brahms – Symphony no. 4 in E minor, op. 98 | * Sinfonie Nr. 4 e-Moll, op. 98: I. Allegro non troppo | 1884‑1885 |
 | `b276bb79` | Brahms – Tragic Overture, op. 81 | * Tragic Overture, op. 81 | 1880 |
-| `5effd88b` | Brahms – Trio for Horn, Violin & Piano in E-flat major, op. 40 | * Trio für Klavier, Violine und Horn Es-Dur, op. 40: I. Andante – Poco più animato | 1865 |
+| `5effd88b` | Brahms – Trio for Horn, Violin & Piano in E-flat major, op. 40 | * I. Andante – Poco più animato | 1865 |
 | `d6565eab` | Brahms – Variations on a Theme by Joseph Haydn, op. 56a | * Thema. Chorale St. Antoni. Andante | 1873 |
 | `792f5001` | Brahms – Violin Sonata No. 1 in G major, op. 78, "Rain Sonata" | * Sonate Nr. 1 G-Dur für Klavier und Violine, op. 78 „Regenlied-Sonate“: I. Vivace ma non troppo | 1878‑1879 |
-| `9e3f1515` | Brahms – Zwei Rhapsodien, op. 79 | * 2 Rhapsodies, op. 79: No. 2 in G minor. Molto passionato, ma non troppo allegro | 1879 |
+| `9e3f1515` | Brahms – Zwei Rhapsodien, op. 79 | * No. 2 in G minor. Molto passionato, ma non troppo allegro | 1879 |
 | `ace72a0f` | Britten – The Young Person’s Guide to the Orchestra, op. 34 | * XV. Fugue. Allegro molto | 1946 |
 | `514024f4` | Bruch – Kol Nidrei, op. 47 | * Kol Nidrei, op. 47 | 1880 |
 | `d56d43b0` | Bruch – Violin Concerto no. 1 in G minor, op. 26 | * II. Adagio | 1866 |
@@ -210,6 +211,7 @@
 | `aacb1ab0` | Dvořák – Symphony no. 9 in E minor, op. 95 “From the New World” | * II. Largo | 1893 |
 | `8abd4aec` | Elgar – Cello Concerto in E minor, op. 85 | * I. Adagio – Moderato | 1919 |
 | `f9ee7f5f` | Elgar – Pomp and Circumstance Military Marches, op. 39 | * March no. 1 in D major | 1901‑1930 |
+| `99e81974` | Elgar – Salut d’amour, op. 12 | * Salut d’amour, op. 12 | 1888 |
 | `af19cd3d` | Elgar – Serenade for Strings in E minor, op. 20 | * I. Allegro piacevole | 1892 |
 | `626bef05` | Elgar – Variations on an Original Theme (‘Enigma’), op. 36 | * IX. Nimrod (Adagio) | 1898‑1899 |
 | `26ea58b3` | Falla – El amor brujo | * VIII. Danza ritual del fuego | 1914‑1915 |
@@ -327,7 +329,7 @@
 | `8c6d8c96` | Mozart – The Marriage of Figaro, K 492 | * Le nozze di Figaro, K. 492: Atto II, Scena II. (no. 12) Canzona “Voi che sapete che cosa è amor” (Cherubino) | 1786 |
 | `7cd45975` | Mussorgsky – Night on Bald Mountain (orch. Rimsky‐Korsakov) | * Night on Bald Mountain (orch. Rimsky‐Korsakov) | 1867 |
 | `fef21cee` | Mussorgsky – Pictures at an Exhibition | * The great gate at Kiev | 1874 |
-| `e624d7dc` | Mussorgsky – Pictures at an Exhibition (orch. Ravel) | * Pictures at an Exhibition: X. The Great Gate of Kiev | 1874 |
+| `e624d7dc` | Mussorgsky – Pictures at an Exhibition (orch. Ravel) | * X. The Great Gate of Kiev | 1874 |
 | `7ca9655b` | Offenbach – Les Contes d’Hoffmann | * Acte III. “Belle nuit, ô nuit d’amour” (Nicklausse, Giulietta) | 1880 |
 | `ee79cd92` | Offenbach – Orpheus in the Underworld | * Infernal Galop | 1860 |
 | `76c6b9c5` | Orff – Carmina Burana | * Fortuna imperatrix mundi: I. O Fortuna | 1936 |
@@ -444,7 +446,6 @@
 | `71f4fb64` | Strauss – Artist’s Life, op. 316 | * Artist’s Life, op. 316 | 1867 |
 | `88504b20` | Strauss – Die Fledermaus | * Overture | 1874 |
 | `fd3e8e99` | Strauss – Don Juan | * Don Juan | 1888 |
-| `49adc2c3` | Strauss – Éljen a Magyar, op. 332 | * Éljen a Magyar, op. 332 | 1869 |
 | `17c5bf4e` | Strauss – Emperor Waltz, op. 437 | * Emperor Waltz, op. 437 | 1889 |
 | `64bf568b` | Strauss – Leichtes Blut Galop, op. 319 | * Leichtes Blut Galop, op. 319 | 1867 |
 | `577ff828` | Strauss – Morgenblätter, op. 279 | * Morgenblätter, op. 279 | 1863 |
@@ -458,7 +459,6 @@
 | `a4c3bb91` | Strauss – Till Eulenspiegel’s Merry Pranks | * Till Eulenspiegel’s Merry Pranks | 1894‑1895 |
 | `38ed9e44` | Strauss – Tritsch–Tratsch Polka, op. 214 | * Tritsch–Tratsch Polka, op. 214 | 1858 |
 | `54fe325f` | Strauss – Vienna Blood | * Vienna Blood | 1873 |
-| `17540bfe` | Strauss – Village Swallows from Austria, Op. 164 | * Village Swallows from Austria, Op. 164 | 1864 |
 | `b42a2d27` | Strauss – Voices of Spring | * Voices of Spring | 1882 |
 | `6237af8b` | Strauss – Wine, Woman and Song | * Wine, Woman and Song | 1869 |
 | `54dacada` | Stravinsky – Le Sacre du printemps | * II. Le Sacrifice: VI. Danse sacrale (L’Élue) | 1911‑1913 |

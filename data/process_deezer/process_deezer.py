@@ -264,7 +264,8 @@ async def fetch_and_prepare_track(
                 if res.get("error", {}).get("code") in [4, 700]:
                     await asyncio.sleep(5)
 
-                if DOWNLOAD_TRACKS:
+                # Error responses (quota, transient failures) are not cached, so the next run asks again
+                if DOWNLOAD_TRACKS and not res.get("error"):
                     try:
                         json_path.write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
                     except Exception:
@@ -280,8 +281,10 @@ async def fetch_and_prepare_track(
     if error:
         return "excluded" if error.get("type") == "DataException" else "retry", deezer_id, None, False
 
+    # The API answers for the caller's country: a track that is not readable here still counts as available
+    # when Deezer lists any country for it (the game plays previews in the player's country)
     preview_url = res.get("preview")
-    if not preview_url:
+    if not preview_url and not res.get("available_countries"):
         return "excluded", deezer_id, None, False
 
     # 4. Check for banned artists & capture title
@@ -289,7 +292,7 @@ async def fetch_and_prepare_track(
     deezer_title = res.get("title", "")
 
     # 5. Download MP3
-    if DOWNLOAD_TRACKS and DOWNLOAD_PREVIEWS:
+    if DOWNLOAD_TRACKS and DOWNLOAD_PREVIEWS and preview_url:
         mp3_path = DOWNLOAD_LOCATION / f"{deezer_id}.mp3"
         if not (mp3_path.exists() and mp3_path.stat().st_size > 0):
             async with semaphore:

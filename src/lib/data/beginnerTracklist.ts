@@ -45,7 +45,7 @@ export const BEGINNER_TRACKLIST = [
 	'b078677e', // Brahms – Piano Concerto no. 1 in D minor, op. 15
 	'40215afd', // Brahms – Concerto for Violin and Orchestra in D major, op. 77
 	'362813da', // Brahms – Ein deutsches Requiem, op. 45
-	'3f13a790', // Brahms – Hungarian Dances for orchestra
+	'e058123b', // Brahms – Hungarian Dances for orchestra (orch. Parlow)
 	'792f5001', // Brahms – Sonate Nr. 1 G-Dur für Klavier und Violine, op. 78
 	'c1b0e8a2', // Brahms – Symphony no. 1 in C minor, op. 68
 	'abc15adc', // Brahms – Symphony no. 4 in E minor, op. 98
@@ -86,7 +86,7 @@ export const BEGINNER_TRACKLIST = [
 	'aacb1ab0', // Dvořák – Symphony no. 9 in E minor, op. 95 “From the New World”
 	'8abd4aec', // Elgar – Cello Concerto in E minor, op. 85
 	'f9ee7f5f', // Elgar – Pomp and Circumstance Military Marches, op. 39
-	'e49c8de1', // Elgar – Salut d’amour, op. 12
+	'99e81974', // Elgar – Salut d’amour, op. 12
 	'626bef05', // Elgar – Variations on an Original Theme (‘Enigma’), op. 36
 	'621c4838', // Fauré – Berceuse for Violin (or Cello) and Piano in D major, op. 16
 	'fd26fa0f', // Fauré – Pavane, op. 50
@@ -96,7 +96,7 @@ export const BEGINNER_TRACKLIST = [
 	'c8d8615a', // Fuçík - Entry of the Gladiators
 	'7e7d799a', // Gershwin – An American in Paris
 	'1094de73', // Gershwin - Porgy and Bess: Summertime
-	'60b22df4', // Gershwin – Rhapsody in Blue
+	'bf7e3ad3', // Gershwin – Rhapsody in Blue
 	'd1b335d1', // Glinka – Ruslan and Lyudmila
 	'b95fea1e', // Grieg – Concerto in A minor for Piano and Orchestra, op. 16
 	'e6e5dee6', // Grieg - Lyric Pieces (Wedding Day at Troldhaugen)
@@ -251,7 +251,7 @@ export const BEGINNER_TRACKLIST = [
 	'6a6c97eb', // Vivaldi – The Four Seasons - Winter
 	'1d774427', // Wagner - Lohengrin (Bridal Chorus)
 	'a87e8996', // Wagner – Die Walküre (Ride of the Valkyries)
-	'd801c361', // Wagner – Tannhäuser: Ouverture and Venusberg Music
+	'9b1bd955', // Wagner – Tannhäuser
 	'ae217ba8', // Wagner – Tristan und Isolde
 	'3148af46' // Williams – Three Pieces from Schindler’s List (Theme)
 ];

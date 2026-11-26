@@ -245,6 +245,7 @@ DUPLICATE_EXCEPTIONS = {
     12735386: "Gluck - Alceste Wq. 44 (French version)",
     504191: "Grieg - Lyric Suite op. 54 (orch. Seidl/Grieg)",
     12696863: "Shostakovich - Chamber Symphony op. 110a (orch. Barshai)",
+    12819073: "Tchaikovsky - Souvenir d'un lieu cher, op. 42 (orch. Glazunov): violin-and-orchestra version in the violin concerto tracklist",
 }
 
 GET_TOP_LEVEL_WORKS_SQL = r"""

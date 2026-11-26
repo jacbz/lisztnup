@@ -220,7 +220,7 @@ export const PIANOCONCERTO_CONFIG: TracklistConfig = {
 		'487b34d5', // Boulanger – Fantaisie variée
 		'76d9aed3', // Chopin – Variations in B‐flat major on “Là ci darem la mano”, op. 2
 		'907d0a19', // Dohnányi – Variations on a Nursery Song, op. 25
-		'60b22df4', // Gershwin – Rhapsody in Blue (orch. Grofé)
+		'bf7e3ad3', // Gershwin – Rhapsody in Blue (orch. Grofé)
 		'2f6a2739', // Gubaidulina – Introitus
 		'0f84285d', // Hindemith – Kammermusik No. 2, op. 36 no. 1
 		'8b5584aa', // Liszt – Malédiction, S. 121
@@ -372,7 +372,7 @@ export const WOODWINDCONCERTO_CONFIG: TracklistConfig = {
 		'fagott'
 	],
 	includeWorks: [
-		'caf15212', // Bach – Concerto D-Dur, BWV 1050a
+		'dbb7157a', // Bach – Brandenburg Concerto no. 5 in D major, BWV 1050
 		'c91f280f', // Barber – Capricorn Concerto, op. 21
 		'6cc0b61c', // Boismortier – 5 Sonates en trio suivies d'un concerto, op. 37
 		'69604c1c', // Holst – A Fugal Concerto, op. 40 no. 2

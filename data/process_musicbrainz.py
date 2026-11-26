@@ -287,8 +287,42 @@ def _are_titles_similar(title_a: str, title_b: str) -> bool:
 # Pattern for qualifier phrases (e.g. "for cello and piano", "op. 12")
 # that can appear between the work name and the movement identifier.
 _QUALIFIER_PREFIX_RE = re.compile(
-    r"^(?:for\b|op\.?\s*|in\s+[A-G]).*?:\s+", re.IGNORECASE
+    r"^(?:for\b|pour\b|für\b|op\.?\s*|in\s+[A-G]).*?\s?:\s+", re.IGNORECASE
 )
+
+
+_PREFIX_CATALOGUE_RE = re.compile(
+    r"\b(BWV|HWV|RV|KV|K|D|Hob\.?\s*[IVXL]+:|op|WoO|S|L|FP|TWV|BuxWV|SWV|M|B|Sz|BB|JW|WWV|WD|TrV|R|H)\.?\s*(\d+)",
+    re.IGNORECASE,
+)
+_PREFIX_NUMBER_RE = re.compile(r"\b(?:no|nr|n[º°o])\.?\s*\d+|\b[IVX]+a?\b", re.IGNORECASE)
+
+
+def _shared_translated_prefix(part_names: List[str], work_name: str) -> Optional[str]:
+    """The "X: " prefix shared by all parts when X names the same work as work_name in another language.
+
+    MusicBrainz parts keep the original-language title ("Toccata und Fuge d-Moll, BWV 565: I. Toccata")
+    while the work may use an English alias. X counts as the same work when both carry the same catalogue
+    numbers and X names no number within a set ("no. 6", "IIa") that the work name lacks.
+    """
+    if len(part_names) < 2 or not all(": " in p for p in part_names):
+        return None
+    prefixes = {p.split(": ", 1)[0] for p in part_names}
+    if len(prefixes) != 1:
+        return None
+    prefix = prefixes.pop()
+
+    def catalogue(t: str) -> set:
+        return {(m.group(1).lower(), m.group(2)) for m in _PREFIX_CATALOGUE_RE.finditer(t)}
+
+    def numbers(t: str) -> set:
+        return {re.sub(r"\W", "", x).lower() for x in _PREFIX_NUMBER_RE.findall(t)}
+
+    if not catalogue(prefix) or catalogue(prefix) != catalogue(work_name):
+        return None
+    if not numbers(prefix) <= numbers(work_name):
+        return None
+    return prefix
 
 
 def _strip_qualifier_prefix(text: str) -> str:
@@ -1472,6 +1506,12 @@ class MusicbrainzProcessor:
 
             all_renamed = all(new != p.name for p, new in candidates)
             if not all_renamed:
+                # Parts titled in the original language under an English work name
+                prefix = _shared_translated_prefix([p.name for p in work.parts], work.name)
+                if prefix:
+                    candidates = [(p, p.name[len(prefix) + 2:].strip()) for p in work.parts]
+                    all_renamed = all(new_name for _, new_name in candidates)
+            if not all_renamed:
                 # Log which parts blocked the rename
                 for part, new_name in candidates:
                     if new_name == part.name:
@@ -1510,10 +1550,13 @@ class MusicbrainzProcessor:
         #    matching.  Length is preserved so we can index the original.
         norm_part = _normalize_punctuation(part_name)
         norm_work = _normalize_punctuation(work_name)
-        prefix_pattern = re.compile(
-            r"^" + re.escape(norm_work) + r" ?[:\-,]\s*", re.IGNORECASE
-        )
-        m = prefix_pattern.match(norm_part)
+        # Parts of an arrangement entry carry the title without its "(orch. X)" qualifier
+        base_work = re.sub(r"\s*\((?:orch|arr|transcr)\.[^)]*\)$", "", norm_work)
+        m = None
+        for title in dict.fromkeys((norm_work, base_work)):
+            m = re.match(r"^" + re.escape(title) + r" ?[:\-,]\s*", norm_part, re.IGNORECASE)
+            if m:
+                break
         if m:
             stripped = part_name[m.end():].strip()
             if stripped:
