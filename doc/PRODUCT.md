@@ -111,7 +111,11 @@ MusicBrainz API → query_musicbrainz.py → process_musicbrainz.py
 Deezer API ← link_deezer.py ← process_deezer.py → static/lisztnup.json (2.5MB)
 ```
 
-Python scripts in `data/`. Config in `WORK_PROCESSING_CONFIG.yaml` and `WORK_TYPE_MATCHING_RULES.yaml`. Bad tracks filtered via `DEEZER_BANNED_IDS` (hard) and `DEEZER_EXCLUDED_IDS` (soft).
+Python scripts in `data/`. Config in `WORK_PROCESSING_CONFIG.yaml` and `WORK_TYPE_MATCHING_RULES.yaml`. Bad tracks filtered via `DEEZER_BANNED_IDS` (hard) and `DEEZER_EXCLUDED_IDS` (soft). What belongs in the dataset is defined in [CURATION.md](CURATION.md).
+
+- **Query** (slow, ~1 h on a local MusicBrainz mirror): composer selection by artist comment, genre tags and IMSLP/CPDL links; drops pop adaptations (later lyricist/writer credits), translations, catch-alls and third-party orchestrations; exports `version_family`. `--composers GID,… --output FILE` runs a subset. `composer_exceptions`, `work_exceptions` and `DUPLICATE_EXCEPTIONS` are the allow-lists.
+- **Processing** (~30 s): curation lists match composers by GID; merges version-family duplicates (stage 3.2); types works via rules and overrides. No work should end up typed `other`.
+- **Deezer review**: `process_deezer.py` auto-accepts high scores and auto-rejects low scores for new IDs and writes the rest to `REVIEW_QUEUE.jsonl`; agents review the queue and `--apply FILE` records the decisions. `--rereview` re-scores already accepted IDs and adds a random sample.
 
 `lisztnup.json` stores work and part GIDs as 8-character prefixes for size; `composer_gid` values remain full for MusicBrainz artist links. The client hydrates this raw DTO into `GameCatalog` for indexed lookups and part→work resolution.
 
