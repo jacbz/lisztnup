@@ -309,6 +309,91 @@ def _strip_qualifier_prefix(text: str) -> str:
 
 
 # ==============================================================================
+# --- Version Family Helpers (stage 3.2) ---
+# ==============================================================================
+
+# Köchel alternates follow the first number: "K. 385f / 396", "K. 386b / 412 / KV 514".
+_KOECHEL_ALTERNATE_RE = re.compile(r"\s*/\s*(?:KV|K\.?\d?)?\s*(\d+[a-zA-Z]?)\b")
+# Keys ('in D major', 'Es-Dur') are left out of the title comparison.
+_KEY_PHRASE_RE = re.compile(
+    r"\b(?:in\s+)?[A-Ha-h](?:[\s-]?(?:flat|sharp|b|is|es|s))?[\s-](?:major|minor|dur|moll)\b", re.IGNORECASE
+)
+_TITLE_STOP_WORDS = {
+    "a", "an", "and", "the", "of", "for", "in", "on", "no", "nr", "op", "de", "du", "des", "la", "le", "les",
+    "il", "lo", "di", "del", "der", "die", "das", "und", "fur", "et", "e", "with", "major", "minor", "dur", "moll",
+}
+_LEADING_INDEX_RE = re.compile(r"^\s*(?:no\.?|nr\.?|n[°º])?\s*(\d+|[IVXLC]+)\b[.:)]?\s", re.IGNORECASE)
+
+
+def _version_catalogue_numbers(name: str) -> Dict[str, Set[str]]:
+    """Base catalogue numbers per system: 'BWV 245.1' -> {'bwv': {'245'}}.
+
+    The '.n' version and the letter suffix are dropped (BWV 815a, HWV 7a, Hob. XX:1C),
+    except for Köchel numbers, whose letters are K6 numbers of other works (K. 385f).
+    Köchel alternates after a slash count as the same work (K. 396/385f = K. 385f/396).
+    """
+    numbers: Dict[str, Set[str]] = defaultdict(set)
+    for m in _CATALOGUE_RE.finditer(name or ""):
+        system = _catalogue_system(m.group(1))
+        number = m.group(2)
+        if system == "k":
+            numbers[system].add(number.lower())
+            rest = name[m.end():]
+            while True:
+                alt = _KOECHEL_ALTERNATE_RE.match(rest)
+                if not alt:
+                    break
+                numbers[system].add(alt.group(1).lower())
+                rest = rest[alt.end():]
+        else:
+            numbers[system].add(re.sub(r"(?<=\d)[a-zA-Z]$", "", number).upper())
+    return numbers
+
+
+def _is_version_specific(name: str) -> bool:
+    """True for a version entry: a ".n" or letter suffix on its catalogue number (BWV 245.1,
+    BWV 815a, HWV 7a). Umbrella works have neither. Köchel letters are K6 numbers, not versions."""
+    for m in _CATALOGUE_RE.finditer(name or ""):
+        letter_suffix = re.search(r"\d[a-zA-Z]$", m.group(2)) and not name[m.end():m.end() + 1].isalpha()
+        if m.group(3) or (_catalogue_system(m.group(1)) != "k" and letter_suffix):
+            return True
+    return False
+
+
+def _version_title_tokens(name: str) -> Set[str]:
+    """Title tokens without catalogue numbers, '(orch./arr. X)', keys and stop-words."""
+    text = _ARRANGER_SUFFIX_RE.sub(" ", name or "")
+    text = _CATALOGUE_RE.sub(" ", text)
+    text = _KEY_PHRASE_RE.sub(" ", text)
+    return {t for t in _tokenize_title(text) if t not in _TITLE_STOP_WORDS}
+
+
+def _jaccard(tokens_a: Set[str], tokens_b: Set[str]) -> float:
+    union = tokens_a | tokens_b
+    return len(tokens_a & tokens_b) / len(union) if union else 0.0
+
+
+def _version_identity(name_a: str, name_b: str) -> Tuple[bool, str]:
+    """Identity test for two works of one version family.
+
+    Same piece if they share a base catalogue number or have a title Jaccard >= 0.5,
+    and no catalogue system present in both disagrees (BWV 608 vs 729, op. 72b vs op. 138).
+    """
+    numbers_a, numbers_b = _version_catalogue_numbers(name_a), _version_catalogue_numbers(name_b)
+    shared_systems = set(numbers_a) & set(numbers_b)
+    conflicts = [s for s in shared_systems if not numbers_a[s] & numbers_b[s]]
+    if conflicts:
+        return False, "conflicting " + ", ".join(sorted(conflicts))
+    shared = [f"{s} {sorted(numbers_a[s] & numbers_b[s])[0]}" for s in sorted(shared_systems)]
+    if shared:
+        return True, "same number " + ", ".join(shared)
+    score = _jaccard(_version_title_tokens(name_a), _version_title_tokens(name_b))
+    if score >= 0.5:
+        return True, f"title jaccard {score:.2f}"
+    return False, f"title jaccard {score:.2f}"
+
+
+# ==============================================================================
 # --- Data Class Definitions ---
 # ==============================================================================
 
@@ -334,6 +419,8 @@ class MBWork:
     subworks: List["MBWork"]
     total_recordings_count: int = 0
     total_subworks_count: int = 0
+    # Smallest MB work id reachable through version links (top-level works only, from the query).
+    version_family: Optional[int] = None
 
 @dataclass
 class MBComposer:
@@ -461,6 +548,13 @@ class MusicbrainzProcessor:
         self.excluded_works = set((config.get("excluded_works") or {}).keys())
         self.title_overrides: Dict[str, str] = config.get("title_overrides") or {}
         self.orphan_merge_exceptions: Set[str] = set(config.get("orphan_merge_exceptions") or [])
+        version_merge = config.get("version_merge") or {}
+        # Groups of works in one version family that are distinct pieces: never merged with each other.
+        self.version_merge_kept_apart: List[Set[str]] = [
+            set(group) for group in (version_merge.get("kept_apart") or [])
+        ]
+        # Works that win their version family whatever the recordings say (canonical concert version).
+        self.version_merge_winners: Set[str] = set(version_merge.get("winners") or [])
         self.wss_overrides = config.get("wss_overrides") or {}
         self.pss_overrides = config.get("pss_overrides") or {}
         self.manual_classification_overrides = config.get("manual_classification_overrides") or {}
@@ -742,6 +836,7 @@ class MusicbrainzProcessor:
             end_year=work_dict["end_year"],
             recordings=recordings,
             subworks=subworks,
+            version_family=work_dict.get("version_family"),
         )
 
     def process(self) -> FinalOutput:
@@ -771,6 +866,11 @@ class MusicbrainzProcessor:
         log.info("=" * 60)
         log.info("STAGE 3: Apply manual exclusions")
         work_candidates = self._apply_manual_exclusions(work_candidates)
+
+        # Stage 3.2: Merge version duplicates (BWV 245 / 245.1 / 245.2)
+        log.info("=" * 60)
+        log.info("STAGE 3.2: Merge version duplicates within a version family")
+        work_candidates = self._merge_version_families(work_candidates)
 
         # Stage 3.5: Check Work Dates
         # Output works that fall outside composer living dates.
@@ -1469,6 +1569,136 @@ class MusicbrainzProcessor:
             
             filtered.append(w)
         return filtered
+
+    def _merge_version_families(self, works: List[FinalWork]) -> List[FinalWork]:
+        """
+        Merges version duplicates: works of one composer in the same MB version family
+        ('other version', 'revision of', 'adaptation', <= 3 hops; exported by the query)
+        that pass the identity test (_version_identity).
+
+        Winner: version_merge.winners, then the umbrella (no version suffix or qualifier),
+        then the most recordings, then the highest WSS. A loser's Deezer IDs move to the
+        winner part they match (same movement, same final type); other parts are dropped.
+        version_merge.kept_apart lists family members that are distinct pieces.
+        """
+        families: Dict[Tuple[str, int], List[FinalWork]] = defaultdict(list)
+        for work in works:
+            root = self._root_work_map.get(work.gid)
+            if root is not None and root.version_family is not None:
+                families[(work.composer, root.version_family)].append(work)
+
+        def winner_key(work: FinalWork):
+            root = self._root_work_map[work.gid]
+            return (
+                work.gid in self.version_merge_winners,
+                not _is_version_specific(work.name),
+                root.total_recordings_count,
+                work.score,
+                work.gid,
+            )
+
+        def kept_apart(gid_a: str, gid_b: str) -> bool:
+            return any(gid_a in group and gid_b in group for group in self.version_merge_kept_apart)
+
+        losers: Set[str] = set()
+        for (_, family), members in families.items():
+            if len(members) < 2:
+                continue
+            kept: List[FinalWork] = []
+            for work in sorted(members, key=winner_key, reverse=True):
+                target, reason = None, ""
+                for candidate in kept:
+                    if kept_apart(work.gid, candidate.gid):
+                        log.info("VERSION FAMILY KEPT APART (version_merge.kept_apart) | %s (%s) | %s (%s)",
+                                 work.name, work.gid, candidate.name, candidate.gid)
+                        continue
+                    same, why = _version_identity(work.name, candidate.name)
+                    if same:
+                        target, reason = candidate, why
+                        break
+                    log.info("VERSION FAMILY NOT MERGED (%s) | %s (%s) | %s (%s)",
+                             why, work.name, work.gid, candidate.name, candidate.gid)
+                if target is None:
+                    kept.append(work)
+                    continue
+                moved, dropped = self._move_version_tracks(work, target)
+                losers.add(work.gid)
+                self.stats["works_merged_version_family"] += 1
+                log.info("VERSION DUPLICATE MERGED (%s) | %s (%s, %.2f) -> %s (%s, %.2f) | "
+                         "Deezer IDs moved: %d | parts dropped: %d | Composer: %s",
+                         reason, work.name, work.gid, work.score, target.name, target.gid, target.score,
+                         moved, dropped, self._composer_names.get(work.composer, work.composer))
+        return [w for w in works if w.gid not in losers]
+
+    def _move_version_tracks(self, loser: FinalWork, winner: FinalWork) -> Tuple[int, int]:
+        """
+        Moves the loser's Deezer IDs to the matching winner part, up to 5 per part,
+        when both entries have the same final type (same performing forces).
+        A part matches when both works are single pieces, when the movement names
+        (work-name prefix stripped) are equal, or when they are the only pair with a
+        title Jaccard >= 0.6 and no conflicting leading movement number.
+        Returns (IDs moved, loser parts without a match).
+        """
+        def movement(part: FinalPart, work: FinalWork) -> str:
+            # Part names repeat their work's title, which differs between versions
+            # ("Missa in c-Moll ...: Kyrie" vs "Great Mass ...: Kyrie").
+            text = self._format_single_part_name(part.name, work.name)
+            if text == part.name and ": " in text:
+                text = _strip_qualifier_prefix(text.split(": ", 1)[1])
+            return text
+
+        def index(text: str) -> Optional[str]:
+            m = _LEADING_INDEX_RE.match(text)
+            return m.group(1).upper() if m else None
+
+        # Tracks of a version for other forces (piano version of an orchestral work)
+        # don't fit the winner's entry (CURATION: Deezer tracks), so they are dropped.
+        if loser.type != winner.type:
+            return 0, len(loser.parts)
+        winner_parts = [p for p in winner.parts if p.gid not in self.deezer_overrides]
+        winner_moves = {p.gid: movement(p, winner) for p in winner_parts}
+        moved = dropped = 0
+        for part in loser.parts:
+            match: Optional[FinalPart] = None
+            single_conflict = False
+            if len(loser.parts) == 1 and len(winner.parts) == 1 and winner_parts:
+                # Two single-part entries are usually the same piece, unless the surviving
+                # parts are different numbered movements (S. 292b no. 1 vs S. 292a no. 3).
+                idx_a, idx_b = index(movement(part, loser)), index(winner_moves[winner_parts[0].gid])
+                single_conflict = bool(idx_a and idx_b and idx_a != idx_b)
+            if len(loser.parts) == 1 and len(winner.parts) == 1 and not single_conflict:
+                match = winner_parts[0] if winner_parts else None
+            elif single_conflict:
+                match = None
+            else:
+                loser_move = movement(part, loser)
+                exact = [p for p in winner_parts
+                         if normalize_name_for_matching(winner_moves[p.gid]) == normalize_name_for_matching(loser_move)]
+                if len(exact) == 1:
+                    match = exact[0]
+                else:
+                    tokens = _version_title_tokens(_LEADING_INDEX_RE.sub("", loser_move))
+                    scored = []
+                    for p in winner_parts:
+                        idx_a, idx_b = index(loser_move), index(winner_moves[p.gid])
+                        if idx_a and idx_b and idx_a != idx_b:
+                            continue
+                        other = _version_title_tokens(_LEADING_INDEX_RE.sub("", winner_moves[p.gid]))
+                        scored.append((_jaccard(tokens, other), p))
+                    scored.sort(key=lambda sp: -sp[0])
+                    if scored and scored[0][0] >= 0.6 and (len(scored) == 1 or scored[1][0] < scored[0][0]):
+                        match = scored[0][1]
+            if match is None:
+                dropped += 1
+                log.debug("VERSION PART DROPPED (no matching part) | %s (%s) | from %s (%s)",
+                          part.name, part.gid, loser.name, loser.gid)
+                continue
+            new_ids = [d for d in part.deezer if d not in match.deezer][:max(0, 5 - len(match.deezer))]
+            match.deezer.extend(new_ids)
+            moved += len(new_ids)
+            log.debug("VERSION PART MATCHED | %s (%s) -> %s (%s) | IDs moved: %s",
+                      part.name, part.gid, match.name, match.gid, new_ids)
+        return moved, dropped
 
     def _resolve_mb_part_collisions(self, works: List[FinalWork]) -> List[FinalWork]:
         """
