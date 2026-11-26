@@ -435,7 +435,7 @@ work_exceptions AS (
 -- Primary composer links to classical composers, one row per (work, composer).
 -- When a composer has several links to a work (with different dates), pick one deterministically:
 -- a plausible date range first, then a single date, then the latest end year and the widest range.
-composer_links AS (
+composer_links_base AS (
   SELECT DISTINCT ON (law.entity1, law.entity0)
     law.entity1 AS work_id,
     law.entity0 AS composer_id,
@@ -459,6 +459,20 @@ composer_links AS (
     l.end_date_year DESC NULLS LAST,
     l.end_date_year - l.begin_date_year DESC NULLS LAST,
     law.id
+),
+-- Works credited in MusicBrainz to [traditional] or another non-composer, listed under the arranger who made
+-- the concert work (MB work id, MB artist GID)
+composer_overrides AS (
+    SELECT * FROM (VALUES
+        (12579162, 'fb144a8f-99fc-4227-9ed1-5bbb54013484'::uuid, 'Canteloube - Chants d''Auvergne (MB: [traditional], arr. Canteloube)')
+    ) AS t(work_id, composer_gid, comment)
+),
+composer_links AS (
+  SELECT * FROM composer_links_base
+  UNION ALL
+  SELECT co.work_id, a.id, 0, 0, NULL::int, NULL::int
+  FROM composer_overrides AS co JOIN musicbrainz.artist AS a ON a.gid = co.composer_gid
+  WHERE a.id IN (SELECT id FROM classical_composers)
 ),
 composer_work_counts AS (
   SELECT composer_id, COUNT(*) AS work_count FROM composer_links GROUP BY composer_id
