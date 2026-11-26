@@ -69,6 +69,7 @@ Operational notes
     predictable.
 """
 
+import argparse
 import logging
 import psycopg2
 import psycopg2.extras
@@ -701,7 +702,7 @@ def print_statistics(final_data, stats):
     print("\n" + "=" * 80 + "\n")
 
 
-def main():
+def main(composer_gids=None, output_filename="musicbrainz.json"):
     # Configure logging
     log.setLevel(logging.DEBUG)
     _fh = logging.FileHandler("query_musicbrainz.log", mode="w", encoding="utf-8")
@@ -729,6 +730,9 @@ def main():
         print("Fetching and grouping top-level works...")
         cursor.execute(GET_TOP_LEVEL_WORKS_SQL, (PATTERNS,))
         top_level_works_raw = cursor.fetchall()
+        if composer_gids:
+            top_level_works_raw = [w for w in top_level_works_raw if str(w["composer_gid"]) in composer_gids]
+            print(f"Restricted to {len(composer_gids)} composer(s) via --composers.")
         
         log.info("Found %d candidate top-level works via SQL.", len(top_level_works_raw))
 
@@ -880,7 +884,6 @@ def main():
             [c for c in composers.values() if c["works"]], key=lambda c: c["name"]
         )
         
-        output_filename = "musicbrainz.json"
         
         log.info("\n" + "=" * 60)
         log.info("STAGE 4: Writing output")
@@ -939,4 +942,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description="Query MusicBrainz for classical works.")
+    parser.add_argument("--composers", help="Comma-separated composer GIDs to restrict to (for testing).")
+    parser.add_argument("--output", default="musicbrainz.json", help="Output file (default: musicbrainz.json).")
+    args = parser.parse_args()
+    main(set(args.composers.split(",")) if args.composers else None, args.output)
