@@ -320,6 +320,7 @@ excluded_composers:
   - {gid: '56149f77-6f60-4918-b9c8-10cd613699d0', name: 'De Curtis, Ernesto'}  # Neapolitan canzoni (Torna a Surriento)
   - {gid: '61ed6967-9693-40cf-8199-f70cea0203f3', name: 'Teike, Carl'}  # military marches only (Alte Kameraden); IMSLP page bypasses the query filter
   - {gid: 'a0e4ea8c-8e99-4bde-9078-7e26d8b24719', name: 'Joyce, Archibald'}  # English light music; IMSLP page bypasses the query filter
+  - {gid: '1ae51eb3-4c6a-4e47-8193-7228884aeffc', name: 'Phoenix, Nick'}  # trailer music (Two Steps From Hell); tags tie the genre veto
 
 # --- Excluded Works ---
 # Individual work GIDs that should be excluded (e.g., non-classical, duplicates).

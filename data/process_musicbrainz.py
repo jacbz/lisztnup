@@ -104,6 +104,25 @@ LABEL_PREFERENCE = [
 # Historical/regional names that don't appear in COUNTRY_TO_ALPHA2 are
 # resolved here first, then everything is converted to alpha-2.
 COUNTRY_REGION_MAP: Dict[str, str] = {
+    # Sub-country areas in the 2026-11 dump
+    "Fort Collins": "US",
+    "Washington, D.C.": "US",
+    "New York": "US",
+    "Ohio": "US",
+    "Brooklyn": "US",
+    "Los Angeles": "US",
+    "Philadelphia": "US",
+    "Tulsa": "US",
+    "Brighton and Hove": "GB",
+    "West Midlands": "GB",
+    "London": "GB",
+    "Canberra": "AU",
+    "País Vasco": "ES",
+    "Cape Verde": "CV",
+    "Verona": "IT",
+    "Berlin": "DE",
+    "Stockholm": "SE",
+    "Tehran": "IR",
     "England": "GB",
     "Scotland": "GB",
     "Wales": "GB",
@@ -122,6 +141,43 @@ COUNTRY_REGION_MAP: Dict[str, str] = {
 # Used for dissolved states (Soviet Union), composers with null MusicBrainz area,
 # and expatriates whose MusicBrainz area is where they settled, not their nationality.
 COUNTRY_COMPOSER_MAP: Dict[str, str] = {
+    # Soviet Union / 'Europe' areas (2026-11 dump)
+    "6d433650-e73c-4fd7-a201-4ab41c623219": "RU",  # Jurowski, Vladimir
+    "2c07fce9-7a26-4516-93a2-af5f28774621": "RU",  # Khachaturian, Karen
+    "ee0e4459-130e-47f5-86b3-ebe0175c0862": "AM",  # Kushnaryov, Khristofor
+    "9ba6db8c-9385-4eae-bcb2-ac5f3dae733f": "RU",  # Lourié, Arthur Vincent
+    "3b37ac19-18bc-4a8e-9087-2d1f72fbd481": "RU",  # Polovinkin, Leonid
+    "c79358f3-246d-4606-b3d0-6e9aa83bc7c9": "RU",  # Protopopov, Sergei
+    "e7eb6e3d-540a-48cf-8e45-e853f77ae85a": "RU",  # Shaporin, Yuri
+    "a4966aba-9075-466e-94c7-2470f6cdd9d0": "RU",  # Shebalin, Vissarion
+    "78cb49b3-b465-4372-b8a5-c1179fde2edf": "GE",  # Tsintsadze, Sulkhan
+    "d26d92a1-1402-45bc-8e9e-ddab1e207c51": "RU",  # Volkonsky, Andrei
+    "75ee71db-71c0-42fd-a814-c5c9e3eab5cf": "CH",  # Du Puy, Édouard (area 'Europe')
+    "f59726f4-a4e0-4667-98ca-db40a242ebc3": "SE",  # Maros, Miklós (area 'Europe')
+    "92eb2552-7e5c-4dd5-99d3-22a8a92084d2": "US",  # Ming Tsao (area 'Europe')
+    # No area in MusicBrainz (2026-11 dump)
+    "4c8a01d4-73a8-4b43-be37-8367b830e438": "IR",  # Babaiee, Pedram
+    "b0622caf-9ff1-46f9-8118-dc18338acdd8": "RU",  # Bagri, Yuri (unverified)
+    "fdddf412-1cab-40f9-9779-f88cce70f5d6": "CU",  # Castellanos, Tania
+    "391ae460-914c-4dd1-b6e1-060597540d0a": "US",  # Chajes, Julius
+    "e25b645d-f192-4a10-b18d-80d739fdbc3d": "GB",  # Clements, John (unverified)
+    "4f64ef6d-cfab-49b2-882b-f0b25d626f17": "AT",  # Dubez, Johann
+    "6c9de565-ed48-4960-8780-1340a8ccd84d": "US",  # Freeman, Alex
+    "8bfca7e7-3421-4285-9efb-d682fc27a429": "US",  # Goodman, Todd (unverified)
+    "751ad8e1-6fca-4218-ab46-300b4dd04139": "RU",  # Isserlis, Julius
+    "172aff28-8814-46e7-9316-a36c47f94449": "IT",  # Lenzi, Carlo
+    "52f19bc1-3944-4351-9bf0-7a477c67e59d": "GB",  # Matteis, Nicola Jr
+    "96bcce53-41c3-4067-9572-a2bb293550d5": "US",  # Morse, Robert Gorham (unverified)
+    "3d1e7ad7-08d7-489d-b042-5027ed4d81b7": "RU",  # Obukhov, Nikolai
+    "e4fb7213-500a-4cde-b850-9a1f507973a8": "RU",  # Pavlistcheff, Nicolas
+    "52a54a1c-814f-4ccf-891d-4b3a88b04436": "UA",  # Polupayenko, Mikhail
+    "5afd66e1-7ae5-449a-890a-ed9054013ba8": "IR",  # Safaian, Arash
+    "408a175e-c646-4bbb-bfeb-dc02315fafde": "IT",  # Sales, Pietro Pompeo
+    "7e6ccf5f-6e51-4a9a-81cc-a48fe5c08b52": "DE",  # Simrock, Heinrich
+    "195e6543-9c23-4deb-a959-7c14dbd0dac7": "DE",  # Tod, Eduard Adolf
+    "e9929b03-fab0-47a9-b2c9-66e7f209c1a4": "US",  # Worrall, Henry
+    "a12bfe28-8700-42ff-a6d2-5a24f99bf019": "DK",  # Zielche, Hans Hinrich
+    "14879f33-ca30-400a-9ca6-053fe43a4d77": "MK",  # Zografski, Tomislav
     # Soviet Union
     "c74a60bb-7f8b-4d73-90d0-c993861b8779": "AM",  # Babajanian, Arno
     "9654ff1f-1d6d-4673-973e-a4b42c1e8469": "RU",  # Blumenfeld, Felix
