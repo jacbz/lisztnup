@@ -526,6 +526,8 @@ excluded_works:
   '8d1b1b66-2c64-3111-933e-b358570abfaa': 'The Morrow'  # Nyman, Michael
   '4afcf58f-3907-4b09-a77d-ef53bf9a5022': 'Time Lapse'  # Nyman, Michael - film cue (A Zed & Two Noughts)
   '4549bef1-de98-46ee-b5cb-86e3a2fbbd9e': 'Don Carlos'  # Verdi - French original; the Italian Don Carlo (d83f0a23) is the standard entry
+  '92136bd3-6900-4c10-b18e-be10e12fa312': 'Fontana Mix'  # Cage - tape work (maintainer: tape works are out)
+  '920c9e01-23f6-40f6-ad4d-79c5e9c86130': 'Williams Mix'  # Cage - tape work (maintainer: tape works are out)
   '6e55f3ae-db68-49ee-9457-184fa0c4f1d7': 'Valzer (Parlami di me)'  # Rota, Nino - La dolce vita film cue (MB: part of medley 'La Dolce Vita Suite')
   # --- audit 2026-11: popular song (Neapolitan canzoni / Schlager rule) ---
   '300dc2e7-fd2c-48c5-bbdc-29553afa56da': 'La paloma'  # Iradier, Sebastián
@@ -935,6 +937,25 @@ deezer_overrides:
 # --- Manual Classification Overrides ---
 # Manually force a work into a specific type category.
 manual_classification_overrides:
+  # --- two pianos / piano four hands are chamber (maintainer decision 2026-11) ---
+  '3f545326-e3e8-4090-a60b-4e3f650bea29': chamber  # 3 Marches for Piano 4 Hands, op. 45
+  '9af0443a-c4c6-3841-acd1-99e75a60e01a': chamber  # 6 Variations for 2 Pianos in D major on “Ich denke dein”, WoO 74
+  '900f0a97-3ede-3700-8788-32fc32332d00': chamber  # 8 Variations for 2 Pianos in C major on a theme by Count Waldstein, WoO 67
+  '089de324-4b96-323f-830f-23597b45a31f': chamber  # Concertino for Two Pianos in A minor, op. 94
+  'd5837f20-6803-4b59-8ca0-4db3059a46b5': chamber  # Hungarian Dances for piano, 4 hands, WoO 1
+  '714609cd-9139-4e1c-86eb-b25be40fc119': chamber  # Piano Sonata in D major for Four Hands, op. 6
+  '039bc553-f984-46e4-95bd-d436e1524a1f': chamber  # Rondo in C major for two pianos, op. 73
+  'ed06d969-984d-445d-9fd6-4e971b1effa2': chamber  # Rondo in D Major for piano four-hands, op. 138, D. 608
+  '33663e49-63bd-48fd-9c8d-af7e96af9955': chamber  # Sonata for Piano Four Hands
+  '588ccbab-36a2-4186-88e8-324a68cb077d': chamber  # Sonata for Piano with 4 Hands in B-flat major, K. 186c/358
+  'c2a9a0fc-ff3d-4447-a16c-de54f940ffab': chamber  # Sonata for Piano with 4 Hands in C major, K. 19d/deest
+  'a0faa463-2708-46b3-8c68-77ff4aa18a15': chamber  # Sonata for Piano with 4 Hands in C major, K. 521
+  '6ed3d39e-6c8b-4636-86fa-e3ae53ee985f': chamber  # Sonata for Piano with 4 Hands in D major, K. 123a/381
+  '968c2003-bfda-4880-b90b-5e91efd8ac1f': chamber  # Sonata for Piano with 4 Hands in F major, K. 497
+  '08dd1405-f57e-4f0f-86af-e8f767b041aa': chamber  # Sonate pour piano à quatre mains, FP 8
+  'a12bcaf3-1a4c-41d8-b14e-b955ce6c5a8b': chamber  # Tarantella for Two Pianos from The Gadfly
+  '1749c554-2c59-49ac-8ed9-f96a1662fce9': chamber  # Variations and Coda in G for Piano Four-Hands
+  '84e07993-6fb4-4d1c-ba9e-43125795cb73': chamber  # Variations on an Original Theme for Piano four-hands in A-flat major, op. 35, D. 813
   # Arensky, Anton
   '90f90163-3db1-408b-abf6-b524ae8930b0': concerto  # Fantasia on Russian Folksongs, op. 48 (was vocal)
   # Arne, Thomas
@@ -960,7 +981,6 @@ manual_classification_overrides:
   # Beethoven, Ludwig van
   '76486bff-1b97-3800-a1e8-757d83983858': piano  # 12 Variations for Piano in A major on a Russian Dance from Paul Wranit (was ballet)
   '2f0319c0-5833-3099-8a94-ba3f6352aaff': piano  # 12 Variations for Piano in C major on the "Menuett à la Viganò" from J (was ballet)
-  '9af0443a-c4c6-3841-acd1-99e75a60e01a': piano  # 6 Variations for 2 Pianos in D major on “Ich denke dein”, WoO 74 (was chamber)
   '89b184ed-a821-32ec-86da-0db2a3dbc132': vocal  # Musical joke "Graf, liebster Graf, liebstes Schaf", WoO 101 (was other)
   '875d1660-2428-3fe6-9aee-021f8981277e': piano  # Rondo in A major, WoO 49: Allegretto (was chamber)
   'ac228275-d45d-3ee3-9056-9d6a373da5f9': piano  # Rondo in C major, WoO 48: Allegretto (was chamber)
@@ -1041,7 +1061,6 @@ manual_classification_overrides:
   'c1cb520a-5d28-39d8-b6dd-e71ea5275b07': piano  # Bacchanale (was other)
   '98f89f81-cc2b-3bbf-bc19-83860f1ceb48': piano  # Cheap Imitation (was other)
   'b13e0d3b-5fcf-3a19-8989-72c378bdce16': piano  # Daughters of the Lonesome Isle (was other)
-  '92136bd3-6900-4c10-b18e-be10e12fa312': other  # Fontana Mix (was orchestral)
   '90f415ef-8827-4c58-88f1-ec2938c18d47': piano  # In the Name of the Holocaust (was other)
   '54be5a6d-6f0b-3235-a336-1a0ebf3e420a': piano  # Mysterious Adventure (was other)
   'd2e15531-9ac1-3139-b6f2-25b660e2e31d': piano  # Our Spring Will Come (was other)
@@ -1051,7 +1070,6 @@ manual_classification_overrides:
   'e928e6e7-a89d-4058-8c0a-ac739ff00cf7': piano  # The Perilous Night (was other)
   '7d0e0ff2-496d-3fcb-ae35-eb075ac03eb0': piano  # The Unavailable Memory Of (was other)
   'cab4c0a5-ac31-33b9-a7a0-ade4dd92e2cb': piano  # Tossed as It Is Untroubled (Meditation) (was other)
-  '920c9e01-23f6-40f6-ad4d-79c5e9c86130': other  # Williams Mix (was orchestral)
   # Caplet, André
   'c9039019-e5f0-4ec7-9643-7d1b389f0724': chamber  # Conte fantastique (was other)
   'e624b1e8-1773-4cbc-8fc8-8f421ab72619': solo  # Divertissements (was other)
@@ -1383,7 +1401,6 @@ manual_classification_overrides:
   '7ab4a0cc-3564-4030-afe5-3d0bc306f029': piano  # 3 Romanzen, op. 21 (was chamber)
   'ed145ec4-760a-426b-bd50-2d1f58bf4228': piano  # Drei Fugen über Themen von J. S. Bach (was other)
   # Shostakovich, Dmitri
-  'a12bcaf3-1a4c-41d8-b14e-b955ce6c5a8b': piano  # Tarantella for Two Pianos from The Gadfly (was orchestral)
   # Sibelius, Jean
   '4854ef46-a817-4b4d-913d-e2bb6f7a2bd6': piano  # 3 Pieces, op. 96 (was vocal)
   '9ba23eb8-8fbd-4b69-8565-ea2ba18a7731': vocal  # Arioso, op. 3 (was piano)
@@ -1967,11 +1984,6 @@ manual_classification_overrides:
   # Vieuxtemps, Henri
   '9243fde6-d824-3a4f-a0a2-6f6322446dcd': concerto  # Souvenir d’Amérique, op. 17 "Yankee Doodle" (was other)
   # Villa‐Lobos, Heitor
-  '6e00461c-3b29-40c4-b26b-a82760945b67': orchestral  # Bachianas Brasileiras nº 2, W247 (was chamber) - per-gid like 0a746adc; the Bachianas->chamber rule is binding, maintainer to confirm
-  '151f329a-b3d9-4a37-a864-ae2be70dff4c': concerto  # Bachianas Brasileiras nº 3, W388 (was chamber) - per-gid like 0a746adc; the Bachianas->chamber rule is binding, maintainer to confirm
-  'ef542363-ed5c-4179-ade0-a14b0d8587bc': orchestral  # Bachianas Brasileiras nº 7, W432 (was chamber) - per-gid like 0a746adc; the Bachianas->chamber rule is binding, maintainer to confirm
-  'ce2bc419-b4ed-4071-844d-0ca7697cf26a': orchestral  # Bachianas Brasileiras nº 8, W444 (was chamber) - per-gid like 0a746adc; the Bachianas->chamber rule is binding, maintainer to confirm
-  '214619de-3c35-4d4a-84a5-188fd5067e80': orchestral  # Bachianas Brasileiras nº 9, W449 (was chamber) - per-gid like 0a746adc; the Bachianas->chamber rule is binding, maintainer to confirm
   '5eba6394-64d8-4587-8a88-5a353f84d3f9': piano  # Choros nº 2, W198: MB 'for piano' (was chamber); keeps its piano track out of the flute/clarinet W197 entry on version merge [round-2 review]
   'c4adaf81-e2b4-40f3-8e35-d27e93cc09ed': chamber  # Distribuição de flores, W381 (was other)
   # Vinci, Leonardo
@@ -2046,7 +2058,6 @@ manual_classification_overrides:
   '2ca60edf-29cc-383f-934c-b6bfac35588c': solo  # Neusidler - Ein newes Lautenbüchlein mit vil schonen Liedern: Welscher Tanz Wascha (was vocal)
   '0abd2cbe-e4f8-4801-977b-c2b07437fefe': solo  # Piccinini - Aria di Saravanda in varie partite (was vocal)
   '7f786bb9-2323-4181-851a-ab41e85469e6': solo  # Piccinini - Partite variate sopra la folia aria Romanesca (was vocal)
-  '089de324-4b96-323f-830f-23597b45a31f': piano  # Shostakovich - Concertino for Two Pianos in A minor, op. 94 (was concerto)
   'ffe5b9fd-61be-4ff9-8993-61ca89c7ae20': piano  # Telemann - 36 Fantasias for harpsichord, TWV 33 (was solo)
   '3fd31049-c8e3-42e8-83d7-dd61d4472c5b': concerto  # Stravinsky - Capriccio for Piano and Orchestra (was orchestral)
   '2dc6a56e-63e8-4f22-99b2-70306e1c2d21': chamber  # Stravinsky - Concerto for Two Solo Pianos (was concerto)
