@@ -4,7 +4,7 @@
 
 **Liszt'n Up!** is a Hitster-inspired classical music guessing game for local multiplayer on a tablet. Players listen to 30-second Deezer previews of classical music and guess composer, work, era, decade, or musical form. Four game modes with different mechanics.
 
-**Dataset**: ~10,500 works from ~900 composers (MusicBrainz), ~27,000 playable tracks (Deezer previews).
+**Dataset**: ~11,900 works from ~1,000 composers (MusicBrainz), ~31,000 playable tracks (Deezer previews).
 
 ## Game Modes
 
