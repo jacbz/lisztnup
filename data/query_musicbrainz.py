@@ -705,7 +705,8 @@ def print_statistics(final_data, stats):
 def main(composer_gids=None, output_filename="musicbrainz.json"):
     # Configure logging
     log.setLevel(logging.DEBUG)
-    _fh = logging.FileHandler("query_musicbrainz.log", mode="w", encoding="utf-8")
+    log_filename = "query_musicbrainz.log" if output_filename == "musicbrainz.json" else output_filename + ".log"
+    _fh = logging.FileHandler(log_filename, mode="w", encoding="utf-8")
     _fh.setFormatter(logging.Formatter("%(message)s"))
     log.addHandler(_fh)
 
