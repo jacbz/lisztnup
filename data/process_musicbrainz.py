@@ -111,6 +111,9 @@ COUNTRY_REGION_MAP: Dict[str, str] = {
     "South Korea": "KR",
     "Russia": "RU",
     "Québec": "CA",
+    "East Germany": "DE",
+    "Hertfordshire": "GB",
+    "Sittard-Geleen": "NL",
 }
 
 # Per-composer country overrides by full GID (alpha-2).
