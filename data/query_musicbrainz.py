@@ -228,6 +228,23 @@ FORBIDDEN_ARTIST_COMMENT_RE = re.compile(
 # of another work in the output (the other entry goes to excluded_works in processing instead)
 DUPLICATE_EXCEPTIONS = {
     12634144: "Verdi - Don Carlo (the Italian version is the one mostly performed and recorded)",
+    12466632: "Albéniz - Rapsodia española (orch. Enescu): the piano original dies at the WSS floor",
+    12483840: "Bach - Kantate BWV 18 umbrella (catch-all for 18.1/18.2, which are skipped)",
+    12732952: "Bach - Kantate BWV 21 umbrella (catch-all for 21.1-21.3)",
+    12747447: "Bach - Kantate BWV 58 umbrella (catch-all for 58.2)",
+    6841833: "Bach - Musical Offering: Ricercar a 6 (orch. Webern), standard concert version",
+    12561392: "Bizet - Carmen Suite no. 1 (Guiraud), based-on suite",
+    12561393: "Bizet - Carmen Suite no. 2 (Guiraud), based-on suite",
+    13588357: "Borodin - Petite Suite (orch. Glazunov)",
+    12620844: "Brahms - Hungarian Dances 17-21 (orch. Dvořák)",
+    12620843: "Brahms - Hungarian Dances (orch. Parlow)",
+    12573551: "Brahms - Piano Quartet no. 1 (orch. Schoenberg)",
+    7936334: "Debussy - Pour le piano: Sarabande (orch. Ravel)",
+    13341025: "Donizetti - Il duca d'Alba (Le duc d'Albe has no recordings)",
+    12661963: "Flotow - Martha: 'T'ho raggiunta' (translation partner has 0 recordings)",
+    12735386: "Gluck - Alceste Wq. 44 (French version)",
+    504191: "Grieg - Lyric Suite op. 54 (orch. Seidl/Grieg)",
+    12696863: "Shostakovich - Chamber Symphony op. 110a (orch. Barshai)",
 }
 
 GET_TOP_LEVEL_WORKS_SQL = r"""
