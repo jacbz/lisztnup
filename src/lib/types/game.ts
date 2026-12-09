@@ -10,6 +10,9 @@ export type GameState = 'loading' | 'home' | 'settings' | 'game';
 
 export const TIMELINE_TARGET_OPTIONS = [6, 10, 15] as const;
 
+/** Classic/Buzzer: selectable game lengths in rounds. */
+export const NUMBER_OF_TRACKS_OPTIONS = [10, 20, 30] as const;
+
 export type PlayerEdge = 'bottom' | 'left' | 'top' | 'right';
 
 /**

@@ -55,7 +55,7 @@ Loading → Home → [Mode Selection → Player Setup] → Game → End Game
 ```
 
 1. **Loading**: Preload shell assets (fonts, icons, sound effects) with a quiet progress bar while starting the catalog fetch.
-2. **Home**: Continue streaming 2.5MB `lisztnup.json` behind a delayed loading card; Start Game, library, and tracklist counts wait on catalog readiness. Select mode, configure tracklist, change locale, and import shared tracklists via `addTracklist`.
+2. **Home**: Continue streaming 2.5MB `lisztnup.json` behind a delayed loading card; Start Game, library, and tracklist counts wait on catalog readiness. Select mode, configure tracklist, change locale, import shared tracklists via `addTracklist`, and apply setup links (see User-Facing Features).
 3. **Setup**: Player names/colors/order (Timeline/Classic/Buzzer). Bingo shows QR code for `/bingo` route.
 4. **Game Start**: Create `TracklistGenerator`, filter data, sample first track. Apply track length + volume settings.
 5. **Round Flow**: Mode-specific (see above). All modes use `GameScreen` for shared infrastructure.
@@ -127,3 +127,4 @@ Each part includes up to 5 Deezer IDs (max ceil(n/2) of available recordings) fo
 - **Feedback**: Multiple entry points (homepage FAB, about popup, end game, app footer) → `FeedbackPopup` → `POST /api/game/feedback`.
 - **Search**: `SearchPopup` opens external search across 12 providers (Google, YouTube, Spotify, Apple Music, IDAGIO, Amazon, Tidal, Deezer, Wikipedia, IMSLP, PrestoMusic, MusicBrainz) for composer + work.
 - **Library browser**: `LibraryViewer` with cloud view (composer word cloud), composer view, and table view. Category filter chips, country/gender filters on cloud.
+- **Setup links**: Query params preconfigure Home, e.g. `/?mode=timeline&tracklist=baroque&target=10`. Keys: `mode`, `tracklist` (preset or custom id), `target` (6/10/15), `tracks` (10/20/30), `length` (5–30s), `scoring` (on/off), `players` (comma-separated names, max 10). Applied over saved settings (and persisted), invalid values ignored, then stripped from the URL. `addTracklist` also selects the imported tracklist unless `tracklist` is given. Parser: `utils/launchParams.ts`.

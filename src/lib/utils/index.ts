@@ -8,3 +8,4 @@ export * from './fontLoader';
 export * from './uuid';
 export * from './dailyChallenge';
 export * from './date';
+export * from './launchParams';

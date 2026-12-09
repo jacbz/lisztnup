@@ -30,7 +30,7 @@
 		TimelineReplayLog,
 		TimelineReplayTurn
 	} from '$lib/types';
-	import { TIMELINE_TARGET_OPTIONS } from '$lib/types';
+	import { NUMBER_OF_TRACKS_OPTIONS, TIMELINE_TARGET_OPTIONS } from '$lib/types';
 	import {
 		DEFAULT_TRACKLISTS,
 		tracklistDisplayName,
@@ -1059,7 +1059,7 @@
 							>
 							<NumberSelector
 								value={localSettings.numberOfTracks}
-								options={[10, 20, 30]}
+								options={NUMBER_OF_TRACKS_OPTIONS}
 								onChange={handleNumberOfTracksChange}
 							/>
 						</div>
