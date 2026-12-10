@@ -338,7 +338,7 @@
 | `727783b1` | Debussy – Deux danses pour Harpe et Orchestre, L. 103, CD 113 | * Danse sacrée | 1904 |
 | `089505e0` | Debussy – Douze Études, pour piano, L. 136, CD 143 | * XI. Pour les arpèges composés | 1915 |
 | `a418831e` | Debussy – Estampes, L. 100, CD 108 | * III. Jardins sous la pluie. Net et vif | 1903 |
-| `9eec5902` | Debussy – Images pour orchestre, L. 122, CD 118 | * Images pour orchestre, L 122: IIc. Ibéria - Le Matin d'un jour de fête | 1905‑1912 |
+| `9eec5902` | Debussy – Images pour orchestre, L. 122, CD 118 | * IIc. Ibéria - Le Matin d'un jour de fête | 1905‑1912 |
 | `0b5def1a` | Debussy – Images, Livre 1, L. 110, CD 105 | * Images, Book I: 1. Reflets dans l’eau | 1901‑1905 |
 | `732c6498` | Debussy – Images, Livre 2, L. 111, CD 120 | * Images, Book II: 3. Poissons d’or | 1907 |
 | `2fa50190` | Debussy – Jeux, L. 126, CD 133 | * Jeux, L. 126, CD 133 | 1912‑1913 |
@@ -461,7 +461,7 @@
 | `0c2f8487` | Haydn – Trumpet Concerto in E-flat major | * Konzert für Trompete und Orchester Es-Dur, Hob. VIIe:1: III. Allegro | 1796 |
 | `085103a5` | Holst – 3 Hymns for the English Hymnal | * In the Bleak Midwinter | 1904‑1905 |
 | `439c1605` | Holst – The Planets, op. 32 | * IV. Jupiter, the Bringer of Jollity | 1914‑1916 |
-| `fc89d2b2` | Humperdinck – Hänsel und Gretel | * Hänsel und Gretel: Vorspiel (Overture) | 1891‑1892 |
+| `fc89d2b2` | Humperdinck – Hänsel und Gretel | * Vorspiel (Overture) | 1891‑1892 |
 | `b9c55462` | Janáček – Sinfonietta | * IV. Allegretto (The Street) | 1926 |
 | `19dd75a1` | Janáček – Sonata for Violin & Piano, JW VII/7 | * I. Con moto | 1914 |
 | `ed491125` | Janáček – String Quartet no. 1, JW VII/8 “Kreutzer Sonata” | * String Quartet no. 1: I. Adagio – Con moto | 1923 |
@@ -508,7 +508,7 @@
 | `adcdc472` | Mahler – Symphony no. 5 | * Symphony no. 5 in C-sharp minor: IV. Adagietto. Sehr langsam | 1901‑1902 |
 | `f693fd6d` | Mahler – Symphony no. 6 in A minor | * Symphonie Nr. 6 in a-Moll: I. Allegro energico, ma non troppo. Heftig, aber markig | 1903‑1904 |
 | `9f866c9a` | Mahler – Symphony no. 7 in E minor “Lied der Nacht” | * I. Langsam – Allegro risoluto, ma non troppo | 1904‑1905 |
-| `e0cc93c7` | Mahler – Symphony no. 8 “Symphony of a Thousand” | * Symphony no. 8 in E-flat major “Symphony of a Thousand”: Part II. Closing Scene from Goethe's Faust: a. Poco adagio | 1906‑1907 |
+| `e0cc93c7` | Mahler – Symphony no. 8 “Symphony of a Thousand” | * Part II. Closing Scene from Goethe's Faust: a. Poco adagio | 1906‑1907 |
 | `0d459ba8` | Mahler – Symphony no. 9 in D major | * IV. Adagio. Sehr langsam und noch zurückhaltend | 1908‑1909 |
 | `14514e77` | Mahler – The Song of the Earth | * I. Drinking Song of Earth’s Sorrows | 1908‑1909 |
 | `529756c0` | Marcello – Concerto for Oboe and Strings in D minor | * II. Adagio | ? |
@@ -919,7 +919,7 @@
 | `6237af8b` | Strauss – Wine, Woman and Song | * Wine, Woman and Song | 1869 |
 | `54dacada` | Stravinsky – Le Sacre du printemps | * II. Le Sacrifice: VI. Danse sacrale (L’Élue) | 1911‑1913 |
 | `57deae1f` | Stravinsky – Pétrouchka | * Tableau II. Chez Pétrouchka | 1911 |
-| `2fbaaf2d` | Stravinsky – The Firebird | * The Firebird: Act I, no. 14: Disappearance of Kastchei’s Palace and Magical Creations, Return to Life of the Petrified Knights, General Rejoicing | 1909‑1910 |
+| `2fbaaf2d` | Stravinsky – The Firebird | * Act I, no. 14: Disappearance of Kastchei’s Palace and Magical Creations, Return to Life of the Petrified Knights, General Rejoicing | 1909‑1910 |
 | `77b37e65` | Suppè – Light Cavalry | * Overture | 1866 |
 | `c54bedea` | Suppè – Poet and Peasant | * Overture | 1846 |
 | `02684d90` | Suppè – The Beautiful Galatea | * Overture | 1865 |
@@ -985,16 +985,16 @@
 | `161dd98a` | Vivaldi – L’estro armonico, op. 3 | * Concerto in A minor for Two Violins, Cello and Strings, op. 3 no. 8, RV 522, “Con due Violini obligati”: II. Larghetto e spiritoso | 1711 |
 | `829f0907` | Vivaldi – L'Oracolo in Messenia | * L'Oracolo in Messenia | ? |
 | `45798fca` | Wagner – Das Rheingold, WWV 86A | * Das Rheingold: Scene II | 1854‑1856 |
-| `4d644732` | Wagner – Die Meistersinger von Nürnberg, WWV 96 | * Die Meistersinger von Nürnberg, WWV 96: Vorspiel | 1863‑1867 |
+| `4d644732` | Wagner – Die Meistersinger von Nürnberg, WWV 96 | * Vorspiel | 1863‑1867 |
 | `a87e8996` | Wagner – Die Walküre, WWV 86B | * The Valkyrie: Ride of the Valkyries | 1854‑1856 |
-| `c906f057` | Wagner – Götterdämmerung, WWV 86D | * Excerpt from Götterdämmerung, WWV 86D: Akt III, Scene II. Trauermusik beim Tode Siegfrieds | 1869‑1874 |
-| `1d774427` | Wagner – Lohengrin, WWV 75 | * Lohengrin: Act III, Scene I. Bridal Chorus (Choir) | 1846‑1848 |
+| `c906f057` | Wagner – Götterdämmerung, WWV 86D | * Akt III, Scene II. Trauermusik beim Tode Siegfrieds | 1869‑1874 |
+| `1d774427` | Wagner – Lohengrin, WWV 75 | * Act III, Scene I. Bridal Chorus (Choir) | 1846‑1848 |
 | `98434ad8` | Wagner – Parsifal, WWV 111 | * I. Aufzug, Vorspiel | 1877‑1882 |
 | `b7db99d4` | Wagner – Siegfried Idyll, WWV 103 | * Siegfried Idyll, WWV 103 | 1870 |
-| `fcf065d9` | Wagner – Siegfried, WWV 86C | * Siegfried: Waldweben | 1854‑1856 |
-| `9b1bd955` | Wagner – Tannhäuser und der Sängerkrieg auf Wartburg, WWV 70 | * Tannhäuser und der Sängerkrieg auf Wartburg, WWV 70: Ouvertüre | 1843‑1845 |
+| `fcf065d9` | Wagner – Siegfried, WWV 86C | * Waldweben | 1854‑1856 |
+| `9b1bd955` | Wagner – Tannhäuser und der Sängerkrieg auf Wartburg, WWV 70 | * Ouvertüre | 1843‑1845 |
 | `561be908` | Wagner – The Flying Dutchman | * The Flying Dutchman: Overture | 1840‑1841 |
-| `ae217ba8` | Wagner – Tristan und Isolde, WWV 90 | * Excerpt from Tristan und Isolde, WWV 90: Akt III, Szene III. Liebestod. “Mild und leise wie er lächelt” | 1857‑1859 |
+| `ae217ba8` | Wagner – Tristan und Isolde, WWV 90 | * Akt III, Szene III. Liebestod. “Mild und leise wie er lächelt” | 1857‑1859 |
 | `c9f9f244` | Waldteufel – The Skaters, op. 183 | * The Skaters, op. 183 | 1882 |
 | `567bd986` | Walton – Crown Imperial | * Crown Imperial | 1937 |
 | `57fa5a14` | Weber – Der Freischütz | * Ouvertüre | 1817‑1821 |
