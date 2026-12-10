@@ -1203,6 +1203,53 @@ def print_statistics(final_data, stats):
     print("\n" + "=" * 80 + "\n")
 
 
+# Every alias of the given artists or works. Order: localized aliases by locale, then those without one;
+# within a locale the primary alias first, then typed aliases before untyped, "Artist name"/"Work name" (type 1) first.
+GET_ALIASES_SQL = """
+SELECT e.gid::text, e.name AS mb_name, a.name, a.locale, t.name AS type, a.primary_for_locale
+FROM musicbrainz.{entity} AS e
+LEFT JOIN musicbrainz.{entity}_alias AS a ON a.{entity} = e.id
+LEFT JOIN musicbrainz.{entity}_alias_type AS t ON t.id = a.type
+WHERE e.gid = ANY(%s::uuid[])
+ORDER BY e.gid, a.locale IS NULL, a.locale, a.primary_for_locale DESC, a.type IS NULL, a.type = 1 DESC, a.id
+"""
+
+
+def attach_names(cursor, final_data):
+    """Adds the MusicBrainz name, localized names and all aliases to every composer and work (with subworks).
+
+    mb_name: the entity's own MusicBrainz name. names: locale (as ja-JP, not ja_JP) -> its preferred alias (primary first).
+    aliases: every alias as {name, locale, type, primary}.
+    """
+    works = []
+
+    def collect(work_list):
+        for w in work_list:
+            works.append(w)
+            collect(w["subworks"])
+
+    for c in final_data:
+        collect(c["works"])
+
+    for entity, items in (("artist", final_data), ("work", works)):
+        found = {}
+        cursor.execute(GET_ALIASES_SQL.format(entity=entity), (sorted({i["gid"] for i in items}),))
+        for gid, mb_name, name, locale, alias_type, primary in cursor.fetchall():
+            locale = locale.replace("_", "-") if locale else locale  # BCP 47 style: ja_JP -> ja-JP
+            entry = found.setdefault(gid, {"mb_name": mb_name, "names": {}, "aliases": []})
+            alias_key = (name, locale, alias_type, primary)
+            if name is None or alias_key in entry.setdefault("seen", set()):
+                continue
+            entry["seen"].add(alias_key)
+            entry["aliases"].append({"name": name, "locale": locale, "type": alias_type, "primary": bool(primary)})
+            if locale:
+                entry["names"].setdefault(locale, name)
+        for item in items:
+            entry = found.get(item["gid"], {"mb_name": None, "names": {}, "aliases": []})
+            item.update(mb_name=entry["mb_name"], names=dict(entry["names"]), aliases=list(entry["aliases"]))
+        log.info("NAMES | %d %ss, %d with localized names", len(items), entity, sum(1 for i in items if i["names"]))
+
+
 def main(composer_gids=None, output_filename="musicbrainz.json"):
     # Configure logging
     log.setLevel(logging.DEBUG)
@@ -1471,7 +1518,9 @@ def main(composer_gids=None, output_filename="musicbrainz.json"):
         final_data = sorted(
             [c for c in composers.values() if c["works"]], key=lambda c: c["name"]
         )
-        
+        print("Attaching MusicBrainz names and aliases...")
+        attach_names(cursor, final_data)
+
         
         log.info("\n" + "=" * 60)
         log.info("STAGE 4: Writing output")

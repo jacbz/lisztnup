@@ -80,6 +80,13 @@ DYNAMIC_PART_SCORE_FILTER = {
 MIN_PARTS_KEPT = 3              # The top N parts of a work always pass the dynamic filter...
 MIN_PARTS_KEPT_FLOOR = 50.0     # ...as long as their part score is at least this.
 
+# --- Part Name Formatting ---
+# Work-name prefixes are stripped from part names all-or-nothing per work, except that parts
+# that don't carry the prefix (up to PART_RENAME_MAX_BLOCKER_SHARE of the parts, at least one) may
+# keep their name in a work with at least PART_RENAME_MIN_PARTS_FOR_EXCEPTION parts.
+PART_RENAME_MAX_BLOCKER_SHARE = 0.3
+PART_RENAME_MIN_PARTS_FOR_EXCEPTION = 3
+
 # --- Work Type Transformation Rules ---
 TYPE_MAPPING = {
     "Aria": "vocal", "Song": "vocal", "Song-cycle": "vocal", "Madrigal": "vocal",
@@ -219,6 +226,8 @@ def _normalize_punctuation(text: str) -> str:
         .replace("\u201C", '"')   # \u201c LEFT DOUBLE QUOTATION MARK
         .replace("\u201D", '"')   # \u201d RIGHT DOUBLE QUOTATION MARK
         .replace("\u201E", '"')   # \u201e DOUBLE LOW-9 QUOTATION MARK
+        .replace("\u2010", "-")   # \u2010 HYPHEN
+        .replace("\u2011", "-")   # \u2011 NON-BREAKING HYPHEN
     )
 
 
@@ -1511,6 +1520,24 @@ class MusicbrainzProcessor:
                 if prefix:
                     candidates = [(p, p.name[len(prefix) + 2:].strip()) for p in work.parts]
                     all_renamed = all(new_name for _, new_name in candidates)
+            if not all_renamed and any(new_name != p.name for p, new_name in candidates):
+                # Parts blocking an otherwise working rename may carry a short form of the work name
+                candidates = [
+                    (p, new_name if new_name != p.name else self._strip_short_form_prefix(p.name, work.name))
+                    for p, new_name in candidates
+                ]
+                all_renamed = all(new_name != p.name for p, new_name in candidates)
+            blockers = [p for p, new_name in candidates if new_name == p.name]
+            max_blockers = max(1, int(len(work.parts) * PART_RENAME_MAX_BLOCKER_SHARE))
+            if (not all_renamed and len(blockers) <= max_blockers
+                    and len(work.parts) >= PART_RENAME_MIN_PARTS_FOR_EXCEPTION):
+                # A few differently titled parts (another language, a nickname like "Easter Hymn")
+                # keep their names instead of blocking the rename of all their siblings
+                for part in blockers:
+                    log.debug("PART RENAME SKIPPED (lone exception) | %s (%s) | part '%s' unchanged",
+                              work.name, work.gid, part.name)
+                candidates = [(p, new_name) for p, new_name in candidates if new_name != p.name]
+                all_renamed = True
             if not all_renamed:
                 # Log which parts blocked the rename
                 for part, new_name in candidates:
@@ -1532,6 +1559,28 @@ class MusicbrainzProcessor:
 
         log.info("Part names formatted: %d parts renamed across all works", renamed_count)
         self.stats["parts_renamed"] = renamed_count
+
+    @staticmethod
+    def _strip_short_form_prefix(part_name: str, work_name: str) -> str:
+        """Strips a shortened or variant form of the work name before the first colon.
+
+        Only for parts that blocked an otherwise working rename: "Fidelio: ..." under
+        "Fidelio, op. 72", "Orfeo ed Euridice, Wq.30: ..." under "Orfeo ed Euridice, Wq. 30",
+        "Semele, oratorio, HWV 58: ..." under "Semele, HWV 58".
+        """
+        head, sep, rest = part_name.partition(": ")
+        if not sep or not rest.strip():
+            return part_name
+        compact_head = re.sub(r"\s+", "", _normalize_punctuation(head)).lower()
+        compact_work = re.sub(r"\s+", "", _normalize_punctuation(work_name)).lower()
+        is_short_form = (
+            len(compact_head) >= 4
+            and compact_work.startswith(compact_head)
+            and (len(compact_work) == len(compact_head) or compact_work[len(compact_head)] in ",:(")
+        )
+        if is_short_form or _are_titles_similar(work_name, head):
+            return rest.strip()
+        return part_name
 
     @staticmethod
     def _format_single_part_name(
