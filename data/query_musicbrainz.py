@@ -510,7 +510,7 @@ eligible_works AS (
        LIMIT 1),
       w.name
     ) ~* '^[A-Za-zÀ-ÿŒ0-9"“„‘'']' -- Work name must start with letter, number, or quote
-    AND COALESCE(w.type, 17) NOT IN(19, 20, 21, 22, 23, 25, 26, 28, 29)
+    AND COALESCE(w.type, 17) NOT IN(21, 22, 23, 25, 26, 28, 29) -- Zarzuela (19) and Étude (20) are kept
     AND w.name NOT LIKE '[%%'
     
     -- Exclusions
@@ -720,10 +720,15 @@ WHERE
   -- Composer-specific filters
   AND (
     -- Include if not a song (type 17), or if a song but composer died before 1900,
+    -- or if the composer has classical evidence (an IMSLP/CPDL page, or classical genre tags that
+    -- no other genre outweighs: Duparc, Debussy, Tavener; pop adaptations are left to the
+    -- adaptation guard and curation),
     -- or if the "song" is instrumental: no lyricist/librettist linked and language "no linguistic
     -- content" by a composer born before 1900 (pieces typed Song by mistake, e.g. Joplin's piano rag
     -- Euphonic Sounds; later "songs" without words are mostly pop instrumentals)
     w.type IS DISTINCT FROM 17 OR c.end_date_year < 1900
+    OR c.id IN (SELECT id FROM score_library)
+    OR (c.strongly_classical AND c.id IN (SELECT id FROM tag_balance WHERE cl > 0))
     OR w.id IN (SELECT id FROM work_exceptions)
     OR (
       c.begin_date_year < 1900
